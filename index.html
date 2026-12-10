@@ -37,7 +37,7 @@
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    h1, h2, h3, .serif-title {
+    h1, h2, h3 {
       font-family: "Georgia", "Times New Roman", serif;
     }
 
@@ -173,7 +173,7 @@
 
     /* Main Container */
     main {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
@@ -564,10 +564,10 @@
       color: var(--brass-bright);
     }
 
-    /* Realistic Roulette Bowl, Spinning Wheel & Ball + Multi-Spot Felt */
+    /* Realistic Numbered Wheel + Ball + Multi-Spot Felt */
     .roulette-floor {
       display: grid;
-      grid-template-columns: minmax(260px, 340px) 1fr;
+      grid-template-columns: minmax(290px, 370px) 1fr;
       gap: 16px;
       margin-bottom: 16px;
     }
@@ -587,90 +587,99 @@
 
     .wood-bowl-rim {
       position: relative;
-      width: 220px;
-      height: 220px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       padding: 14px;
       background: linear-gradient(145deg, #73401f 0%, #3b1d0b 52%, #5c3217 100%);
       border: 3px solid var(--brass);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.75), inset 0 2px 5px rgba(255, 215, 160, 0.25);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.78), inset 0 2px 5px rgba(255, 215, 160, 0.25);
       display: grid;
       place-items: center;
     }
 
-    .ball-track {
+    .ball-orbit {
       position: absolute;
       inset: 6px;
       border-radius: 50%;
       pointer-events: none;
-      transition: transform 1.15s cubic-bezier(0.16, 0.88, 0.28, 1);
+      z-index: 5;
+      transform: rotate(0deg);
     }
 
     .ivory-ball {
       position: absolute;
-      top: 2px;
+      top: 14px;
       left: 50%;
-      width: 11px;
-      height: 11px;
-      margin-left: -5.5px;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d4dbe8 70%, #8d96a8 100%);
-      border: 1px solid #555e70;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d8e0ed 70%, #8690a3 100%);
+      border: 1px solid #4c5566;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+      transition: top 1.45s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    .ivory-ball.settled {
+      top: 32px;
     }
 
     .roulette-rotor {
+      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: conic-gradient(
-        var(--green-zero) 0deg 9.73deg,
-        var(--crimson) 9.73deg 19.46deg,
-        var(--black-pocket) 19.46deg 29.19deg,
-        var(--crimson) 29.19deg 38.92deg,
-        var(--black-pocket) 38.92deg 48.65deg,
-        var(--crimson) 48.65deg 58.38deg,
-        var(--black-pocket) 58.38deg 68.11deg,
-        var(--crimson) 68.11deg 77.84deg,
-        var(--black-pocket) 77.84deg 87.57deg,
-        var(--crimson) 87.57deg 97.3deg,
-        var(--black-pocket) 97.3deg 107.03deg,
-        var(--crimson) 107.03deg 116.76deg,
-        var(--black-pocket) 116.76deg 126.49deg,
-        var(--crimson) 126.49deg 136.22deg,
-        var(--black-pocket) 136.22deg 145.95deg,
-        var(--crimson) 145.95deg 155.68deg,
-        var(--black-pocket) 155.68deg 165.41deg,
-        var(--crimson) 165.41deg 175.14deg,
-        var(--black-pocket) 175.14deg 184.87deg,
-        var(--crimson) 184.87deg 194.6deg,
-        var(--black-pocket) 194.6deg 204.33deg,
-        var(--crimson) 204.33deg 214.06deg,
-        var(--black-pocket) 214.06deg 223.79deg,
-        var(--crimson) 223.79deg 233.52deg,
-        var(--black-pocket) 233.52deg 243.25deg,
-        var(--crimson) 243.25deg 252.98deg,
-        var(--black-pocket) 252.98deg 262.71deg,
-        var(--crimson) 262.71deg 272.44deg,
-        var(--black-pocket) 272.44deg 282.17deg,
-        var(--crimson) 282.17deg 291.9deg,
-        var(--black-pocket) 291.9deg 301.63deg,
-        var(--crimson) 301.63deg 311.36deg,
-        var(--black-pocket) 311.36deg 321.09deg,
-        var(--crimson) 321.09deg 330.82deg,
-        var(--black-pocket) 330.82deg 340.55deg,
-        var(--crimson) 340.55deg 350.28deg,
-        var(--black-pocket) 350.28deg 360deg
-      );
       border: 2px solid #d4af5a;
-      display: grid;
-      place-items: center;
-      transition: transform 1.15s cubic-bezier(0.16, 0.88, 0.28, 1);
+      overflow: hidden;
+      background-color: #121722;
+      transform: rotate(0deg);
+    }
+
+    .wheel-pocket-tile {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22px;
+      height: 120px;
+      margin-left: -11px;
+      margin-top: -120px;
+      transform-origin: 50% 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 5px;
+      border-left: 1px solid rgba(255, 224, 138, 0.35);
+      border-right: 1px solid rgba(255, 224, 138, 0.35);
+      user-select: none;
+    }
+
+    .wheel-pocket-tile.w-red {
+      background-color: var(--crimson);
+    }
+
+    .wheel-pocket-tile.w-black {
+      background-color: var(--black-pocket);
+    }
+
+    .wheel-pocket-tile.w-green {
+      background-color: var(--green-zero);
+    }
+
+    .wheel-pocket-num {
+      font-size: 0.64rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
     }
 
     .brass-turret {
-      width: 92px;
-      height: 92px;
+      position: relative;
+      z-index: 4;
+      width: 94px;
+      height: 94px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #2c364f 0%, #101522 80%);
       border: 3px solid var(--brass);
@@ -679,7 +688,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
     }
 
     .wheel-result-num {
@@ -703,6 +712,7 @@
       font-size: 0.78rem;
       width: 100%;
       color: #e6ecf8;
+      text-align: center;
     }
 
     .slip-summary-box strong {
@@ -925,7 +935,7 @@
       color: #c8e0ff;
     }
 
-    @media (max-width: 840px) {
+    @media (max-width: 860px) {
       .roulette-floor {
         grid-template-columns: 1fr;
       }
@@ -992,7 +1002,7 @@
       <div class="lounge-header">
         <h2>The Salon — Start with <span>$100</span></h2>
         <p>
-          Wood-railed felt tables, recessed slot cabinets, and a multi-bet roulette wheel tuned for crisp contrast and smooth PS4 play.
+          Wood-railed felt tables, recessed slot cabinets, and a numbered roulette wheel with a decelerating ball tuned for smooth PS4 play.
         </p>
       </div>
 
@@ -1019,9 +1029,9 @@
         </div>
 
         <div class="table-card" onclick="switchView('roulette')">
-          <span class="card-tag tag-crimson">Multi-Bet Wheel</span>
+          <span class="card-tag tag-crimson">Numbered Wheel</span>
           <h3>Roulette</h3>
-          <p>Place chips on multiple numbers, dozens, Red/Black, or Odd/Even on the same spin.</p>
+          <p>Bet multiple numbers (0–36), dozens, Red/Black, or Odd/Even as the ball slows into a pocket.</p>
           <div class="card-enter">Approach Wheel →</div>
         </div>
       </div>
@@ -1179,7 +1189,7 @@
       <div class="status-box" id="pokerStatus">Deal 5 cards, toggle <strong>HOLD</strong> on keepers, and press <strong>Draw</strong> (<strong>✕</strong>).</div>
     </section>
 
-    <!-- ROULETTE (SPINNING WHEEL & BALL + MULTI-SPOT FELT) -->
+    <!-- ROULETTE (NUMBERED POCKETS + SLOWING BALL + MULTI-SPOT FELT) -->
     <section id="view-roulette" class="view">
       <div class="section-head">
         <div>
@@ -1192,14 +1202,13 @@
       <div class="roulette-floor">
         <div class="wheel-bowl-card">
           <div class="wood-bowl-rim">
-            <div class="roulette-rotor" id="rouletteDisc">
-              <div class="brass-turret">
-                <div class="wheel-result-num" id="rouletteLastNum">—</div>
-                <div class="wheel-result-color" id="rouletteLastColor">Ready</div>
-              </div>
+            <div class="roulette-rotor" id="rouletteDisc"></div>
+            <div class="ball-orbit" id="rouletteBallOrbit">
+              <div class="ivory-ball settled" id="rouletteBall"></div>
             </div>
-            <div class="ball-track" id="rouletteBallTrack">
-              <div class="ivory-ball"></div>
+            <div class="brass-turret">
+              <div class="wheel-result-num" id="rouletteLastNum">—</div>
+              <div class="wheel-result-color" id="rouletteLastColor">Ready</div>
             </div>
           </div>
 
@@ -1722,17 +1731,40 @@
       }
     }
 
-    // --- ROULETTE (MULTI-SPOT CHIPS + SPINNING WHEEL & BALL) ---
+    // --- ROULETTE (NUMBERED WHEEL POCKETS + BALL SLOWDOWN + MULTI-SPOT CHIPS) ---
     const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-    let rouletteSpotBets = {};   // spotKey -> dollar amount
-    let rouletteBetHistory = []; // [{ spotKey, amount }]
+    const WHEEL_ORDER = [
+      0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
+      5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
+    ];
+
+    let rouletteSpotBets = {};
+    let rouletteBetHistory = [];
     let rouletteWheelAngle = 0;
     let rouletteBallAngle = 0;
     let rouletteSpinning = false;
+    let rouletteRafId = null;
 
     function getPocketColor(n) {
       if (n === 0) return "green";
       return RED_NUMBERS.has(n) ? "red" : "black";
+    }
+
+    function buildNumberedWheel() {
+      const disc = document.getElementById("rouletteDisc");
+      disc.innerHTML = "";
+      const stepDeg = 360 / WHEEL_ORDER.length;
+
+      WHEEL_ORDER.forEach((num, idx) => {
+        const tile = document.createElement("div");
+        const color = getPocketColor(num);
+        const colorClass = color === "red" ? "w-red" : (color === "green" ? "w-green" : "w-black");
+        const angle = idx * stepDeg;
+        tile.className = "wheel-pocket-tile " + colorClass;
+        tile.style.transform = `rotate(${angle}deg)`;
+        tile.innerHTML = `<span class="wheel-pocket-num">${num}</span>`;
+        disc.appendChild(tile);
+      });
     }
 
     function getSpotLabel(key) {
@@ -1867,30 +1899,75 @@
         return;
       }
 
+      if (rouletteRafId) {
+        cancelAnimationFrame(rouletteRafId);
+        rouletteRafId = null;
+      }
+
       rouletteSpinning = true;
       document.getElementById("rouletteSpinBtn").disabled = true;
       bankroll = +(bankroll - totalWager).toFixed(2);
       updateBankrollUI();
 
       const snapshotBets = { ...rouletteSpotBets };
-      const landed = Math.floor(Math.random() * 37);
+      const pocketIndex = Math.floor(Math.random() * WHEEL_ORDER.length);
+      const landed = WHEEL_ORDER[pocketIndex];
       const color = getPocketColor(landed);
-      const pocketDeg = landed * (360 / 37);
+      const stepDeg = 360 / WHEEL_ORDER.length;
 
-      // Spin wheel forward and ivory ball counter-clockwise to land cleanly at pocketDeg
-      rouletteWheelAngle += 720 + (360 - pocketDeg);
-      rouletteBallAngle -= 1080;
-
-      document.getElementById("rouletteDisc").style.transform = `rotate(${rouletteWheelAngle}deg)`;
-      document.getElementById("rouletteBallTrack").style.transform = `rotate(${rouletteBallAngle}deg)`;
-
+      const discEl = document.getElementById("rouletteDisc");
+      const ballOrbitEl = document.getElementById("rouletteBallOrbit");
+      const ballEl = document.getElementById("rouletteBall");
       const numEl = document.getElementById("rouletteLastNum");
       const colEl = document.getElementById("rouletteLastColor");
+
+      // Ball starts on outer rim track and drops inward onto the pocket ring as it slows down
+      ballEl.classList.remove("settled");
       numEl.textContent = "…";
-      colEl.textContent = "SPINNING";
+      colEl.textContent = "BALL IN";
       numEl.style.color = "#ffe28f";
 
-      setTimeout(() => {
+      const startWheelAngle = rouletteWheelAngle % 360;
+      const startBallAngle = rouletteBallAngle % 360;
+      const targetWheelAngle = startWheelAngle + 720 + Math.floor(Math.random() * 120);
+      const pocketScreenAngle = (pocketIndex * stepDeg + targetWheelAngle) % 360;
+      const deltaBall = ((pocketScreenAngle - startBallAngle) % 360 + 360) % 360;
+      const targetBallAngle = startBallAngle - 1080 + deltaBall;
+
+      const durationMs = 1900;
+      const t0 = performance.now();
+
+      function tickBallAndWheel(now) {
+        const elapsed = now - t0;
+        const p = Math.min(1, elapsed / durationMs);
+
+        // Quartic deceleration so the ball visibly slows down as it nears the pocket
+        const easeOut = 1 - Math.pow(1 - p, 4);
+        const wheelEase = 1 - Math.pow(1 - p, 2.4);
+
+        const curWheel = startWheelAngle + (targetWheelAngle - startWheelAngle) * wheelEase;
+        const curBall = startBallAngle + (targetBallAngle - startBallAngle) * easeOut;
+
+        discEl.style.transform = `rotate(${curWheel.toFixed(2)}deg)`;
+        ballOrbitEl.style.transform = `rotate(${curBall.toFixed(2)}deg)`;
+
+        if (p >= 0.62) {
+          ballEl.classList.add("settled");
+          colEl.textContent = "SLOWING";
+        }
+
+        if (p < 1) {
+          rouletteRafId = requestAnimationFrame(tickBallAndWheel);
+          return;
+        }
+
+        rouletteRafId = null;
+        rouletteWheelAngle = targetWheelAngle % 360;
+        rouletteBallAngle = targetBallAngle % 360;
+        discEl.style.transform = `rotate(${rouletteWheelAngle.toFixed(2)}deg)`;
+        ballOrbitEl.style.transform = `rotate(${rouletteBallAngle.toFixed(2)}deg)`;
+        ballEl.classList.add("settled");
+
         numEl.textContent = String(landed);
         numEl.style.color = color === "red" ? "#ff7383" : (color === "green" ? "#4ce89b" : "#ffffff");
         colEl.textContent = color.toUpperCase() + (landed === 0 ? "" : (landed % 2 === 0 ? " • EVEN" : " • ODD"));
@@ -1910,10 +1987,10 @@
           bankroll = +(bankroll + totalReturn).toFixed(2);
           updateBankrollUI();
           document.getElementById("rouletteStatus").textContent =
-            `Landed on ${landed} (${color.toUpperCase()})! Hits: ${hitLabels.join(", ")} — Total returned: ${formatMoney(totalReturn)}.`;
+            `Ball settled in ${landed} (${color.toUpperCase()})! Hits: ${hitLabels.join(", ")} — Returned: ${formatMoney(totalReturn)}.`;
         } else {
           document.getElementById("rouletteStatus").textContent =
-            `Landed on ${landed} (${color.toUpperCase()}). No winning spots — lost ${formatMoney(totalWager)}.`;
+            `Ball settled in ${landed} (${color.toUpperCase()}). No winning spots — lost ${formatMoney(totalWager)}.`;
         }
 
         rouletteSpotBets = {};
@@ -1921,10 +1998,12 @@
         renderRouletteChips();
         rouletteSpinning = false;
         document.getElementById("rouletteSpinBtn").disabled = false;
-      }, 1180);
+      }
+
+      rouletteRafId = requestAnimationFrame(tickBallAndWheel);
     }
 
-    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT (Throttled, No RAF Overhead) ---
+    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT ---
     const VIEWS = ["lobby", "blackjack", "slots", "poker", "roulette"];
     const SLOT_KEYS = ["classic", "diamond", "vault"];
     let ps4Index = null;
@@ -2080,6 +2159,7 @@
       }
     }, 80);
 
+    buildNumberedWheel();
     buildRouletteNumbersGrid();
     renderRouletteChips();
     updateBankrollUI();
