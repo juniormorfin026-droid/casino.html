@@ -120,6 +120,13 @@
       box-shadow: 0 0 20px rgba(245, 196, 81, 0.2);
     }
 
+    .hud-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .wallet-box {
       display: flex;
       align-items: center;
@@ -206,7 +213,7 @@
 
     .hero-banner p {
       color: var(--muted);
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       font-size: 0.95rem;
     }
@@ -367,12 +374,18 @@
         0 3px 0 #b7c0d1,
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transform: translateZ(18px);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
     }
 
     .playing-card:hover {
       transform: translateZ(30px) translateY(-6px);
+    }
+
+    .poker-card-wrap.focused .playing-card {
+      outline: 3px solid #68a8ff;
+      box-shadow: 0 0 22px rgba(104, 168, 255, 0.65), 0 14px 24px rgba(0, 0, 0, 0.6);
+      transform: translateZ(28px) translateY(-4px);
     }
 
     .playing-card.red {
@@ -517,6 +530,16 @@
       color: #e6ecf8;
     }
 
+    .ps4-legend {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(104, 168, 255, 0.07);
+      border: 1px solid rgba(104, 168, 255, 0.22);
+      font-size: 0.78rem;
+      color: #c7dcfb;
+    }
+
     /* 3D Slot Cabinet */
     .slot-cabinet {
       margin: 0 auto;
@@ -577,7 +600,7 @@
       color: var(--gold);
     }
 
-    /* 3D Cylinder for Chamber Risk (Russian Roulette) */
+    /* 3D Cylinder for Chamber Risk */
     .cylinder-stage {
       display: flex;
       flex-direction: column;
@@ -611,10 +634,6 @@
       left: 50%;
       margin: -19px 0 0 -19px;
       box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.95);
-    }
-
-    .chamber-hole.loaded-hint {
-      border-color: rgba(224, 60, 78, 0.55);
     }
 
     .firing-pointer {
@@ -695,12 +714,23 @@
       <button class="nav-btn" data-view="roulette" onclick="switchView('roulette')">Chamber Risk</button>
     </nav>
 
-    <div class="wallet-box">
-      <div>
-        <div class="bankroll-label">Bankroll</div>
-        <div class="bankroll-amount" id="bankrollDisplay">$100.00</div>
+    <div class="hud-right">
+      <div class="wallet-box" id="ps4Badge" style="border-color: rgba(152, 162, 184, 0.25);">
+        <div>
+          <div class="bankroll-label">PS4 Pad</div>
+          <div id="ps4StatusText" style="font-size:0.82rem;font-weight:700;color:var(--muted);">
+            Press Any Btn
+          </div>
+        </div>
       </div>
-      <button class="btn-sm" onclick="topUpBankroll()" title="Reset or add $100 starter chips">+$100 Reset</button>
+
+      <div class="wallet-box">
+        <div>
+          <div class="bankroll-label">Bankroll</div>
+          <div class="bankroll-amount" id="bankrollDisplay">$100.00</div>
+        </div>
+        <button class="btn-sm" onclick="topUpBankroll()" title="Reset or add $100 starter chips">+$100 Reset</button>
+      </div>
     </div>
   </header>
 
@@ -710,7 +740,7 @@
       <div class="hero-banner">
         <h2>Welcome to the Floor — Start with <span>$100</span></h2>
         <p>
-          Pick a table from the menu above or jump straight in below. All wagers use virtual casino chips—play smart, press your luck, and hit the top-right reset anytime you want a fresh $100 stack.
+          Pick a table from the menu above or play with a connected PS4 controller. Use <strong>L1 / R1</strong> to cycle tables, <strong>D-Pad Left/Right</strong> to change bets, and <strong>✕ / ○ / □ / △</strong> for actions.
         </p>
       </div>
 
@@ -743,6 +773,10 @@
           <div class="tile-cta">Test Luck →</div>
         </div>
       </div>
+
+      <div class="ps4-legend">
+        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game &nbsp;•&nbsp; <strong>D-Pad ◀ / ▶</strong> = Bet -$5 / +$5 &nbsp;•&nbsp; <strong>✕</strong> = Deal / Spin / Hit / Pull &nbsp;•&nbsp; <strong>○</strong> = Stand / Cash Out / Menu &nbsp;•&nbsp; <strong>□</strong> = Hit (BJ) / Hold Card (Poker) &nbsp;•&nbsp; <strong>△</strong> = Double (BJ) / +$100 Reset
+      </div>
     </section>
 
     <!-- BLACKJACK -->
@@ -752,7 +786,7 @@
           <h2>Blackjack 21</h2>
           <p>Dealer stands on all 17s • Blackjack pays 3:2</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
       <div class="stage-3d">
@@ -784,14 +818,14 @@
         </div>
 
         <div class="action-group">
-          <button class="btn btn-gold" id="bjDealBtn" onclick="bjDeal()">Deal Hand</button>
-          <button class="btn btn-emerald" id="bjHitBtn" onclick="bjHit()" disabled>Hit</button>
-          <button class="btn btn-crimson" id="bjStandBtn" onclick="bjStand()" disabled>Stand</button>
-          <button class="btn btn-ghost" id="bjDoubleBtn" onclick="bjDouble()" disabled>Double</button>
+          <button class="btn btn-gold" id="bjDealBtn" onclick="bjDeal()">Deal Hand (✕)</button>
+          <button class="btn btn-emerald" id="bjHitBtn" onclick="bjHit()" disabled>Hit (□ / ✕)</button>
+          <button class="btn btn-crimson" id="bjStandBtn" onclick="bjStand()" disabled>Stand (○)</button>
+          <button class="btn btn-ghost" id="bjDoubleBtn" onclick="bjDouble()" disabled>Double (△)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="bjStatus">Place a bet and click <strong>Deal Hand</strong> to begin.</div>
+      <div class="status-banner" id="bjStatus">Place a bet and click <strong>Deal Hand</strong> (or press <strong>✕</strong>) to begin.</div>
     </section>
 
     <!-- SLOTS -->
@@ -801,7 +835,7 @@
           <h2>Neon &amp; Gold Slots</h2>
           <p>Match 3 symbols on the center payline for big multipliers</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
       <div class="stage-3d">
@@ -833,11 +867,11 @@
         </div>
 
         <div class="action-group">
-          <button class="btn btn-gold" id="spinBtn" onclick="spinSlots()">Spin Reels</button>
+          <button class="btn btn-gold" id="spinBtn" onclick="spinSlots()">Spin Reels (✕)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="slotStatus">Ready to spin. Choose your bet and pull the lever!</div>
+      <div class="status-banner" id="slotStatus">Ready to spin. Choose your bet and press <strong>Spin Reels</strong> or <strong>✕</strong>!</div>
     </section>
 
     <!-- 5-CARD DRAW POKER -->
@@ -847,7 +881,7 @@
           <h2>5-Card Draw Poker</h2>
           <p>Jacks or Better pays • Straight 4× • Flush 6× • Full House 9× • Four of a Kind 25×</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
       <div class="stage-3d">
@@ -871,22 +905,22 @@
         </div>
 
         <div class="action-group">
-          <button class="btn btn-gold" id="pokerDealBtn" onclick="pokerDeal()">Deal 5 Cards</button>
-          <button class="btn btn-emerald" id="pokerDrawBtn" onclick="pokerDraw()" disabled>Draw Selected</button>
+          <button class="btn btn-gold" id="pokerDealBtn" onclick="pokerDeal()">Deal 5 Cards (✕)</button>
+          <button class="btn btn-emerald" id="pokerDrawBtn" onclick="pokerDraw()" disabled>Draw Selected (✕)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="pokerStatus">Deal five cards, toggle <strong>HOLD</strong> on cards you want to keep, then draw.</div>
+      <div class="status-banner" id="pokerStatus">Deal five cards, toggle <strong>HOLD</strong> (D-Pad ◀/▶ + <strong>□</strong>), then draw (<strong>✕</strong>).</div>
     </section>
 
-    <!-- CHAMBER RISK (RUSSIAN ROULETTE STYLE) -->
+    <!-- CHAMBER RISK (6-CHAMBER CYLINDER) -->
     <section id="view-roulette" class="view">
       <div class="game-header">
         <div class="game-title-group">
           <h2>Chamber Risk (6-Chamber Cylinder)</h2>
           <p>1 live chamber out of 6 • Each click advances &amp; boosts your cash-out multiplier</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
       <div class="stage-3d">
@@ -921,9 +955,9 @@
         </div>
 
         <div class="action-group">
-          <button class="btn btn-gold" id="rrLoadBtn" onclick="rrStartRound()">Load &amp; Spin</button>
-          <button class="btn btn-crimson" id="rrPullBtn" onclick="rrPullChamber()" disabled>Pull Trigger</button>
-          <button class="btn btn-emerald" id="rrCashBtn" onclick="rrCashOut()" disabled>Cash Out Pot</button>
+          <button class="btn btn-gold" id="rrLoadBtn" onclick="rrStartRound()">Load &amp; Spin (✕)</button>
+          <button class="btn btn-crimson" id="rrPullBtn" onclick="rrPullChamber()" disabled>Pull Trigger (✕)</button>
+          <button class="btn btn-emerald" id="rrCashBtn" onclick="rrCashOut()" disabled>Cash Out Pot (○)</button>
         </div>
       </div>
 
@@ -1241,6 +1275,7 @@
     let pokerHeld = [false, false, false, false, false];
     let pokerBetAmt = 0;
     let pokerPhase = "idle"; // "idle" | "draw"
+    let pokerFocusIdx = 0;
 
     function evaluatePokerHand(hand) {
       const rankOrder = { "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "J": 11, "Q": 12, "K": 13, "A": 14 };
@@ -1275,7 +1310,7 @@
       container.innerHTML = "";
       pokerHand.forEach((card, idx) => {
         const wrap = document.createElement("div");
-        wrap.className = "poker-card-wrap";
+        wrap.className = "poker-card-wrap" + (pokerPhase === "draw" && idx === pokerFocusIdx ? " focused" : "");
         wrap.appendChild(renderCardElement(card, false));
 
         const btn = document.createElement("button");
@@ -1284,6 +1319,7 @@
         btn.disabled = pokerPhase !== "draw";
         btn.onclick = () => {
           if (pokerPhase !== "draw") return;
+          pokerFocusIdx = idx;
           pokerHeld[idx] = !pokerHeld[idx];
           renderPokerHand();
         };
@@ -1308,12 +1344,13 @@
       pokerDeck = createDeck();
       pokerHand = [pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop()];
       pokerHeld = [false, false, false, false, false];
+      pokerFocusIdx = 0;
       pokerPhase = "draw";
 
       document.getElementById("pokerDealBtn").disabled = true;
       document.getElementById("pokerDrawBtn").disabled = false;
       renderPokerHand();
-      document.getElementById("pokerStatus").textContent = "Select cards to HOLD, then click Draw Selected.";
+      document.getElementById("pokerStatus").textContent = "Select cards to HOLD, then click Draw Selected (or press ✕).";
     }
 
     function pokerDraw() {
@@ -1351,7 +1388,6 @@
     let rrStake = 0;
     let rrRotation = 0;
 
-    // Multipliers per safe pull (1 to 5 safe pulls)
     const RR_MULTS = [1.0, 1.25, 1.6, 2.1, 2.9, 4.2];
 
     function updateRouletteUI() {
@@ -1385,7 +1421,7 @@
       document.getElementById("rrCashBtn").disabled = true;
       updateRouletteUI();
       document.getElementById("rrStatus").textContent =
-        `Cylinder spun with $${rrStake} at stake. Pull the trigger or spin again next round.`;
+        `Cylinder spun with $${rrStake} at stake. Pull Trigger (✕) to test each chamber.`;
     }
 
     function rrPullChamber() {
@@ -1422,7 +1458,7 @@
           `All 5 safe chambers cleared! Auto-cashed ${formatMoney(payout)} (${finalMult}×)!`;
       } else {
         document.getElementById("rrStatus").textContent =
-          `Empty chamber! Safe pull #${rrSafePulls} — cash out ${formatMoney(rrStake * RR_MULTS[rrSafePulls])} or pull again.`;
+          `Empty chamber! Safe pull #${rrSafePulls} — cash out (○) ${formatMoney(rrStake * RR_MULTS[rrSafePulls])} or pull again (✕).`;
       }
     }
 
@@ -1442,9 +1478,180 @@
         `Cashed out ${formatMoney(payout)} at ${mult.toFixed(2)}×!`;
     }
 
+    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT ---
+    const VIEWS = ["lobby", "blackjack", "slots", "poker", "roulette"];
+    let ps4Index = null;
+    let ps4PrevButtons = [];
+
+    function getCurrentView() {
+      const active = document.querySelector(".view.active");
+      return active ? active.id.replace("view-", "") : "lobby";
+    }
+
+    function setPs4Indicator(connected, label = "") {
+      const txt = document.getElementById("ps4StatusText");
+      const badge = document.getElementById("ps4Badge");
+      if (!txt || !badge) return;
+      if (connected) {
+        txt.textContent = label || "PS4 Connected";
+        txt.style.color = "#68a8ff";
+        badge.style.borderColor = "rgba(104, 168, 255, 0.55)";
+      } else {
+        txt.textContent = "Press Any Btn";
+        txt.style.color = "var(--muted)";
+        badge.style.borderColor = "rgba(152, 162, 184, 0.25)";
+      }
+    }
+
+    window.addEventListener("gamepadconnected", (e) => {
+      ps4Index = e.gamepad.index;
+      ps4PrevButtons = e.gamepad.buttons.map(b => b.pressed);
+      setPs4Indicator(true, "PS4 Ready");
+    });
+
+    window.addEventListener("gamepaddisconnected", (e) => {
+      if (e.gamepad.index === ps4Index) {
+        ps4Index = null;
+        ps4PrevButtons = [];
+        setPs4Indicator(false);
+      }
+    });
+
+    function cycleGameView(dir) {
+      const cur = VIEWS.indexOf(getCurrentView());
+      const next = (cur + dir + VIEWS.length) % VIEWS.length;
+      switchView(VIEWS[next]);
+    }
+
+    function adjustActiveBet(delta) {
+      const view = getCurrentView();
+      const map = {
+        blackjack: "bjBet",
+        slots: "slotBet",
+        poker: "pokerBet",
+        roulette: "rrBet"
+      };
+      const inputId = map[view];
+      if (!inputId) return;
+      const input = document.getElementById(inputId);
+      const current = Math.floor(Number(input.value)) || 10;
+      const maxVal = Math.max(1, Math.floor(bankroll));
+      input.value = Math.min(maxVal, Math.max(1, current + delta));
+    }
+
+    function handlePs4Button(btnIndex) {
+      const view = getCurrentView();
+
+      // L1 (4) / R1 (5) cycle views
+      if (btnIndex === 4) { cycleGameView(-1); return; }
+      if (btnIndex === 5) { cycleGameView(1); return; }
+
+      // Triangle (3): Double down in BJ, or reset bankroll to $100 on other views
+      if (btnIndex === 3 && view !== "blackjack") {
+        topUpBankroll();
+        return;
+      }
+
+      // Circle (1): Return to menu when idle
+      if (btnIndex === 1 && view !== "lobby") {
+        if (view === "blackjack" && !bjActive) { switchView("lobby"); return; }
+        if (view === "poker" && pokerPhase === "idle") { switchView("lobby"); return; }
+        if (view === "roulette" && !rrActive) { switchView("lobby"); return; }
+        if (view === "slots" && !slotSpinning) { switchView("lobby"); return; }
+      }
+
+      // D-Pad Left (14) / Right (15)
+      if (btnIndex === 14) {
+        if (view === "poker" && pokerPhase === "draw") {
+          pokerFocusIdx = (pokerFocusIdx + 4) % 5;
+          renderPokerHand();
+          document.getElementById("pokerStatus").textContent =
+            `Selected Card #${pokerFocusIdx + 1}. Press Square (□) to toggle HOLD.`;
+        } else {
+          adjustActiveBet(-5);
+        }
+        return;
+      }
+
+      if (btnIndex === 15) {
+        if (view === "poker" && pokerPhase === "draw") {
+          pokerFocusIdx = (pokerFocusIdx + 1) % 5;
+          renderPokerHand();
+          document.getElementById("pokerStatus").textContent =
+            `Selected Card #${pokerFocusIdx + 1}. Press Square (□) to toggle HOLD.`;
+        } else {
+          adjustActiveBet(5);
+        }
+        return;
+      }
+
+      // Game-specific actions: Cross = 0, Circle = 1, Square = 2, Triangle = 3
+      if (view === "lobby") {
+        if (btnIndex === 0) switchView("blackjack");
+        if (btnIndex === 2) switchView("slots");
+      } else if (view === "blackjack") {
+        if (btnIndex === 0) {
+          if (!bjActive) bjDeal();
+          else bjHit();
+        } else if (btnIndex === 1 && bjActive) {
+          bjStand();
+        } else if (btnIndex === 2 && bjActive) {
+          bjHit();
+        } else if (btnIndex === 3 && bjActive) {
+          bjDouble();
+        }
+      } else if (view === "slots") {
+        if (btnIndex === 0 && !slotSpinning) spinSlots();
+      } else if (view === "poker") {
+        if (btnIndex === 0) {
+          if (pokerPhase === "idle") pokerDeal();
+          else pokerDraw();
+        } else if (btnIndex === 2 && pokerPhase === "draw") {
+          pokerHeld[pokerFocusIdx] = !pokerHeld[pokerFocusIdx];
+          renderPokerHand();
+        }
+      } else if (view === "roulette") {
+        if (btnIndex === 0) {
+          if (!rrActive) rrStartRound();
+          else rrPullChamber();
+        } else if (btnIndex === 1 && rrActive) {
+          rrCashOut();
+        }
+      }
+    }
+
+    function pollGamepad() {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      let pad = ps4Index !== null ? pads[ps4Index] : null;
+
+      if (!pad) {
+        for (const candidate of pads) {
+          if (candidate && candidate.connected && candidate.buttons.some(b => b.pressed)) {
+            pad = candidate;
+            ps4Index = candidate.index;
+            setPs4Indicator(true, "PS4 Ready");
+            break;
+          }
+        }
+      }
+
+      if (pad && pad.connected) {
+        pad.buttons.forEach((btn, idx) => {
+          const wasPressed = !!ps4PrevButtons[idx];
+          if (btn.pressed && !wasPressed) {
+            handlePs4Button(idx);
+          }
+          ps4PrevButtons[idx] = btn.pressed;
+        });
+      }
+
+      requestAnimationFrame(pollGamepad);
+    }
+
     // Initialize UI
     updateBankrollUI();
     updateRouletteUI();
+    requestAnimationFrame(pollGamepad);
   </script>
 </body>
 </html>
