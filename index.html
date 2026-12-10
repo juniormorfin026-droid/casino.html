@@ -145,9 +145,16 @@
     }
 
     .bankroll-val {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
       color: #4ce89b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vault-val {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--brass-bright);
       font-variant-numeric: tabular-nums;
     }
 
@@ -180,6 +187,55 @@
 
     .view.active {
       display: block;
+    }
+
+    /* Bank Vault Panel */
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .bank-card {
+      background: linear-gradient(180deg, #171f33 0%, #0e1320 100%);
+      border: 1px solid #33405e;
+      border-top: 4px solid var(--brass);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .bank-card h3 {
+      font-size: 1.12rem;
+      color: var(--brass-bright);
+      margin-bottom: 6px;
+    }
+
+    .bank-amount-big {
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin: 6px 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bank-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .bank-transfer-panel {
+      background: linear-gradient(180deg, #141c2e 0%, #0c111d 100%);
+      border: 1px solid #374669;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .transfer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
     }
 
     /* Lounge Lobby */
@@ -722,7 +778,7 @@
     }
 
     .bet-input {
-      width: 86px;
+      width: 96px;
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid #3b4a6b;
@@ -816,6 +872,7 @@
       <button class="nav-btn" data-view="slots" onclick="switchView('slots')">Slots (3 Cabinets)</button>
       <button class="nav-btn" data-view="poker" onclick="switchView('poker')">Poker</button>
       <button class="nav-btn" data-view="roulette" onclick="switchView('roulette')">Roulette</button>
+      <button class="nav-btn" data-view="bank" onclick="switchView('bank')">Bank</button>
     </nav>
 
     <div class="hud-right">
@@ -828,10 +885,14 @@
 
       <div class="hud-box">
         <div>
-          <div class="hud-label">Bankroll</div>
+          <div class="hud-label">Table Chips</div>
           <div class="bankroll-val" id="bankrollDisplay">$100.00</div>
         </div>
-        <button class="btn-sm" onclick="topUpBankroll()">+$100 Reset</button>
+        <div>
+          <div class="hud-label">Bank Vault</div>
+          <div class="vault-val" id="vaultDisplay">$500.00</div>
+        </div>
+        <button class="btn-sm" onclick="switchView('bank')">Deposit / Withdraw</button>
       </div>
     </div>
   </header>
@@ -840,9 +901,9 @@
     <!-- LOBBY -->
     <section id="view-lobby" class="view active">
       <div class="lounge-header">
-        <h2>The Salon — Start with <span>$100</span></h2>
+        <h2>The Salon — <span>$100 Table</span> &amp; <span>$500 Vault</span></h2>
         <p>
-          Wood-railed felt tables, recessed slot cabinets, and a numbered roulette wheel with synced pocket payouts for PS4.
+          Move money anytime between your Bank Vault and Table Chips, play felt tables, slots, and exact-pocket Roulette on PS4.
         </p>
       </div>
 
@@ -874,10 +935,64 @@
           <p>Bet multiple numbers (0–36), dozens, Red/Black, or Odd/Even with exact pocket-locked results.</p>
           <div class="card-enter">Approach Wheel →</div>
         </div>
+
+        <div class="table-card" onclick="switchView('bank')">
+          <span class="card-tag tag-gold">Cashier &amp; Vault</span>
+          <h3>Salon Bank</h3>
+          <p>Deposit from your Vault into Table Chips or withdraw winnings into your Vault.</p>
+          <div class="card-enter">Open Bank →</div>
+        </div>
       </div>
 
       <div class="ps4-bar">
-        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game &nbsp;|&nbsp; <strong>D-Pad ◀ / ▶</strong> = Chip -$5 / +$5 (or card/cabinet focus) &nbsp;|&nbsp; <strong>✕</strong> = Deal / Spin &nbsp;|&nbsp; <strong>○</strong> = Stand / Lobby &nbsp;|&nbsp; <strong>□</strong> = Hit (BJ) / Hold (Poker) / Quick-Bet Red (Roulette) &nbsp;|&nbsp; <strong>△</strong> = Double (BJ) / +$100 Reset
+        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game/Bank &nbsp;|&nbsp; <strong>D-Pad ◀ / ▶</strong> = Chip -$5 / +$5 (or card/cabinet focus) &nbsp;|&nbsp; <strong>✕</strong> = Deal / Spin &nbsp;|&nbsp; <strong>○</strong> = Stand / Lobby &nbsp;|&nbsp; <strong>□</strong> = Hit (BJ) / Hold (Poker) / Quick-Bet Red (Roulette) &nbsp;|&nbsp; <strong>△</strong> = Double (BJ)
+      </div>
+    </section>
+
+    <!-- BANK VAULT -->
+    <section id="view-bank" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Salon Bank — Deposit &amp; Withdraw</h2>
+          <p>Transfer funds between your safe Bank Vault and active Table Chips</p>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Lobby (○)</button>
+      </div>
+
+      <div class="bank-grid">
+        <div class="bank-card">
+          <h3>Active Table Chips</h3>
+          <div class="bank-amount-big" style="color:#4ce89b;" id="bankTabTableVal">$100.00</div>
+          <p>Used directly for Blackjack wagers, Slot spins, Poker antes, and Roulette chips.</p>
+        </div>
+
+        <div class="bank-card">
+          <h3>Safe Bank Vault</h3>
+          <div class="bank-amount-big" style="color:var(--brass-bright);" id="bankTabVaultVal">$500.00</div>
+          <p>Protected reserve. Withdraw winnings here or deposit chips back to the table.</p>
+        </div>
+      </div>
+
+      <div class="bank-transfer-panel">
+        <h3 style="color:var(--brass-bright);font-size:1.1rem;">Cashier Transfer</h3>
+
+        <div class="transfer-controls">
+          <label for="bankTransferAmt" style="font-size:0.84rem;color:var(--muted);">Amount ($)</label>
+          <input type="number" id="bankTransferAmt" class="bet-input" value="50" min="1" step="1" />
+          <button class="chip-btn" onclick="setBankAmt(10)">$10</button>
+          <button class="chip-btn" onclick="setBankAmt(25)">$25</button>
+          <button class="chip-btn" onclick="setBankAmt(50)">$50</button>
+          <button class="chip-btn" onclick="setBankAmt(100)">$100</button>
+          <button class="chip-btn" onclick="setBankMax()">All Available</button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-emerald" onclick="depositFromVault()">Deposit to Table (Vault → Table)</button>
+          <button class="btn btn-gold" onclick="withdrawToVault()">Withdraw to Vault (Table → Vault)</button>
+          <button class="btn btn-ghost" onclick="resetSalonBalances()">Reset ($100 Table / $500 Vault)</button>
+        </div>
+
+        <div class="status-box" id="bankStatus">Ready. Choose an amount and click <strong>Deposit to Table</strong> or <strong>Withdraw to Vault</strong>.</div>
       </div>
     </section>
 
@@ -1099,8 +1214,9 @@
   </main>
 
   <script>
-    // --- Bankroll & Navigation ---
+    // --- Bankroll & Salon Bank Vault ---
     let bankroll = 100.0;
+    let vaultBalance = 500.0;
 
     function formatMoney(v) {
       return "$" + Number(v).toFixed(2);
@@ -1108,11 +1224,82 @@
 
     function updateBankrollUI() {
       document.getElementById("bankrollDisplay").textContent = formatMoney(bankroll);
+      document.getElementById("vaultDisplay").textContent = formatMoney(vaultBalance);
+      const tabTable = document.getElementById("bankTabTableVal");
+      const tabVault = document.getElementById("bankTabVaultVal");
+      if (tabTable) tabTable.textContent = formatMoney(bankroll);
+      if (tabVault) tabVault.textContent = formatMoney(vaultBalance);
     }
 
-    function topUpBankroll() {
-      bankroll = 100.0;
+    function setBankAmt(amt) {
+      document.getElementById("bankTransferAmt").value = Math.max(1, Math.floor(amt));
+    }
+
+    function setBankMax() {
+      const maxAvail = Math.max(1, Math.floor(Math.max(bankroll, vaultBalance)));
+      document.getElementById("bankTransferAmt").value = maxAvail;
+    }
+
+    function getTransferAmount() {
+      const val = Math.floor(Number(document.getElementById("bankTransferAmt").value));
+      if (!Number.isFinite(val) || val < 1) {
+        return { error: "Enter a transfer amount of at least $1." };
+      }
+      return { amount: val };
+    }
+
+    function depositFromVault() {
+      if (bjActive || pokerPhase === "draw" || rouletteSpinning) {
+        document.getElementById("bankStatus").textContent =
+          "Finish your active round or spin before transferring funds.";
+        return;
+      }
+      const check = getTransferAmount();
+      if (check.error) {
+        document.getElementById("bankStatus").textContent = check.error;
+        return;
+      }
+      if (check.amount > vaultBalance) {
+        document.getElementById("bankStatus").textContent =
+          `Not enough in Bank Vault (${formatMoney(vaultBalance)} available).`;
+        return;
+      }
+      vaultBalance = +(vaultBalance - check.amount).toFixed(2);
+      bankroll = +(bankroll + check.amount).toFixed(2);
       updateBankrollUI();
+      document.getElementById("bankStatus").textContent =
+        `Deposited ${formatMoney(check.amount)} from Vault to Table Chips.`;
+    }
+
+    function withdrawToVault() {
+      if (bjActive || pokerPhase === "draw" || rouletteSpinning) {
+        document.getElementById("bankStatus").textContent =
+          "Finish your active round or spin before transferring funds.";
+        return;
+      }
+      const check = getTransferAmount();
+      if (check.error) {
+        document.getElementById("bankStatus").textContent = check.error;
+        return;
+      }
+      if (check.amount > bankroll) {
+        document.getElementById("bankStatus").textContent =
+          `Not enough Table Chips (${formatMoney(bankroll)} available).`;
+        return;
+      }
+      bankroll = +(bankroll - check.amount).toFixed(2);
+      vaultBalance = +(vaultBalance + check.amount).toFixed(2);
+      updateBankrollUI();
+      document.getElementById("bankStatus").textContent =
+        `Withdrew ${formatMoney(check.amount)} from Table Chips into your Bank Vault.`;
+    }
+
+    function resetSalonBalances() {
+      bankroll = 100.0;
+      vaultBalance = 500.0;
+      updateBankrollUI();
+      document.getElementById("bankStatus").textContent =
+        "Salon balances reset to $100.00 Table Chips and $500.00 Bank Vault.";
     }
 
     function switchView(viewName) {
@@ -1121,6 +1308,7 @@
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewName);
       });
+      updateBankrollUI();
     }
 
     function getValidBet(inputId) {
@@ -1130,7 +1318,7 @@
         return { error: "Enter a wager of at least $1." };
       }
       if (val > bankroll) {
-        return { error: "Not enough bankroll for a $" + val + " wager." };
+        return { error: `Not enough Table Chips for $${val}. Deposit from Bank Vault or lower bet.` };
       }
       return { amount: val };
     }
@@ -1713,7 +1901,7 @@
       const nextTotal = getTotalRouletteWager() + chipCheck.amount;
       if (nextTotal > bankroll) {
         document.getElementById("rouletteStatus").textContent =
-          `Total table wager (${formatMoney(nextTotal)}) exceeds your ${formatMoney(bankroll)} bankroll.`;
+          `Total table wager (${formatMoney(nextTotal)}) exceeds your ${formatMoney(bankroll)} Table Chips.`;
         return;
       }
 
@@ -1787,7 +1975,7 @@
       }
       if (totalWager > bankroll) {
         document.getElementById("rouletteStatus").textContent =
-          "Total wager exceeds your bankroll.";
+          "Total wager exceeds your Table Chips.";
         return;
       }
 
@@ -1819,12 +2007,10 @@
       const startBallAngle = normalizeDeg(rouletteBallAngle);
       const targetWheelAngle = startWheelAngle + 540 + Math.floor(Math.random() * 60);
 
-      // Exact screen angle of the chosen pocket center when the wheel stops
       const targetPocketCenterAngle = normalizeDeg(targetWheelAngle + targetPocketIndex * stepDeg);
       const deltaBall = normalizeDeg(targetPocketCenterAngle - startBallAngle);
       const finalBallAngle = startBallAngle - 810 + deltaBall;
 
-      // Read the exact pocket sitting at finalBallAngle vs targetWheelAngle so display & payout always match
       const exactHit = getPocketAtAngles(targetWheelAngle, finalBallAngle);
       const landed = exactHit.number;
       const color = getPocketColor(landed);
@@ -1914,7 +2100,7 @@
     }
 
     // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT ---
-    const VIEWS = ["lobby", "blackjack", "slots", "poker", "roulette"];
+    const VIEWS = ["lobby", "blackjack", "slots", "poker", "roulette", "bank"];
     const SLOT_KEYS = ["classic", "diamond", "vault"];
     let ps4Index = null;
     let ps4PrevButtons = [];
@@ -1956,13 +2142,14 @@
         blackjack: "bjBet",
         slots: "slotBet",
         poker: "pokerBet",
-        roulette: "rouletteChipAmt"
+        roulette: "rouletteChipAmt",
+        bank: "bankTransferAmt"
       };
       const id = map[view];
       if (!id) return;
       const input = document.getElementById(id);
       const cur = Math.floor(Number(input.value)) || 5;
-      const maxVal = Math.max(1, Math.floor(bankroll));
+      const maxVal = Math.max(1, Math.floor(Math.max(bankroll, vaultBalance)));
       input.value = Math.min(maxVal, Math.max(1, cur + delta));
     }
 
@@ -1972,16 +2159,11 @@
       if (btnIndex === 4) { cycleGameView(-1); return; }
       if (btnIndex === 5) { cycleGameView(1); return; }
 
-      if (btnIndex === 3 && view !== "blackjack") {
-        topUpBankroll();
-        return;
-      }
-
       if (btnIndex === 1 && view !== "lobby") {
         if (view === "blackjack" && !bjActive) { switchView("lobby"); return; }
         if (view === "poker" && pokerPhase === "idle") { switchView("lobby"); return; }
         if (view === "roulette" && !rouletteSpinning) { switchView("lobby"); return; }
-        if (view === "slots") { switchView("lobby"); return; }
+        if (view === "slots" || view === "bank") { switchView("lobby"); return; }
       }
 
       if (btnIndex === 14) {
@@ -2013,6 +2195,7 @@
       if (view === "lobby") {
         if (btnIndex === 0) switchView("blackjack");
         if (btnIndex === 2) switchView("slots");
+        if (btnIndex === 3) switchView("bank");
       } else if (view === "blackjack") {
         if (btnIndex === 0) {
           if (!bjActive) bjDeal();
@@ -2037,6 +2220,9 @@
       } else if (view === "roulette") {
         if (btnIndex === 0) spinRoulette();
         else if (btnIndex === 2) placeChipOnSpot("red");
+      } else if (view === "bank") {
+        if (btnIndex === 0) depositFromVault();
+        else if (btnIndex === 2) withdrawToVault();
       }
     }
 
