@@ -13,8 +13,6 @@
       --brass-bright: #ffe28f;
       --felt-center: #146644;
       --felt-edge: #07301f;
-      --panel: #111624;
-      --panel-raised: #192136;
       --crimson: #cf2638;
       --black-pocket: #11151e;
       --green-zero: #0e7a41;
@@ -82,7 +80,6 @@
       display: grid;
       place-items: center;
       border: 2px solid #fff3c4;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 2px 6px rgba(0, 0, 0, 0.6);
     }
 
     .brand h1 {
@@ -171,7 +168,6 @@
       cursor: pointer;
     }
 
-    /* Main Container */
     main {
       max-width: 1180px;
       margin: 0 auto;
@@ -194,7 +190,6 @@
       padding: 24px 20px;
       margin-bottom: 20px;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 240, 184, 0.25), 0 10px 24px rgba(0, 0, 0, 0.55);
     }
 
     .lounge-header h2 {
@@ -227,12 +222,6 @@
       border-radius: 16px;
       padding: 18px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .table-card:hover {
-      border-color: var(--brass-bright);
-      background: linear-gradient(180deg, #1e2842 0%, #121828 100%);
     }
 
     .card-tag {
@@ -271,7 +260,6 @@
       letter-spacing: 0.05em;
     }
 
-    /* Section Header */
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -291,13 +279,12 @@
       color: var(--muted);
     }
 
-    /* Realistic Casino Felt Table (Blackjack & Poker) */
+    /* Felt Table */
     .casino-table-rail {
       background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-dark) 100%);
       padding: 14px;
       border-radius: 36px;
       border: 2px solid #87502d;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 214, 170, 0.25);
       margin-bottom: 16px;
     }
 
@@ -305,7 +292,6 @@
       background: radial-gradient(ellipse at 50% 35%, var(--felt-center) 0%, var(--felt-edge) 100%);
       border-radius: 26px;
       border: 2px solid rgba(255, 224, 138, 0.45);
-      box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.65);
       padding: 20px 22px;
       min-height: 340px;
       display: flex;
@@ -355,7 +341,6 @@
       align-items: center;
     }
 
-    /* Realistic Playing Cards */
     .playing-card {
       width: 78px;
       height: 110px;
@@ -368,43 +353,20 @@
       justify-content: space-between;
       font-weight: 900;
       border: 1px solid #c5cedd;
-      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
       user-select: none;
     }
 
-    .playing-card.red {
-      color: #cf1d32;
-    }
+    .playing-card.red { color: #cf1d32; }
 
     .playing-card.back {
-      background:
-        repeating-linear-gradient(
-          45deg,
-          #7c1624 0px,
-          #7c1624 6px,
-          #590d17 6px,
-          #590d17 12px
-        );
+      background: repeating-linear-gradient(45deg, #7c1624 0px, #7c1624 6px, #590d17 6px, #590d17 12px);
       border: 3px solid #f7f9fc;
-      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.55), inset 0 0 0 2px var(--brass);
       color: transparent;
     }
 
-    .card-corner {
-      font-size: 0.86rem;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-    }
-
-    .card-pip {
-      font-size: 1.75rem;
-      text-align: center;
-      line-height: 1;
-    }
-
-    .card-corner.bottom {
-      transform: rotate(180deg);
-    }
+    .card-corner { font-size: 0.86rem; line-height: 1.05; }
+    .card-pip { font-size: 1.75rem; text-align: center; line-height: 1; }
+    .card-corner.bottom { transform: rotate(180deg); }
 
     .poker-slot-col {
       display: flex;
@@ -427,18 +389,18 @@
       font-weight: 800;
       border-radius: 6px;
       border: 1px solid #d7dfed;
-      background: linear-gradient(180deg, #1d263b 0%, #101522 100%);
+      background: #141b2b;
       color: #f4f7fc;
       cursor: pointer;
     }
 
     .hold-btn.held {
-      background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass) 100%);
+      background: var(--brass-bright);
       color: #181104;
       border-color: var(--brass-bright);
     }
 
-    /* Slot Cabinets */
+    /* Slots */
     .machine-picker {
       display: flex;
       flex-wrap: wrap;
@@ -450,7 +412,7 @@
       padding: 8px 14px;
       border-radius: 9px;
       border: 1px solid #354261;
-      background: linear-gradient(180deg, #182034 0%, #0e1320 100%);
+      background: #141b2c;
       color: var(--text);
       font-size: 0.82rem;
       font-weight: 800;
@@ -459,17 +421,16 @@
 
     .machine-tab.active {
       border-color: var(--brass);
-      background: linear-gradient(180deg, #3b2c0a 0%, #211805 100%);
+      background: #2e2208;
       color: var(--brass-bright);
     }
 
     .slot-lounge-bay {
-      background: linear-gradient(180deg, #121726 0%, #0a0d16 100%);
+      background: #0d121e;
       border: 1px solid #2b3652;
       border-radius: 22px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
     }
 
     .cabinet-body {
@@ -478,28 +439,17 @@
       border-radius: 24px;
       padding: 18px 20px 20px;
       border: 4px solid var(--brass);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75), inset 0 2px 3px rgba(255, 255, 255, 0.16);
     }
 
-    .cabinet-classic {
-      background: linear-gradient(180deg, #691422 0%, #3b0912 55%, #220409 100%);
-    }
-
-    .cabinet-diamond {
-      background: linear-gradient(180deg, #15406e 0%, #0b223d 55%, #061324 100%);
-      border-color: #82baff;
-    }
-
-    .cabinet-vault {
-      background: linear-gradient(180deg, #471a6e 0%, #270c3d 55%, #150524 100%);
-      border-color: #d6a4ff;
-    }
+    .cabinet-classic { background: linear-gradient(180deg, #691422 0%, #220409 100%); }
+    .cabinet-diamond { background: linear-gradient(180deg, #15406e 0%, #061324 100%); border-color: #82baff; }
+    .cabinet-vault { background: linear-gradient(180deg, #471a6e 0%, #150524 100%); border-color: #d6a4ff; }
 
     .cabinet-top-cap {
       text-align: center;
       padding: 9px 14px;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.42) 100%);
+      background: rgba(0, 0, 0, 0.55);
       border: 1px solid rgba(255, 230, 150, 0.28);
       margin-bottom: 14px;
     }
@@ -511,40 +461,28 @@
       color: var(--brass-bright);
     }
 
-    .cabinet-top-cap span {
-      font-size: 0.74rem;
-      color: #dfe6f5;
-    }
+    .cabinet-top-cap span { font-size: 0.74rem; color: #dfe6f5; }
 
     .reel-glass-window {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      background: linear-gradient(180deg, #05070c 0%, #101522 50%, #05070c 100%);
+      background: #070a11;
       padding: 14px;
       border-radius: 14px;
       border: 3px solid #2b3347;
-      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.9);
     }
 
     .reel-drum {
       height: 108px;
       border-radius: 10px;
-      background: linear-gradient(
-        180deg,
-        #0c0f17 0%,
-        #222a3d 22%,
-        #36425e 50%,
-        #222a3d 78%,
-        #0c0f17 100%
-      );
+      background: #1c2436;
       border-top: 3px solid var(--crimson);
       border-bottom: 3px solid var(--crimson);
       display: grid;
       place-items: center;
       font-size: 2.85rem;
       user-select: none;
-      box-shadow: inset 0 10px 12px rgba(0, 0, 0, 0.7), inset 0 -10px 12px rgba(0, 0, 0, 0.7);
     }
 
     .paytable-plaque {
@@ -560,11 +498,9 @@
       gap: 6px;
     }
 
-    .paytable-plaque strong {
-      color: var(--brass-bright);
-    }
+    .paytable-plaque strong { color: var(--brass-bright); }
 
-    /* Realistic Numbered Wheel + Ball + Multi-Spot Felt */
+    /* Roulette True Circle Wheel + Ball + Multi-Spot Felt */
     .roulette-floor {
       display: grid;
       grid-template-columns: minmax(290px, 370px) 1fr;
@@ -582,104 +518,58 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
     }
 
     .wood-bowl-rim {
       position: relative;
-      width: 280px;
-      height: 280px;
+      width: 284px;
+      height: 284px;
       border-radius: 50%;
-      padding: 14px;
+      padding: 12px;
       background: linear-gradient(145deg, #73401f 0%, #3b1d0b 52%, #5c3217 100%);
       border: 3px solid var(--brass);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.78), inset 0 2px 5px rgba(255, 215, 160, 0.25);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-svg-rotor {
+      width: 256px;
+      height: 256px;
+      border-radius: 50%;
+      display: block;
+      transform: rotate(0deg);
     }
 
     .ball-orbit {
       position: absolute;
-      inset: 6px;
+      inset: 10px;
       border-radius: 50%;
       pointer-events: none;
-      z-index: 5;
       transform: rotate(0deg);
     }
 
     .ivory-ball {
       position: absolute;
-      top: 14px;
+      top: 10px;
       left: 50%;
       width: 12px;
       height: 12px;
       margin-left: -6px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d8e0ed 70%, #8690a3 100%);
-      border: 1px solid #4c5566;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
-      transition: top 1.45s cubic-bezier(0.2, 0.85, 0.25, 1);
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d8e0ed 75%, #8690a3 100%);
+      border: 1px solid #3d4452;
+      transition: top 1.4s cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
-    .ivory-ball.settled {
-      top: 32px;
-    }
-
-    .roulette-rotor {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 2px solid #d4af5a;
-      overflow: hidden;
-      background-color: #121722;
-      transform: rotate(0deg);
-    }
-
-    .wheel-pocket-tile {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 22px;
-      height: 120px;
-      margin-left: -11px;
-      margin-top: -120px;
-      transform-origin: 50% 120px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 5px;
-      border-left: 1px solid rgba(255, 224, 138, 0.35);
-      border-right: 1px solid rgba(255, 224, 138, 0.35);
-      user-select: none;
-    }
-
-    .wheel-pocket-tile.w-red {
-      background-color: var(--crimson);
-    }
-
-    .wheel-pocket-tile.w-black {
-      background-color: var(--black-pocket);
-    }
-
-    .wheel-pocket-tile.w-green {
-      background-color: var(--green-zero);
-    }
-
-    .wheel-pocket-num {
-      font-size: 0.64rem;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1;
-      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
+    .ivory-ball.in-pocket {
+      top: 34px;
     }
 
     .brass-turret {
-      position: relative;
-      z-index: 4;
-      width: 94px;
-      height: 94px;
+      position: absolute;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #2c364f 0%, #101522 80%);
       border: 3px solid var(--brass);
@@ -688,24 +578,24 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
     }
 
     .wheel-result-num {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
       line-height: 1.05;
     }
 
     .wheel-result-color {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .slip-summary-box {
-      background: linear-gradient(180deg, #182034 0%, #0e1320 100%);
+      background: #111726;
       border: 1px solid #394869;
       border-radius: 10px;
       padding: 8px 12px;
@@ -715,9 +605,7 @@
       text-align: center;
     }
 
-    .slip-summary-box strong {
-      color: var(--brass-bright);
-    }
+    .slip-summary-box strong { color: var(--brass-bright); }
 
     .roulette-felt-board {
       background: radial-gradient(ellipse at 50% 25%, var(--felt-center) 0%, var(--felt-edge) 100%);
@@ -725,7 +613,6 @@
       outline: 2px solid var(--brass);
       border-radius: 22px;
       padding: 15px;
-      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.65), 0 10px 22px rgba(0, 0, 0, 0.55);
     }
 
     .dozens-grid {
@@ -755,22 +642,15 @@
       text-align: center;
     }
 
-    .spot-btn.red-bet {
-      background: linear-gradient(180deg, #b81d2e 0%, #7d111d 100%);
-    }
-
-    .spot-btn.black-bet {
-      background: linear-gradient(180deg, #1e2433 0%, #0d1017 100%);
-    }
+    .spot-btn.red-bet { background: linear-gradient(180deg, #b81d2e 0%, #7d111d 100%); }
+    .spot-btn.black-bet { background: linear-gradient(180deg, #1e2433 0%, #0d1017 100%); }
 
     .spot-btn.has-chip {
       border-color: var(--brass-bright);
       outline: 2px solid var(--brass-bright);
     }
 
-    .zero-row {
-      margin-bottom: 8px;
-    }
+    .zero-row { margin-bottom: 8px; }
 
     .zero-btn {
       position: relative;
@@ -807,13 +687,8 @@
       color: #ffffff;
     }
 
-    .num-pocket-btn.p-red {
-      background: linear-gradient(180deg, #c72235 0%, #871220 100%);
-    }
-
-    .num-pocket-btn.p-black {
-      background: linear-gradient(180deg, #1e2433 0%, #0d1017 100%);
-    }
+    .num-pocket-btn.p-red { background: linear-gradient(180deg, #c72235 0%, #871220 100%); }
+    .num-pocket-btn.p-black { background: linear-gradient(180deg, #1e2433 0%, #0d1017 100%); }
 
     .num-pocket-btn.has-chip {
       border-color: var(--brass-bright);
@@ -831,9 +706,9 @@
       padding: 0 5px;
     }
 
-    /* Console Controls & Status */
+    /* Controls & Status */
     .controls-bar {
-      background: linear-gradient(180deg, #161d30 0%, #0e1320 100%);
+      background: #121828;
       border: 1px solid #32405e;
       border-radius: 14px;
       padding: 14px 16px;
@@ -842,7 +717,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
     .bet-row {
@@ -867,7 +741,7 @@
       padding: 6px 11px;
       border-radius: 999px;
       border: 2px dashed var(--brass);
-      background: linear-gradient(180deg, #2b2109 0%, #171104 100%);
+      background: #241b06;
       color: var(--brass-bright);
       font-size: 0.76rem;
       font-weight: 800;
@@ -894,32 +768,16 @@
       cursor: not-allowed;
     }
 
-    .btn-gold {
-      background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass) 100%);
-      color: #181104;
-    }
-
-    .btn-emerald {
-      background: linear-gradient(180deg, #1cb371 0%, var(--emerald) 100%);
-      color: #ffffff;
-    }
-
-    .btn-crimson {
-      background: linear-gradient(180deg, #eb3448 0%, var(--crimson) 100%);
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      background: linear-gradient(180deg, #1e2840 0%, #121826 100%);
-      color: var(--text);
-      border: 1px solid #394869;
-    }
+    .btn-gold { background: linear-gradient(180deg, var(--brass-bright) 0%, var(--brass) 100%); color: #181104; }
+    .btn-emerald { background: linear-gradient(180deg, #1cb371 0%, var(--emerald) 100%); color: #ffffff; }
+    .btn-crimson { background: linear-gradient(180deg, #eb3448 0%, var(--crimson) 100%); color: #ffffff; }
+    .btn-ghost { background: #1a2338; color: var(--text); border: 1px solid #394869; }
 
     .status-box {
       margin-top: 12px;
       padding: 11px 14px;
       border-radius: 10px;
-      background: linear-gradient(180deg, #121829 0%, #0c101c 100%);
+      background: #101624;
       border-left: 4px solid var(--brass);
       font-size: 0.88rem;
       color: #eaf0fa;
@@ -929,34 +787,21 @@
       margin-top: 14px;
       padding: 11px 14px;
       border-radius: 11px;
-      background: linear-gradient(180deg, #122138 0%, #0c1626 100%);
+      background: #101d30;
       border: 1px solid #2e5082;
       font-size: 0.78rem;
       color: #c8e0ff;
     }
 
     @media (max-width: 860px) {
-      .roulette-floor {
-        grid-template-columns: 1fr;
-      }
+      .roulette-floor { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .playing-card {
-        width: 64px;
-        height: 94px;
-        padding: 5px 6px;
-      }
-      .card-pip {
-        font-size: 1.38rem;
-      }
-      .reel-drum {
-        height: 88px;
-        font-size: 2.2rem;
-      }
-      .numbers-grid-36 {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .playing-card { width: 64px; height: 94px; padding: 5px 6px; }
+      .card-pip { font-size: 1.38rem; }
+      .reel-drum { height: 88px; font-size: 2.2rem; }
+      .numbers-grid-36 { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
@@ -1002,7 +847,7 @@
       <div class="lounge-header">
         <h2>The Salon — Start with <span>$100</span></h2>
         <p>
-          Wood-railed felt tables, recessed slot cabinets, and a numbered roulette wheel with a decelerating ball tuned for smooth PS4 play.
+          Wood-railed felt tables, recessed slot cabinets, and a true circular numbered roulette wheel with a slowing ball for PS4.
         </p>
       </div>
 
@@ -1029,7 +874,7 @@
         </div>
 
         <div class="table-card" onclick="switchView('roulette')">
-          <span class="card-tag tag-crimson">Numbered Wheel</span>
+          <span class="card-tag tag-crimson">Circular Wheel</span>
           <h3>Roulette</h3>
           <p>Bet multiple numbers (0–36), dozens, Red/Black, or Odd/Even as the ball slows into a pocket.</p>
           <div class="card-enter">Approach Wheel →</div>
@@ -1054,18 +899,14 @@
       <div class="casino-table-rail">
         <div class="felt-surface">
           <div>
-            <div class="zone-title">
-              Dealer <span class="badge-pill" id="bjDealerScore">?</span>
-            </div>
+            <div class="zone-title">Dealer <span class="badge-pill" id="bjDealerScore">?</span></div>
             <div class="cards-strip" id="bjDealerCards"></div>
           </div>
 
           <div class="felt-rule-stamp">Blackjack Pays 3 to 2 • Dealer Must Stand on 17</div>
 
           <div>
-            <div class="zone-title">
-              Player <span class="badge-pill" id="bjPlayerScore">0</span>
-            </div>
+            <div class="zone-title">Player <span class="badge-pill" id="bjPlayerScore">0</span></div>
             <div class="cards-strip" id="bjPlayerCards"></div>
           </div>
         </div>
@@ -1092,7 +933,7 @@
       <div class="status-box" id="bjStatus">Place a wager and press <strong>Deal</strong> (or <strong>✕</strong>).</div>
     </section>
 
-    <!-- SLOT CABINETS -->
+    <!-- SLOTS -->
     <section id="view-slots" class="view">
       <div class="section-head">
         <div>
@@ -1148,7 +989,7 @@
       <div class="status-box" id="slotStatus">Choose a slot cabinet, set your bet, and press <strong>Spin</strong> (or <strong>✕</strong>).</div>
     </section>
 
-    <!-- 5-CARD DRAW POKER -->
+    <!-- POKER -->
     <section id="view-poker" class="view">
       <div class="section-head">
         <div>
@@ -1161,9 +1002,7 @@
       <div class="casino-table-rail">
         <div class="felt-surface">
           <div>
-            <div class="zone-title">
-              Hand <span class="badge-pill" id="pokerHandName">Waiting</span>
-            </div>
+            <div class="zone-title">Hand <span class="badge-pill" id="pokerHandName">Waiting</span></div>
             <div class="cards-strip" id="pokerCards"></div>
           </div>
 
@@ -1189,7 +1028,7 @@
       <div class="status-box" id="pokerStatus">Deal 5 cards, toggle <strong>HOLD</strong> on keepers, and press <strong>Draw</strong> (<strong>✕</strong>).</div>
     </section>
 
-    <!-- ROULETTE (NUMBERED POCKETS + SLOWING BALL + MULTI-SPOT FELT) -->
+    <!-- ROULETTE -->
     <section id="view-roulette" class="view">
       <div class="section-head">
         <div>
@@ -1202,10 +1041,12 @@
       <div class="roulette-floor">
         <div class="wheel-bowl-card">
           <div class="wood-bowl-rim">
-            <div class="roulette-rotor" id="rouletteDisc"></div>
+            <svg id="rouletteSvgWheel" class="wheel-svg-rotor" viewBox="0 0 260 260" aria-label="Roulette Wheel"></svg>
+
             <div class="ball-orbit" id="rouletteBallOrbit">
-              <div class="ivory-ball settled" id="rouletteBall"></div>
+              <div class="ivory-ball in-pocket" id="rouletteBall"></div>
             </div>
+
             <div class="brass-turret">
               <div class="wheel-result-num" id="rouletteLastNum">—</div>
               <div class="wheel-result-color" id="rouletteLastColor">Ready</div>
@@ -1503,7 +1344,7 @@
       document.getElementById("bjStatus").textContent = msg;
     }
 
-    // --- SLOT CABINETS ---
+    // --- SLOTS ---
     const SLOT_MACHINES = {
       classic: {
         title: "Red Cherry Classic",
@@ -1622,7 +1463,7 @@
       }
     }
 
-    // --- 5-CARD DRAW POKER ---
+    // --- POKER ---
     let pokerDeck = [];
     let pokerHand = [];
     let pokerHeld = [false, false, false, false, false];
@@ -1731,7 +1572,7 @@
       }
     }
 
-    // --- ROULETTE (NUMBERED WHEEL POCKETS + BALL SLOWDOWN + MULTI-SPOT CHIPS) ---
+    // --- ROULETTE (SVG TRUE CIRCLE + NUMBERED POCKETS + BALL SLOWDOWN) ---
     const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
     const WHEEL_ORDER = [
       0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
@@ -1750,20 +1591,65 @@
       return RED_NUMBERS.has(n) ? "red" : "black";
     }
 
-    function buildNumberedWheel() {
-      const disc = document.getElementById("rouletteDisc");
-      disc.innerHTML = "";
-      const stepDeg = 360 / WHEEL_ORDER.length;
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function buildSvgWheel() {
+      const svg = document.getElementById("rouletteSvgWheel");
+      const ns = "http://www.w3.org/2000/svg";
+      svg.innerHTML = "";
+
+      const cx = 130;
+      const cy = 130;
+      const rOuter = 128;
+      const rInner = 52;
+      const step = 360 / WHEEL_ORDER.length;
 
       WHEEL_ORDER.forEach((num, idx) => {
-        const tile = document.createElement("div");
+        const startDeg = idx * step - step / 2;
+        const endDeg = startDeg + step;
+        const midDeg = idx * step;
+
+        const p1 = polarToCartesian(cx, cy, rOuter, startDeg);
+        const p2 = polarToCartesian(cx, cy, rOuter, endDeg);
+        const p3 = polarToCartesian(cx, cy, rInner, endDeg);
+        const p4 = polarToCartesian(cx, cy, rInner, startDeg);
+
+        const d = [
+          `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+          `A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+          `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+          `A ${rInner} ${rInner} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+          "Z"
+        ].join(" ");
+
         const color = getPocketColor(num);
-        const colorClass = color === "red" ? "w-red" : (color === "green" ? "w-green" : "w-black");
-        const angle = idx * stepDeg;
-        tile.className = "wheel-pocket-tile " + colorClass;
-        tile.style.transform = `rotate(${angle}deg)`;
-        tile.innerHTML = `<span class="wheel-pocket-num">${num}</span>`;
-        disc.appendChild(tile);
+        const fill = color === "red" ? "#cf2638" : (color === "green" ? "#0e7a41" : "#121722");
+
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", fill);
+        path.setAttribute("stroke", "#e5b84b");
+        path.setAttribute("stroke-width", "1");
+        svg.appendChild(path);
+
+        const labelPos = polarToCartesian(cx, cy, 108, midDeg);
+        const text = document.createElementNS(ns, "text");
+        text.setAttribute("x", labelPos.x.toFixed(2));
+        text.setAttribute("y", labelPos.y.toFixed(2));
+        text.setAttribute("fill", "#ffffff");
+        text.setAttribute("font-size", "9.5");
+        text.setAttribute("font-weight", "800");
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("dominant-baseline", "central");
+        text.setAttribute("transform", `rotate(${midDeg.toFixed(2)} ${labelPos.x.toFixed(2)} ${labelPos.y.toFixed(2)})`);
+        text.textContent = String(num);
+        svg.appendChild(text);
       });
     }
 
@@ -1915,21 +1801,20 @@
       const color = getPocketColor(landed);
       const stepDeg = 360 / WHEEL_ORDER.length;
 
-      const discEl = document.getElementById("rouletteDisc");
+      const discEl = document.getElementById("rouletteSvgWheel");
       const ballOrbitEl = document.getElementById("rouletteBallOrbit");
       const ballEl = document.getElementById("rouletteBall");
       const numEl = document.getElementById("rouletteLastNum");
       const colEl = document.getElementById("rouletteLastColor");
 
-      // Ball starts on outer rim track and drops inward onto the pocket ring as it slows down
-      ballEl.classList.remove("settled");
+      ballEl.classList.remove("in-pocket");
       numEl.textContent = "…";
       colEl.textContent = "BALL IN";
       numEl.style.color = "#ffe28f";
 
       const startWheelAngle = rouletteWheelAngle % 360;
       const startBallAngle = rouletteBallAngle % 360;
-      const targetWheelAngle = startWheelAngle + 720 + Math.floor(Math.random() * 120);
+      const targetWheelAngle = startWheelAngle + 720 + Math.floor(Math.random() * 90);
       const pocketScreenAngle = (pocketIndex * stepDeg + targetWheelAngle) % 360;
       const deltaBall = ((pocketScreenAngle - startBallAngle) % 360 + 360) % 360;
       const targetBallAngle = startBallAngle - 1080 + deltaBall;
@@ -1942,17 +1827,17 @@
         const p = Math.min(1, elapsed / durationMs);
 
         // Quartic deceleration so the ball visibly slows down as it nears the pocket
-        const easeOut = 1 - Math.pow(1 - p, 4);
-        const wheelEase = 1 - Math.pow(1 - p, 2.4);
+        const ballEase = 1 - Math.pow(1 - p, 4);
+        const wheelEase = 1 - Math.pow(1 - p, 2.2);
 
         const curWheel = startWheelAngle + (targetWheelAngle - startWheelAngle) * wheelEase;
-        const curBall = startBallAngle + (targetBallAngle - startBallAngle) * easeOut;
+        const curBall = startBallAngle + (targetBallAngle - startBallAngle) * ballEase;
 
         discEl.style.transform = `rotate(${curWheel.toFixed(2)}deg)`;
         ballOrbitEl.style.transform = `rotate(${curBall.toFixed(2)}deg)`;
 
         if (p >= 0.62) {
-          ballEl.classList.add("settled");
+          ballEl.classList.add("in-pocket");
           colEl.textContent = "SLOWING";
         }
 
@@ -1966,7 +1851,7 @@
         rouletteBallAngle = targetBallAngle % 360;
         discEl.style.transform = `rotate(${rouletteWheelAngle.toFixed(2)}deg)`;
         ballOrbitEl.style.transform = `rotate(${rouletteBallAngle.toFixed(2)}deg)`;
-        ballEl.classList.add("settled");
+        ballEl.classList.add("in-pocket");
 
         numEl.textContent = String(landed);
         numEl.style.color = color === "red" ? "#ff7383" : (color === "green" ? "#4ce89b" : "#ffffff");
@@ -2159,7 +2044,7 @@
       }
     }, 80);
 
-    buildNumberedWheel();
+    buildSvgWheel();
     buildRouletteNumbersGrid();
     renderRouletteChips();
     updateBankrollUI();
