@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELVET &amp; BRASS — 3D Lounge Casino</title>
+  <title>VELVET &amp; BRASS — Animated 3D Lounge Casino</title>
   <style>
     :root {
-      --bg-dark: #090b10;
-      --bg-elevated: #121622;
-      --gold: #f5c451;
-      --gold-dim: #9e7721;
-      --crimson: #e03c4e;
-      --emerald: #178a5b;
-      --felt-dark: #0b3d29;
-      --felt-light: #166343;
-      --text: #f3f5fa;
-      --muted: #98a2b8;
-      --glass: rgba(20, 25, 38, 0.78);
-      --border: rgba(245, 196, 81, 0.24);
+      --bg-dark: #07090f;
+      --bg-elevated: #111625;
+      --gold: #ffd15c;
+      --gold-deep: #b88418;
+      --crimson: #ff3b54;
+      --emerald: #19b875;
+      --cyan: #57b6ff;
+      --felt-dark: #083322;
+      --felt-light: #16754e;
+      --text: #f5f7fc;
+      --muted: #9aa5be;
+      --glass: rgba(16, 21, 34, 0.78);
+      --border: rgba(255, 209, 92, 0.28);
     }
 
     * {
@@ -30,12 +31,79 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% -10%, rgba(245, 196, 81, 0.16), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(23, 138, 91, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(224, 60, 78, 0.14), transparent 45%),
+        radial-gradient(circle at 50% -8%, rgba(255, 209, 92, 0.22), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(25, 184, 117, 0.2), transparent 48%),
+        radial-gradient(circle at 88% 82%, rgba(255, 59, 84, 0.16), transparent 48%),
         var(--bg-dark);
       color: var(--text);
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Ambient Suit Particles */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-suit {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.5rem;
+      opacity: 0.12;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 209, 92, 0.25));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.14;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(22px) rotate(180deg) scale(1.05);
+      }
+      88% {
+        opacity: 0.12;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(-18px) rotate(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* Win Burst FX */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: sparkFly 0.95s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(540deg);
+        opacity: 0;
+      }
     }
 
     /* Top HUD / Menu Bar */
@@ -48,11 +116,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 24px;
-      background: rgba(10, 13, 20, 0.88);
-      backdrop-filter: blur(14px);
+      padding: 13px 24px;
+      background: rgba(8, 11, 18, 0.86);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
     }
 
     .brand {
@@ -63,24 +131,32 @@
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #ffd875, #b4831e);
-      color: #141006;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #ffe394, #c58d1b);
+      color: #151005;
       font-weight: 900;
       font-size: 1.15rem;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 18px rgba(245, 196, 81, 0.35), inset 0 1px 1px rgba(255,255,255,0.65);
-      transform: perspective(400px) rotateY(-12deg);
+      box-shadow: 0 8px 22px rgba(255, 209, 92, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      animation: badgeFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: perspective(400px) rotateY(-12deg) translateY(0); }
+      50% { transform: perspective(400px) rotateY(12deg) translateY(-2px); }
     }
 
     .brand h1 {
-      font-size: 1.05rem;
-      letter-spacing: 0.12em;
+      font-size: 1.06rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--gold);
+      background: linear-gradient(90deg, #ffe59e, var(--gold), #e5a828);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .brand span {
@@ -97,27 +173,30 @@
     }
 
     .nav-btn {
+      position: relative;
       background: rgba(255, 255, 255, 0.04);
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.09);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.2, 0.85, 0.3, 1);
+      overflow: hidden;
     }
 
     .nav-btn:hover {
-      border-color: var(--gold-dim);
-      transform: translateY(-1px);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
     }
 
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(245, 196, 81, 0.24), rgba(245, 196, 81, 0.08));
+      background: linear-gradient(135deg, rgba(255, 209, 92, 0.25), rgba(255, 209, 92, 0.08));
       border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 20px rgba(245, 196, 81, 0.2);
+      box-shadow: 0 0 22px rgba(255, 209, 92, 0.26);
     }
 
     .hud-right {
@@ -130,18 +209,31 @@
     .wallet-box {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: linear-gradient(145deg, #1a2030, #10141f);
+      gap: 11px;
+      background: linear-gradient(145deg, #1b2234, #0f1421);
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.48);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .wallet-box.pulse-win {
+      transform: scale(1.06);
+      box-shadow: 0 0 28px rgba(92, 242, 166, 0.55);
+      border-color: #5cf2a6;
+    }
+
+    .wallet-box.pulse-loss {
+      transform: scale(0.97);
+      box-shadow: 0 0 24px rgba(255, 59, 84, 0.45);
+      border-color: var(--crimson);
     }
 
     .bankroll-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--muted);
     }
 
@@ -149,124 +241,176 @@
       font-size: 1.15rem;
       font-weight: 800;
       color: #5cf2a6;
-      text-shadow: 0 0 14px rgba(92, 242, 166, 0.3);
+      text-shadow: 0 0 14px rgba(92, 242, 166, 0.35);
+      font-variant-numeric: tabular-nums;
     }
 
     .btn-sm {
       padding: 6px 10px;
       font-size: 0.75rem;
       border-radius: 8px;
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(255, 209, 92, 0.38);
+      background: rgba(255, 209, 92, 0.13);
       color: var(--gold);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       transition: 0.18s;
     }
 
     .btn-sm:hover {
-      background: rgba(245, 196, 81, 0.24);
+      background: rgba(255, 209, 92, 0.26);
+      transform: translateY(-1px);
     }
 
     /* Main Container */
     main {
+      position: relative;
+      z-index: 1;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 20px 60px;
+      padding: 28px 20px 64px;
     }
 
     .view {
       display: none;
-      animation: fadeIn 0.28s ease;
     }
 
     .view.active {
       display: block;
+      animation: stageEnter 0.38s cubic-bezier(0.18, 0.9, 0.32, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes stageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    /* Lobby 3D Cards */
+    /* Animated Shimmer Banner */
     .hero-banner {
+      position: relative;
       text-align: center;
       margin-bottom: 30px;
-      padding: 26px 20px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      padding: 30px 22px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
       border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 209, 92, 0.12), transparent);
+      transform: skewX(-22deg);
+      animation: sheenSweep 6.5s ease-in-out infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 70% { left: -120%; }
+      100% { left: 180%; }
     }
 
     .hero-banner h2 {
-      font-size: clamp(1.6rem, 3.6vw, 2.5rem);
-      font-weight: 800;
+      font-size: clamp(1.65rem, 3.8vw, 2.6rem);
+      font-weight: 900;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .hero-banner h2 span {
       color: var(--gold);
+      text-shadow: 0 0 24px rgba(255, 209, 92, 0.45);
     }
 
     .hero-banner p {
       color: var(--muted);
-      max-width: 680px;
+      max-width: 690px;
       margin: 0 auto;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      line-height: 1.5;
     }
 
+    /* Lobby 3D Interactive Tiles */
     .lobby-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 22px;
-      perspective: 1100px;
+      perspective: 1200px;
     }
 
     .game-tile {
       position: relative;
-      background: linear-gradient(160deg, #1b2234, #0f131e);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px;
-      padding: 24px;
+      background: linear-gradient(160deg, #1d253a, #0e1320);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 25px;
       cursor: pointer;
       transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.34s cubic-bezier(0.2, 0.88, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .game-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 209, 92, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
 
     .game-tile:hover {
-      transform: translateY(-8px) rotateX(6deg) rotateY(-4deg);
+      transform: translateY(-9px) rotateX(7deg) rotateY(-5deg);
       border-color: var(--gold);
-      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 196, 81, 0.16);
+      box-shadow: 0 30px 56px rgba(0, 0, 0, 0.78), 0 0 32px rgba(255, 209, 92, 0.22);
+    }
+
+    .game-tile:hover::after {
+      opacity: 1;
     }
 
     .tile-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       margin-bottom: 16px;
-      transform: translateZ(24px);
-      background: rgba(245, 196, 81, 0.12);
-      border: 1px solid rgba(245, 196, 81, 0.28);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      transform: translateZ(26px);
+      background: linear-gradient(145deg, rgba(255, 209, 92, 0.2), rgba(255, 209, 92, 0.05));
+      border: 1px solid rgba(255, 209, 92, 0.35);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .game-tile:hover .tile-icon {
+      transform: translateZ(38px) scale(1.08) rotate(-4deg);
     }
 
     .game-tile h3 {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       margin-bottom: 8px;
       transform: translateZ(18px);
     }
 
     .game-tile p {
       color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.45;
+      font-size: 0.87rem;
+      line-height: 1.48;
       margin-bottom: 18px;
       transform: translateZ(12px);
     }
@@ -276,11 +420,16 @@
       align-items: center;
       gap: 6px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      transform: translateZ(20px);
+      letter-spacing: 0.08em;
+      transform: translateZ(22px);
+      transition: transform 0.25s ease;
+    }
+
+    .game-tile:hover .tile-cta {
+      transform: translateZ(28px) translateX(5px);
     }
 
     /* 3D Table / Stage Styling */
@@ -294,124 +443,161 @@
     }
 
     .game-title-group h2 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: var(--gold);
+      text-shadow: 0 0 18px rgba(255, 209, 92, 0.25);
     }
 
     .game-title-group p {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     .stage-3d {
-      perspective: 1200px;
+      perspective: 1250px;
       margin-bottom: 20px;
     }
 
     .felt-table {
       position: relative;
-      min-height: 390px;
-      padding: 28px 22px;
-      border-radius: 34px;
+      min-height: 395px;
+      padding: 28px 24px;
+      border-radius: 36px;
       background:
-        radial-gradient(circle at 50% 35%, var(--felt-light), var(--felt-dark) 78%);
-      border: 10px solid #2a180d;
-      outline: 2px solid rgba(245, 196, 81, 0.35);
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), transparent 55%),
+        radial-gradient(circle at 50% 42%, var(--felt-light), var(--felt-dark) 80%);
+      border: 10px solid #2b180c;
+      outline: 2px solid rgba(255, 209, 92, 0.4);
       box-shadow:
-        inset 0 0 65px rgba(0, 0, 0, 0.65),
-        0 28px 60px rgba(0, 0, 0, 0.75),
-        0 12px 0 #160c06;
+        inset 0 0 70px rgba(0, 0, 0, 0.7),
+        0 30px 65px rgba(0, 0, 0, 0.8),
+        0 14px 0 #150b05;
       transform: rotateX(7deg);
       transform-style: preserve-3d;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+      transition: box-shadow 0.35s ease;
+    }
+
+    .felt-table.win-glow {
+      box-shadow:
+        inset 0 0 75px rgba(25, 184, 117, 0.28),
+        0 0 42px rgba(92, 242, 166, 0.35),
+        0 30px 65px rgba(0, 0, 0, 0.8),
+        0 14px 0 #150b05;
+    }
+
+    .felt-table.shake {
+      animation: tableShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes tableShake {
+      0%, 100% { transform: rotateX(7deg) translateX(0); }
+      20% { transform: rotateX(7deg) translateX(-10px) rotateZ(-0.6deg); }
+      40% { transform: rotateX(7deg) translateX(10px) rotateZ(0.6deg); }
+      60% { transform: rotateX(7deg) translateX(-6px); }
+      80% { transform: rotateX(7deg) translateX(6px); }
     }
 
     .zone-label {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: rgba(255, 255, 255, 0.68);
-      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .score-pill {
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 2px 9px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 209, 92, 0.32);
+      padding: 3px 10px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    /* Playing Cards with 3D Depth */
+    /* Animated 3D Cards */
     .cards-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 13px;
       min-height: 118px;
       align-items: center;
     }
 
     .playing-card {
-      width: 78px;
-      height: 112px;
-      border-radius: 11px;
-      background: linear-gradient(160deg, #ffffff, #e9edf5);
-      color: #141821;
+      width: 80px;
+      height: 114px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #ffffff, #e8edf6);
+      color: #131822;
       padding: 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       font-weight: 800;
       box-shadow:
-        0 12px 22px rgba(0, 0, 0, 0.55),
-        0 3px 0 #b7c0d1,
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transform: translateZ(18px);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+        0 14px 24px rgba(0, 0, 0, 0.58),
+        0 3px 0 #b4becf,
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transform: translateZ(20px);
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s ease;
+      animation: cardDealIn 0.36s cubic-bezier(0.18, 0.9, 0.32, 1.15) backwards;
       user-select: none;
     }
 
+    @keyframes cardDealIn {
+      0% {
+        opacity: 0;
+        transform: translateZ(60px) translateY(-38px) rotateY(75deg) scale(0.84);
+      }
+      100% {
+        opacity: 1;
+        transform: translateZ(20px) translateY(0) rotateY(0deg) scale(1);
+      }
+    }
+
     .playing-card:hover {
-      transform: translateZ(30px) translateY(-6px);
+      transform: translateZ(34px) translateY(-7px) rotate(-1.5deg);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.68), 0 3px 0 #b4becf;
     }
 
     .poker-card-wrap.focused .playing-card {
-      outline: 3px solid #68a8ff;
-      box-shadow: 0 0 22px rgba(104, 168, 255, 0.65), 0 14px 24px rgba(0, 0, 0, 0.6);
-      transform: translateZ(28px) translateY(-4px);
+      outline: 3px solid var(--cyan);
+      box-shadow: 0 0 24px rgba(87, 182, 255, 0.7), 0 16px 26px rgba(0, 0, 0, 0.65);
+      transform: translateZ(30px) translateY(-5px);
     }
 
     .playing-card.red {
-      color: #d62839;
+      color: #dc263b;
     }
 
     .playing-card.face-down {
       background:
         repeating-linear-gradient(
           45deg,
-          #7a1c28,
-          #7a1c28 8px,
-          #59121b 8px,
-          #59121b 16px
+          #891c2b,
+          #891c2b 8px,
+          #5c111c 8px,
+          #5c111c 16px
         );
-      border: 3px solid #f5c451;
+      border: 3px solid var(--gold);
       color: transparent;
     }
 
     .card-corner {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       line-height: 1;
     }
 
     .card-center {
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       text-align: center;
       line-height: 1;
     }
@@ -423,7 +609,7 @@
     /* Controls Panel */
     .controls-panel {
       background: var(--glass);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px 20px;
@@ -432,7 +618,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
     .bet-group {
@@ -446,28 +632,29 @@
       width: 96px;
       padding: 9px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.45);
       color: var(--text);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .chip-btn {
       padding: 8px 11px;
       border-radius: 999px;
-      border: 1px dashed rgba(245, 196, 81, 0.55);
-      background: rgba(245, 196, 81, 0.1);
+      border: 1px dashed rgba(255, 209, 92, 0.62);
+      background: rgba(255, 209, 92, 0.11);
       color: var(--gold);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: 0.15s;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
 
     .chip-btn:hover {
-      background: rgba(245, 196, 81, 0.25);
-      transform: translateY(-1px);
+      background: rgba(255, 209, 92, 0.25);
+      transform: translateY(-2px) scale(1.04);
     }
 
     .action-group {
@@ -477,114 +664,148 @@
     }
 
     .btn {
+      position: relative;
       padding: 10px 18px;
       border-radius: 11px;
       border: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+      overflow: hidden;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
     }
 
     .btn:disabled {
-      opacity: 0.42;
+      opacity: 0.4;
       cursor: not-allowed;
       transform: none;
     }
 
     .btn:not(:disabled):active {
-      transform: translateY(2px);
+      transform: translateY(2px) scale(0.98);
     }
 
     .btn-gold {
-      background: linear-gradient(145deg, #ffd875, #d19924);
-      color: #161106;
-      box-shadow: 0 8px 20px rgba(245, 196, 81, 0.3);
+      background: linear-gradient(145deg, #ffe28a, #d59b20);
+      color: #161005;
+      box-shadow: 0 8px 22px rgba(255, 209, 92, 0.34);
     }
 
     .btn-emerald {
-      background: linear-gradient(145deg, #25b87b, #126b46);
+      background: linear-gradient(145deg, #27cb85, #11734a);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(23, 138, 91, 0.3);
+      box-shadow: 0 8px 22px rgba(25, 184, 117, 0.34);
     }
 
     .btn-crimson {
-      background: linear-gradient(145deg, #ff5467, #b52233);
+      background: linear-gradient(145deg, #ff566c, #b81e32);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(224, 60, 78, 0.3);
+      box-shadow: 0 8px 22px rgba(255, 59, 84, 0.34);
     }
 
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .status-banner {
       margin-top: 14px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.52);
       border-left: 4px solid var(--gold);
-      font-size: 0.92rem;
-      color: #e6ecf8;
+      font-size: 0.93rem;
+      color: #ebf0fa;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      animation: bannerPop 0.25s ease;
+    }
+
+    @keyframes bannerPop {
+      from { transform: translateX(-6px); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
     }
 
     .ps4-legend {
-      margin-top: 10px;
-      padding: 10px 14px;
+      margin-top: 12px;
+      padding: 11px 15px;
       border-radius: 12px;
-      background: rgba(104, 168, 255, 0.07);
-      border: 1px solid rgba(104, 168, 255, 0.22);
-      font-size: 0.78rem;
-      color: #c7dcfb;
+      background: rgba(87, 182, 255, 0.08);
+      border: 1px solid rgba(87, 182, 255, 0.25);
+      font-size: 0.79rem;
+      color: #cde3ff;
     }
 
-    /* 3D Slot Cabinet */
+    /* Animated 3D Slot Cabinet */
     .slot-cabinet {
       margin: 0 auto;
       max-width: 560px;
-      background: linear-gradient(165deg, #2c1928, #140c14);
+      width: 100%;
+      background: linear-gradient(165deg, #321a2d, #130b14);
       border: 3px solid var(--gold);
-      border-radius: 26px;
+      border-radius: 28px;
       padding: 26px;
       box-shadow:
-        0 26px 55px rgba(0, 0, 0, 0.78),
-        inset 0 2px 6px rgba(255, 255, 255, 0.16),
-        0 0 35px rgba(245, 196, 81, 0.15);
-      transform: perspective(900px) rotateX(4deg);
+        0 28px 60px rgba(0, 0, 0, 0.82),
+        inset 0 2px 8px rgba(255, 255, 255, 0.18),
+        0 0 38px rgba(255, 209, 92, 0.2);
+      transform: perspective(950px) rotateX(4deg);
+    }
+
+    .slot-cabinet.jackpot {
+      animation: jackpotGlow 0.65s ease 3;
+    }
+
+    @keyframes jackpotGlow {
+      0%, 100% { box-shadow: 0 0 38px rgba(255, 209, 92, 0.25); }
+      50% { box-shadow: 0 0 75px rgba(92, 242, 166, 0.8), 0 0 45px rgba(255, 209, 92, 0.8); }
     }
 
     .reels-window {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      background: #090b10;
+      background: #080a10;
       padding: 18px;
-      border-radius: 16px;
-      border: 2px solid rgba(245, 196, 81, 0.35);
-      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.9);
+      border-radius: 18px;
+      border: 2px solid rgba(255, 209, 92, 0.4);
+      box-shadow: inset 0 14px 28px rgba(0, 0, 0, 0.92);
     }
 
     .reel {
-      height: 116px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #161b26 0%, #2a3245 50%, #161b26 100%);
+      height: 118px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #151a26 0%, #2d374d 50%, #151a26 100%);
       display: grid;
       place-items: center;
-      font-size: 3.1rem;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
+      font-size: 3.2rem;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.88);
       user-select: none;
+      transition: transform 0.2s cubic-bezier(0.2, 0.95, 0.3, 1.2);
     }
 
     .reel.spinning {
-      animation: reelPulse 0.12s infinite alternate;
-      filter: blur(0.6px);
+      animation: reelBlurSpin 0.1s infinite linear;
+      filter: blur(1.2px);
     }
 
-    @keyframes reelPulse {
-      from { transform: scaleY(0.95); }
-      to { transform: scaleY(1.04); }
+    .reel.landed {
+      animation: reelLandBounce 0.32s cubic-bezier(0.2, 0.95, 0.3, 1.3);
+    }
+
+    @keyframes reelBlurSpin {
+      0% { transform: translateY(-4px) scaleY(0.94); }
+      50% { transform: translateY(4px) scaleY(1.05); }
+      100% { transform: translateY(-4px) scaleY(0.94); }
+    }
+
+    @keyframes reelLandBounce {
+      0% { transform: scale(1.18); }
+      100% { transform: scale(1); }
     }
 
     .paytable-mini {
@@ -592,7 +813,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
@@ -612,15 +833,16 @@
 
     .revolver-wheel {
       position: relative;
-      width: 210px;
-      height: 210px;
+      width: 214px;
+      height: 214px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #6d768a, #242936 72%, #12151d);
-      border: 6px solid #9aa4b8;
+      background: radial-gradient(circle at 32% 28%, #7d879c, #242a38 72%, #10131a);
+      border: 6px solid #a6b0c4;
       box-shadow:
-        0 20px 38px rgba(0, 0, 0, 0.75),
-        inset 0 0 24px rgba(0, 0, 0, 0.85);
-      transition: transform 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+        0 22px 42px rgba(0, 0, 0, 0.8),
+        inset 0 0 26px rgba(0, 0, 0, 0.88),
+        0 0 24px rgba(255, 209, 92, 0.12);
+      transition: transform 0.72s cubic-bezier(0.18, 0.9, 0.3, 1.16);
     }
 
     .chamber-hole {
@@ -628,21 +850,27 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #050608, #1c202b);
-      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at 30% 30%, #040507, #1d222e);
+      border: 2px solid rgba(255, 255, 255, 0.18);
       top: 50%;
       left: 50%;
       margin: -19px 0 0 -19px;
-      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.95);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.96);
     }
 
     .firing-pointer {
       width: 0;
       height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 20px solid var(--crimson);
-      filter: drop-shadow(0 4px 10px rgba(224, 60, 78, 0.6));
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 22px solid var(--crimson);
+      filter: drop-shadow(0 4px 14px rgba(255, 59, 84, 0.75));
+      animation: pointerPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pointerPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
     }
 
     .roulette-stats {
@@ -654,34 +882,41 @@
     }
 
     .roulette-stats .stat-chip {
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 7px 13px;
       border-radius: 10px;
+      font-variant-numeric: tabular-nums;
     }
 
     .poker-card-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .hold-toggle {
-      padding: 4px 10px;
+      padding: 4px 11px;
       font-size: 0.72rem;
       font-weight: 800;
       border-radius: 7px;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.5);
       color: #fff;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .hold-toggle:hover:not(:disabled) {
+      transform: scale(1.06);
     }
 
     .hold-toggle.held {
       background: var(--gold);
       color: #161106;
       border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 209, 92, 0.45);
     }
 
     @media (max-width: 640px) {
@@ -697,12 +932,15 @@
   </style>
 </head>
 <body>
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="brand" onclick="switchView('lobby')">
       <div class="brand-badge">V&amp;B</div>
       <div>
         <h1>Velvet &amp; Brass</h1>
-        <span>3D Lounge Casino</span>
+        <span>Animated 3D Casino</span>
       </div>
     </div>
 
@@ -715,7 +953,9 @@
     </nav>
 
     <div class="hud-right">
-      <div class="wallet-box" id="ps4Badge" style="border-color: rgba(152, 162, 184, 0.25);">
+      <button class="btn-sm" id="soundToggleBtn" onclick="toggleSound()" title="Toggle synthesized casino audio">🔊 SFX On</button>
+
+      <div class="wallet-box" id="ps4Badge" style="border-color: rgba(154, 165, 190, 0.25);">
         <div>
           <div class="bankroll-label">PS4 Pad</div>
           <div id="ps4StatusText" style="font-size:0.82rem;font-weight:700;color:var(--muted);">
@@ -724,12 +964,12 @@
         </div>
       </div>
 
-      <div class="wallet-box">
+      <div class="wallet-box" id="walletBox">
         <div>
           <div class="bankroll-label">Bankroll</div>
           <div class="bankroll-amount" id="bankrollDisplay">$100.00</div>
         </div>
-        <button class="btn-sm" onclick="topUpBankroll()" title="Reset or add $100 starter chips">+$100 Reset</button>
+        <button class="btn-sm" onclick="topUpBankroll()" title="Reset bankroll to $100">+$100 Reset</button>
       </div>
     </div>
   </header>
@@ -738,9 +978,9 @@
     <!-- LOBBY MENU -->
     <section id="view-lobby" class="view active">
       <div class="hero-banner">
-        <h2>Welcome to the Floor — Start with <span>$100</span></h2>
+        <h2>Step Into the Floor — Start with <span>$100</span></h2>
         <p>
-          Pick a table from the menu above or play with a connected PS4 controller. Use <strong>L1 / R1</strong> to cycle tables, <strong>D-Pad Left/Right</strong> to change bets, and <strong>✕ / ○ / □ / △</strong> for actions.
+          High-energy animated tables, glowing cabinets, synthesized sound effects, and full PS4 DualShock 4 support. Pick a game to chase a streak—and hit <strong>+$100 Reset</strong> anytime.
         </p>
       </div>
 
@@ -748,28 +988,28 @@
         <div class="game-tile" onclick="switchView('blackjack')">
           <div class="tile-icon">🃏</div>
           <h3>Blackjack 21</h3>
-          <p>Beat the dealer to 21 without busting. Blackjacks pay 3:2 with hit, stand, and double-down controls.</p>
+          <p>Animated 3D card flips, 3:2 Blackjacks, Hit, Stand, and Double Down against the dealer.</p>
           <div class="tile-cta">Enter Table →</div>
         </div>
 
         <div class="game-tile" onclick="switchView('slots')">
           <div class="tile-icon">🎰</div>
           <h3>Neon &amp; Gold Slots</h3>
-          <p>Three-reel 3D cabinet packed with cherries, bells, diamonds, and sevens up to 25× your spin bet.</p>
+          <p>High-speed spinning reels with bounce landings, jackpot bursts, and multipliers up to 25×.</p>
           <div class="tile-cta">Spin Reels →</div>
         </div>
 
         <div class="game-tile" onclick="switchView('poker')">
           <div class="tile-icon">♠️</div>
           <h3>5-Card Draw Poker</h3>
-          <p>Draw five cards, hold your keepers, swap the rest, and get paid on Pairs, Two Pair, Trips, Straights, Flushes &amp; more.</p>
+          <p>Lock in your keepers, swap the rest with crisp card animations, and score big poker hands.</p>
           <div class="tile-cta">Play Hand →</div>
         </div>
 
         <div class="game-tile" onclick="switchView('roulette')">
           <div class="tile-icon">🎯</div>
           <h3>Chamber Risk</h3>
-          <p>High-tension 6-chamber cylinder game. Each safe pull multiplies your pot—cash out before hitting the live chamber.</p>
+          <p>Watch the 6-chamber cylinder spin and click chamber-by-chamber as your cash-out multiplier climbs.</p>
           <div class="tile-cta">Test Luck →</div>
         </div>
       </div>
@@ -790,7 +1030,7 @@
       </div>
 
       <div class="stage-3d">
-        <div class="felt-table">
+        <div class="felt-table" id="bjTable">
           <div>
             <div class="zone-label">
               Dealer Hand <span class="score-pill" id="bjDealerScore">?</span>
@@ -839,8 +1079,8 @@
       </div>
 
       <div class="stage-3d">
-        <div class="felt-table" style="justify-content:center;align-items:center;">
-          <div class="slot-cabinet">
+        <div class="felt-table" id="slotTable" style="justify-content:center;align-items:center;">
+          <div class="slot-cabinet" id="slotCabinet">
             <div class="reels-window">
               <div class="reel" id="reel0">🍒</div>
               <div class="reel" id="reel1">💎</div>
@@ -885,7 +1125,7 @@
       </div>
 
       <div class="stage-3d">
-        <div class="felt-table">
+        <div class="felt-table" id="pokerTable">
           <div>
             <div class="zone-label">
               Your 5-Card Hand <span class="score-pill" id="pokerHandName">Waiting</span>
@@ -924,7 +1164,7 @@
       </div>
 
       <div class="stage-3d">
-        <div class="felt-table">
+        <div class="felt-table" id="rrTable">
           <div class="cylinder-stage">
             <div class="firing-pointer" title="Active Firing Position"></div>
             <div class="revolver-wheel" id="revolverWheel">
@@ -966,23 +1206,184 @@
   </main>
 
   <script>
+    // --- Ambient Suit Particles & Tilt Sheen ---
+    (function initAmbientParticles() {
+      const layer = document.getElementById("ambientLayer");
+      const glyphs = ["♠", "♥", "♦", "♣", "✦"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-suit";
+        const g = glyphs[i % glyphs.length];
+        el.textContent = g;
+        el.style.left = (Math.random() * 96) + "%";
+        el.style.animationDuration = (11 + Math.random() * 11) + "s";
+        el.style.animationDelay = (-Math.random() * 14) + "s";
+        el.style.fontSize = (1.15 + Math.random() * 1.1) + "rem";
+        if (g === "♥" || g === "♦") el.style.color = "#ff5b70";
+        else el.style.color = "#ffd15c";
+        layer.appendChild(el);
+      }
+
+      document.querySelectorAll(".game-tile").forEach(tile => {
+        tile.addEventListener("mousemove", (e) => {
+          const rect = tile.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          tile.style.setProperty("--mx", x + "%");
+          tile.style.setProperty("--my", y + "%");
+        });
+      });
+    })();
+
+    // --- Synthesized Web Audio Casino SFX ---
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudio() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      btn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
+      if (soundEnabled) playTone(580, 0.08, "triangle", 0.08);
+    }
+
+    function playTone(freq, duration, type = "sine", gainVal = 0.09, delay = 0) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function sfxCard() {
+      playTone(320, 0.06, "triangle", 0.08);
+      playTone(540, 0.04, "sine", 0.05, 0.02);
+    }
+
+    function sfxClick() {
+      playTone(720, 0.045, "square", 0.04);
+    }
+
+    function sfxWin(big = false) {
+      const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99];
+      notes.forEach((n, idx) => playTone(n, 0.16, "triangle", 0.1, idx * 0.08));
+    }
+
+    function sfxLoss() {
+      playTone(250, 0.16, "sawtooth", 0.07, 0);
+      playTone(175, 0.22, "sawtooth", 0.07, 0.12);
+    }
+
+    function spawnWinBurst(count = 26) {
+      const fx = document.getElementById("fxLayer");
+      const colors = ["#ffd15c", "#5cf2a6", "#57b6ff", "#ff5b70", "#ffffff"];
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.42;
+
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const dist = 110 + Math.random() * 240;
+        spark.style.left = cx + "px";
+        spark.style.top = cy + "px";
+        spark.style.background = colors[i % colors.length];
+        spark.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        spark.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        fx.appendChild(spark);
+        setTimeout(() => spark.remove(), 1000);
+      }
+    }
+
+    function celebrateTable(tableId, big = false) {
+      const table = document.getElementById(tableId);
+      const wallet = document.getElementById("walletBox");
+      sfxWin(big);
+      spawnWinBurst(big ? 40 : 20);
+      if (table) {
+        table.classList.add("win-glow");
+        setTimeout(() => table.classList.remove("win-glow"), 950);
+      }
+      if (wallet) {
+        wallet.classList.add("pulse-win");
+        setTimeout(() => wallet.classList.remove("pulse-win"), 550);
+      }
+    }
+
+    function penalizeTable(tableId) {
+      const table = document.getElementById(tableId);
+      const wallet = document.getElementById("walletBox");
+      sfxLoss();
+      if (table) {
+        table.classList.add("shake");
+        setTimeout(() => table.classList.remove("shake"), 450);
+      }
+      if (wallet) {
+        wallet.classList.add("pulse-loss");
+        setTimeout(() => wallet.classList.remove("pulse-loss"), 400);
+      }
+    }
+
     // --- Shared Bankroll & Navigation ---
     let bankroll = 100.0;
+    let displayedBankroll = 100.0;
+    let bankrollRaf = null;
 
     function formatMoney(val) {
       return "$" + Number(val).toFixed(2);
     }
 
     function updateBankrollUI() {
-      document.getElementById("bankrollDisplay").textContent = formatMoney(bankroll);
+      const el = document.getElementById("bankrollDisplay");
+      if (bankrollRaf) cancelAnimationFrame(bankrollRaf);
+      const startVal = displayedBankroll;
+      const targetVal = bankroll;
+      const startTime = performance.now();
+      const dur = 320;
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        displayedBankroll = startVal + (targetVal - startVal) * eased;
+        el.textContent = formatMoney(displayedBankroll);
+        if (t < 1) {
+          bankrollRaf = requestAnimationFrame(step);
+        } else {
+          displayedBankroll = targetVal;
+          el.textContent = formatMoney(targetVal);
+        }
+      }
+      bankrollRaf = requestAnimationFrame(step);
     }
 
     function topUpBankroll() {
+      sfxWin(false);
       bankroll = 100.0;
       updateBankrollUI();
     }
 
     function switchView(viewName) {
+      sfxClick();
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + viewName).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -1003,10 +1404,12 @@
     }
 
     function setBet(inputId, amount) {
+      sfxClick();
       document.getElementById(inputId).value = Math.min(amount, Math.max(1, Math.floor(bankroll)));
     }
 
     function setMaxBet(inputId) {
+      sfxClick();
       document.getElementById(inputId).value = Math.max(1, Math.floor(bankroll));
     }
 
@@ -1028,8 +1431,11 @@
       return deck;
     }
 
-    function renderCardElement(card, faceDown = false) {
+    function renderCardElement(card, faceDown = false, animDelayMs = 0) {
       const div = document.createElement("div");
+      if (animDelayMs > 0) {
+        div.style.animationDelay = animDelayMs + "ms";
+      }
       if (faceDown) {
         div.className = "playing-card face-down";
         return div;
@@ -1078,10 +1484,10 @@
       pRow.innerHTML = "";
       dRow.innerHTML = "";
 
-      bjPlayer.forEach(c => pRow.appendChild(renderCardElement(c, false)));
+      bjPlayer.forEach((c, idx) => pRow.appendChild(renderCardElement(c, false, idx * 75)));
       bjDealer.forEach((c, idx) => {
         const hide = bjHideDealerHole && idx === 1;
-        dRow.appendChild(renderCardElement(c, hide));
+        dRow.appendChild(renderCardElement(c, hide, idx * 85));
       });
 
       document.getElementById("bjPlayerScore").textContent = bjPlayer.length ? bjHandValue(bjPlayer) : "0";
@@ -1107,6 +1513,7 @@
         document.getElementById("bjStatus").textContent = check.error;
         return;
       }
+      sfxCard();
       bjCurrentBet = check.amount;
       bankroll -= bjCurrentBet;
       updateBankrollUI();
@@ -1132,8 +1539,10 @@
         } else if (pVal === 21) {
           const payout = bjCurrentBet * 2.5;
           bankroll += payout;
+          celebrateTable("bjTable", true);
           document.getElementById("bjStatus").textContent = `Blackjack! You win ${formatMoney(payout - bjCurrentBet)} profit!`;
         } else {
+          penalizeTable("bjTable");
           document.getElementById("bjStatus").textContent = "Dealer has Blackjack. Better luck next hand.";
         }
         updateBankrollUI();
@@ -1145,6 +1554,7 @@
 
     function bjHit() {
       if (!bjActive) return;
+      sfxCard();
       bjPlayer.push(bjDeck.pop());
       renderBlackjack();
       const val = bjHandValue(bjPlayer);
@@ -1153,6 +1563,7 @@
         bjActive = false;
         setBjButtons(false);
         renderBlackjack();
+        penalizeTable("bjTable");
         document.getElementById("bjStatus").textContent = `Bust at ${val}! You lost $${bjCurrentBet}.`;
       } else if (val === 21) {
         bjStand();
@@ -1163,6 +1574,7 @@
 
     function bjDouble() {
       if (!bjActive || bankroll < bjCurrentBet) return;
+      sfxCard();
       bankroll -= bjCurrentBet;
       bjCurrentBet *= 2;
       updateBankrollUI();
@@ -1173,6 +1585,7 @@
         bjActive = false;
         setBjButtons(false);
         renderBlackjack();
+        penalizeTable("bjTable");
         document.getElementById("bjStatus").textContent = `Bust after doubling! Lost $${bjCurrentBet}.`;
         return;
       }
@@ -1188,6 +1601,7 @@
       while (bjHandValue(bjDealer) < 17) {
         bjDealer.push(bjDeck.pop());
       }
+      sfxCard();
       renderBlackjack();
 
       const pVal = bjHandValue(bjPlayer);
@@ -1197,8 +1611,10 @@
       if (dVal > 21 || pVal > dVal) {
         const returnAmt = bjCurrentBet * 2;
         bankroll += returnAmt;
+        celebrateTable("bjTable", false);
         msg = `You win! (${pVal} vs Dealer ${dVal}) — +$${bjCurrentBet} profit.`;
       } else if (pVal < dVal) {
+        penalizeTable("bjTable");
         msg = `Dealer wins (${dVal} vs Your ${pVal}). Lost $${bjCurrentBet}.`;
       } else {
         bankroll += bjCurrentBet;
@@ -1219,6 +1635,7 @@
         document.getElementById("slotStatus").textContent = check.error;
         return;
       }
+      sfxClick();
       const bet = check.amount;
       bankroll -= bet;
       updateBankrollUI();
@@ -1228,22 +1645,31 @@
       document.getElementById("slotStatus").textContent = "Spinning the reels...";
 
       const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
-      reels.forEach(r => r.classList.add("spinning"));
+      reels.forEach(r => {
+        r.classList.remove("landed");
+        r.classList.add("spinning");
+      });
 
       const interval = setInterval(() => {
         reels.forEach(r => {
           r.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
         });
+        playTone(420 + Math.random() * 140, 0.025, "sine", 0.025);
       }, 75);
 
       const finalSymbols = [0, 1, 2].map(() => SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
 
+      [0, 1, 2].forEach((idx) => {
+        setTimeout(() => {
+          reels[idx].classList.remove("spinning");
+          reels[idx].textContent = finalSymbols[idx];
+          reels[idx].classList.add("landed");
+          playTone(620 + idx * 110, 0.06, "triangle", 0.06);
+        }, 720 + idx * 170);
+      });
+
       setTimeout(() => {
         clearInterval(interval);
-        reels.forEach((r, idx) => {
-          r.classList.remove("spinning");
-          r.textContent = finalSymbols[idx];
-        });
 
         const [a, b, c] = finalSymbols;
         let mult = 0;
@@ -1257,16 +1683,23 @@
           const payout = +(bet * mult).toFixed(2);
           bankroll = +(bankroll + payout).toFixed(2);
           updateBankrollUI();
+          celebrateTable("slotTable", mult >= 12);
+          if (mult >= 12) {
+            const cab = document.getElementById("slotCabinet");
+            cab.classList.add("jackpot");
+            setTimeout(() => cab.classList.remove("jackpot"), 2100);
+          }
           document.getElementById("slotStatus").textContent =
             `Hit ${mult}× (${a} ${b} ${c})! Payout: ${formatMoney(payout)}.`;
         } else {
+          penalizeTable("slotTable");
           document.getElementById("slotStatus").textContent =
             `No match (${a} ${b} ${c}). Try another spin!`;
         }
 
         slotSpinning = false;
         document.getElementById("spinBtn").disabled = false;
-      }, 950);
+      }, 1150);
     }
 
     // --- 5-CARD DRAW POKER ---
@@ -1274,7 +1707,7 @@
     let pokerHand = [];
     let pokerHeld = [false, false, false, false, false];
     let pokerBetAmt = 0;
-    let pokerPhase = "idle"; // "idle" | "draw"
+    let pokerPhase = "idle";
     let pokerFocusIdx = 0;
 
     function evaluatePokerHand(hand) {
@@ -1311,7 +1744,7 @@
       pokerHand.forEach((card, idx) => {
         const wrap = document.createElement("div");
         wrap.className = "poker-card-wrap" + (pokerPhase === "draw" && idx === pokerFocusIdx ? " focused" : "");
-        wrap.appendChild(renderCardElement(card, false));
+        wrap.appendChild(renderCardElement(card, false, idx * 55));
 
         const btn = document.createElement("button");
         btn.className = "hold-toggle" + (pokerHeld[idx] ? " held" : "");
@@ -1319,6 +1752,7 @@
         btn.disabled = pokerPhase !== "draw";
         btn.onclick = () => {
           if (pokerPhase !== "draw") return;
+          sfxClick();
           pokerFocusIdx = idx;
           pokerHeld[idx] = !pokerHeld[idx];
           renderPokerHand();
@@ -1337,6 +1771,7 @@
         document.getElementById("pokerStatus").textContent = check.error;
         return;
       }
+      sfxCard();
       pokerBetAmt = check.amount;
       bankroll -= pokerBetAmt;
       updateBankrollUI();
@@ -1355,6 +1790,7 @@
 
     function pokerDraw() {
       if (pokerPhase !== "draw") return;
+      sfxCard();
       for (let i = 0; i < 5; i++) {
         if (!pokerHeld[i]) {
           pokerHand[i] = pokerDeck.pop();
@@ -1372,9 +1808,11 @@
         const payout = pokerBetAmt * result.mult;
         bankroll += payout;
         updateBankrollUI();
+        celebrateTable("pokerTable", result.mult >= 6);
         document.getElementById("pokerStatus").textContent =
           `${result.name}! Paid ${result.mult}× (${formatMoney(payout)}).`;
       } else {
+        penalizeTable("pokerTable");
         document.getElementById("pokerStatus").textContent =
           `${result.name} — no payout this hand. Deal again!`;
       }
@@ -1405,6 +1843,7 @@
         document.getElementById("rrStatus").textContent = check.error;
         return;
       }
+      sfxClick();
       rrStake = check.amount;
       bankroll -= rrStake;
       updateBankrollUI();
@@ -1435,11 +1874,13 @@
         document.getElementById("rrPullBtn").disabled = true;
         document.getElementById("rrCashBtn").disabled = true;
         updateRouletteUI();
+        penalizeTable("rrTable");
         document.getElementById("rrStatus").textContent =
           `CLICK/BANG! Hit the live chamber on pull #${rrSafePulls + 1}. Lost $${rrStake}.`;
         return;
       }
 
+      playTone(840 + rrSafePulls * 90, 0.07, "triangle", 0.08);
       rrCurrentChamber = (rrCurrentChamber + 1) % 6;
       rrSafePulls += 1;
       updateRouletteUI();
@@ -1454,6 +1895,7 @@
         document.getElementById("rrLoadBtn").disabled = false;
         document.getElementById("rrPullBtn").disabled = true;
         document.getElementById("rrCashBtn").disabled = true;
+        celebrateTable("rrTable", true);
         document.getElementById("rrStatus").textContent =
           `All 5 safe chambers cleared! Auto-cashed ${formatMoney(payout)} (${finalMult}×)!`;
       } else {
@@ -1474,6 +1916,7 @@
       document.getElementById("rrPullBtn").disabled = true;
       document.getElementById("rrCashBtn").disabled = true;
       updateRouletteUI();
+      celebrateTable("rrTable", mult >= 2.1);
       document.getElementById("rrStatus").textContent =
         `Cashed out ${formatMoney(payout)} at ${mult.toFixed(2)}×!`;
     }
@@ -1499,7 +1942,7 @@
       } else {
         txt.textContent = "Press Any Btn";
         txt.style.color = "var(--muted)";
-        badge.style.borderColor = "rgba(152, 162, 184, 0.25)";
+        badge.style.borderColor = "rgba(154, 165, 190, 0.25)";
       }
     }
 
@@ -1533,6 +1976,7 @@
       };
       const inputId = map[view];
       if (!inputId) return;
+      sfxClick();
       const input = document.getElementById(inputId);
       const current = Math.floor(Number(input.value)) || 10;
       const maxVal = Math.max(1, Math.floor(bankroll));
@@ -1542,17 +1986,14 @@
     function handlePs4Button(btnIndex) {
       const view = getCurrentView();
 
-      // L1 (4) / R1 (5) cycle views
       if (btnIndex === 4) { cycleGameView(-1); return; }
       if (btnIndex === 5) { cycleGameView(1); return; }
 
-      // Triangle (3): Double down in BJ, or reset bankroll to $100 on other views
       if (btnIndex === 3 && view !== "blackjack") {
         topUpBankroll();
         return;
       }
 
-      // Circle (1): Return to menu when idle
       if (btnIndex === 1 && view !== "lobby") {
         if (view === "blackjack" && !bjActive) { switchView("lobby"); return; }
         if (view === "poker" && pokerPhase === "idle") { switchView("lobby"); return; }
@@ -1560,9 +2001,9 @@
         if (view === "slots" && !slotSpinning) { switchView("lobby"); return; }
       }
 
-      // D-Pad Left (14) / Right (15)
       if (btnIndex === 14) {
         if (view === "poker" && pokerPhase === "draw") {
+          sfxClick();
           pokerFocusIdx = (pokerFocusIdx + 4) % 5;
           renderPokerHand();
           document.getElementById("pokerStatus").textContent =
@@ -1575,6 +2016,7 @@
 
       if (btnIndex === 15) {
         if (view === "poker" && pokerPhase === "draw") {
+          sfxClick();
           pokerFocusIdx = (pokerFocusIdx + 1) % 5;
           renderPokerHand();
           document.getElementById("pokerStatus").textContent =
@@ -1585,7 +2027,6 @@
         return;
       }
 
-      // Game-specific actions: Cross = 0, Circle = 1, Square = 2, Triangle = 3
       if (view === "lobby") {
         if (btnIndex === 0) switchView("blackjack");
         if (btnIndex === 2) switchView("slots");
@@ -1607,6 +2048,7 @@
           if (pokerPhase === "idle") pokerDeal();
           else pokerDraw();
         } else if (btnIndex === 2 && pokerPhase === "draw") {
+          sfxClick();
           pokerHeld[pokerFocusIdx] = !pokerHeld[pokerFocusIdx];
           renderPokerHand();
         }
