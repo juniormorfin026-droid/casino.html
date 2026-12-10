@@ -7,16 +7,16 @@
   <style>
     :root {
       --bg-room: #06080d;
-      --wood-light: #5c3319;
-      --wood-dark: #291408;
+      --wood-light: #63371b;
+      --wood-dark: #281307;
       --brass: #e5b84b;
-      --brass-bright: #ffe08a;
-      --felt-center: #146342;
-      --felt-edge: #083321;
+      --brass-bright: #ffe28f;
+      --felt-center: #146644;
+      --felt-edge: #07301f;
       --panel: #111624;
       --panel-raised: #192136;
       --crimson: #cf2638;
-      --black-pocket: #12161f;
+      --black-pocket: #11151e;
       --green-zero: #0e7a41;
       --emerald: #14965d;
       --royal: #2f6ec7;
@@ -29,15 +29,16 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Georgia", "Times New Roman", serif;
     }
 
     body,
     button,
-    input,
-    select,
-    .ui-sans {
+    input {
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    h1, h2, h3, .serif-title {
+      font-family: "Georgia", "Times New Roman", serif;
     }
 
     body {
@@ -85,7 +86,6 @@
     }
 
     .brand h1 {
-      font-family: "Georgia", serif;
       font-size: 1.05rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -173,7 +173,7 @@
 
     /* Main Container */
     main {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
@@ -198,7 +198,6 @@
     }
 
     .lounge-header h2 {
-      font-family: "Georgia", serif;
       font-size: 1.72rem;
       color: var(--text);
       margin-bottom: 6px;
@@ -253,7 +252,6 @@
     .tag-crimson { background-color: #471018; color: #ff8290; border: 1px solid var(--crimson); }
 
     .table-card h3 {
-      font-family: "Georgia", serif;
       font-size: 1.2rem;
       margin-bottom: 6px;
       color: #ffffff;
@@ -284,7 +282,6 @@
     }
 
     .section-head h2 {
-      font-family: "Georgia", serif;
       font-size: 1.42rem;
       color: var(--brass-bright);
     }
@@ -299,7 +296,7 @@
       background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-dark) 100%);
       padding: 14px;
       border-radius: 36px;
-      border: 2px solid #824d2b;
+      border: 2px solid #87502d;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.72), inset 0 2px 3px rgba(255, 214, 170, 0.25);
       margin-bottom: 16px;
     }
@@ -315,7 +312,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      position: relative;
     }
 
     .felt-rule-stamp {
@@ -324,7 +320,7 @@
       font-size: 0.76rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(235, 247, 240, 0.45);
+      color: rgba(235, 247, 240, 0.48);
       border-top: 1px solid rgba(255, 224, 138, 0.16);
       border-bottom: 1px solid rgba(255, 224, 138, 0.16);
       padding: 4px 10px;
@@ -442,7 +438,7 @@
       border-color: var(--brass-bright);
     }
 
-    /* Slot Cabinets with Beveled Depth */
+    /* Slot Cabinets */
     .machine-picker {
       display: flex;
       flex-wrap: wrap;
@@ -509,7 +505,6 @@
     }
 
     .cabinet-top-cap h3 {
-      font-family: "Georgia", serif;
       font-size: 1.14rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -569,10 +564,10 @@
       color: var(--brass-bright);
     }
 
-    /* Realistic Roulette Bowl + Felt Layout */
+    /* Realistic Roulette Bowl, Spinning Wheel & Ball + Multi-Spot Felt */
     .roulette-floor {
       display: grid;
-      grid-template-columns: minmax(250px, 325px) 1fr;
+      grid-template-columns: minmax(260px, 340px) 1fr;
       gap: 16px;
       margin-bottom: 16px;
     }
@@ -590,25 +585,38 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
     }
 
-    .diamond-pointer {
-      width: 14px;
-      height: 14px;
-      background-color: #ffffff;
-      border: 2px solid var(--brass-bright);
-      transform: rotate(45deg);
-      margin-bottom: -4px;
-    }
-
     .wood-bowl-rim {
-      width: 204px;
-      height: 204px;
+      position: relative;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
-      padding: 10px;
-      background: linear-gradient(145deg, #6e3d1e 0%, #3a1d0b 55%, #592f14 100%);
+      padding: 14px;
+      background: linear-gradient(145deg, #73401f 0%, #3b1d0b 52%, #5c3217 100%);
       border: 3px solid var(--brass);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75), inset 0 2px 5px rgba(255, 215, 160, 0.25);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.75), inset 0 2px 5px rgba(255, 215, 160, 0.25);
       display: grid;
       place-items: center;
+    }
+
+    .ball-track {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      transition: transform 1.15s cubic-bezier(0.16, 0.88, 0.28, 1);
+    }
+
+    .ivory-ball {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      width: 11px;
+      height: 11px;
+      margin-left: -5.5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d4dbe8 70%, #8d96a8 100%);
+      border: 1px solid #555e70;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .roulette-rotor {
@@ -616,46 +624,48 @@
       height: 100%;
       border-radius: 50%;
       background: conic-gradient(
-        var(--green-zero) 0deg 10deg,
-        var(--crimson) 10deg 20deg,
-        var(--black-pocket) 20deg 30deg,
-        var(--crimson) 30deg 40deg,
-        var(--black-pocket) 40deg 50deg,
-        var(--crimson) 50deg 60deg,
-        var(--black-pocket) 60deg 70deg,
-        var(--crimson) 70deg 80deg,
-        var(--black-pocket) 80deg 90deg,
-        var(--crimson) 90deg 100deg,
-        var(--black-pocket) 100deg 110deg,
-        var(--crimson) 110deg 120deg,
-        var(--black-pocket) 120deg 130deg,
-        var(--crimson) 130deg 140deg,
-        var(--black-pocket) 140deg 150deg,
-        var(--crimson) 150deg 160deg,
-        var(--black-pocket) 160deg 170deg,
-        var(--crimson) 170deg 180deg,
-        var(--black-pocket) 180deg 190deg,
-        var(--crimson) 190deg 200deg,
-        var(--black-pocket) 200deg 210deg,
-        var(--crimson) 210deg 220deg,
-        var(--black-pocket) 220deg 230deg,
-        var(--crimson) 230deg 240deg,
-        var(--black-pocket) 240deg 250deg,
-        var(--crimson) 250deg 260deg,
-        var(--black-pocket) 260deg 270deg,
-        var(--crimson) 270deg 280deg,
-        var(--black-pocket) 280deg 290deg,
-        var(--crimson) 290deg 300deg,
-        var(--black-pocket) 300deg 310deg,
-        var(--crimson) 310deg 320deg,
-        var(--black-pocket) 320deg 330deg,
-        var(--crimson) 330deg 340deg,
-        var(--black-pocket) 340deg 350deg,
-        var(--crimson) 350deg 360deg
+        var(--green-zero) 0deg 9.73deg,
+        var(--crimson) 9.73deg 19.46deg,
+        var(--black-pocket) 19.46deg 29.19deg,
+        var(--crimson) 29.19deg 38.92deg,
+        var(--black-pocket) 38.92deg 48.65deg,
+        var(--crimson) 48.65deg 58.38deg,
+        var(--black-pocket) 58.38deg 68.11deg,
+        var(--crimson) 68.11deg 77.84deg,
+        var(--black-pocket) 77.84deg 87.57deg,
+        var(--crimson) 87.57deg 97.3deg,
+        var(--black-pocket) 97.3deg 107.03deg,
+        var(--crimson) 107.03deg 116.76deg,
+        var(--black-pocket) 116.76deg 126.49deg,
+        var(--crimson) 126.49deg 136.22deg,
+        var(--black-pocket) 136.22deg 145.95deg,
+        var(--crimson) 145.95deg 155.68deg,
+        var(--black-pocket) 155.68deg 165.41deg,
+        var(--crimson) 165.41deg 175.14deg,
+        var(--black-pocket) 175.14deg 184.87deg,
+        var(--crimson) 184.87deg 194.6deg,
+        var(--black-pocket) 194.6deg 204.33deg,
+        var(--crimson) 204.33deg 214.06deg,
+        var(--black-pocket) 214.06deg 223.79deg,
+        var(--crimson) 223.79deg 233.52deg,
+        var(--black-pocket) 233.52deg 243.25deg,
+        var(--crimson) 243.25deg 252.98deg,
+        var(--black-pocket) 252.98deg 262.71deg,
+        var(--crimson) 262.71deg 272.44deg,
+        var(--black-pocket) 272.44deg 282.17deg,
+        var(--crimson) 282.17deg 291.9deg,
+        var(--black-pocket) 291.9deg 301.63deg,
+        var(--crimson) 301.63deg 311.36deg,
+        var(--black-pocket) 311.36deg 321.09deg,
+        var(--crimson) 321.09deg 330.82deg,
+        var(--black-pocket) 330.82deg 340.55deg,
+        var(--crimson) 340.55deg 350.28deg,
+        var(--black-pocket) 350.28deg 360deg
       );
       border: 2px solid #d4af5a;
       display: grid;
       place-items: center;
+      transition: transform 1.15s cubic-bezier(0.16, 0.88, 0.28, 1);
     }
 
     .brass-turret {
@@ -679,22 +689,24 @@
     }
 
     .wheel-result-color {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    .selected-bet-badge {
-      background: linear-gradient(180deg, #241b08 0%, #120e04 100%);
-      border: 1px solid var(--brass);
-      color: var(--brass-bright);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-align: center;
+    .slip-summary-box {
+      background: linear-gradient(180deg, #182034 0%, #0e1320 100%);
+      border: 1px solid #394869;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
       width: 100%;
+      color: #e6ecf8;
+    }
+
+    .slip-summary-box strong {
+      color: var(--brass-bright);
     }
 
     .roulette-felt-board {
@@ -702,39 +714,48 @@
       border: 7px solid #3d210e;
       outline: 2px solid var(--brass);
       border-radius: 22px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.65), 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+
+    .dozens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
     }
 
     .outside-bets-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
     }
 
-    .outside-btn {
-      padding: 9px 8px;
+    .spot-btn {
+      position: relative;
+      padding: 8px 6px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
       color: #ffffff;
-      background: linear-gradient(180deg, #163628 0%, #0d2219 100%);
+      background: linear-gradient(180deg, #163829 0%, #0c2118 100%);
+      text-align: center;
     }
 
-    .outside-btn.red-bet {
+    .spot-btn.red-bet {
       background: linear-gradient(180deg, #b81d2e 0%, #7d111d 100%);
     }
 
-    .outside-btn.black-bet {
+    .spot-btn.black-bet {
       background: linear-gradient(180deg, #1e2433 0%, #0d1017 100%);
     }
 
-    .outside-btn.selected {
-      outline: 3px solid var(--brass-bright);
+    .spot-btn.has-chip {
       border-color: var(--brass-bright);
+      outline: 2px solid var(--brass-bright);
     }
 
     .zero-row {
@@ -742,20 +763,21 @@
     }
 
     .zero-btn {
+      position: relative;
       width: 100%;
       padding: 8px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       background: linear-gradient(180deg, #138f4d 0%, #0a5e31 100%);
       color: #ffffff;
       font-weight: 900;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
-    .zero-btn.selected {
-      outline: 3px solid var(--brass-bright);
+    .zero-btn.has-chip {
       border-color: var(--brass-bright);
+      outline: 2px solid var(--brass-bright);
     }
 
     .numbers-grid-36 {
@@ -765,6 +787,7 @@
     }
 
     .num-pocket-btn {
+      position: relative;
       padding: 8px 4px;
       border-radius: 7px;
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -782,9 +805,20 @@
       background: linear-gradient(180deg, #1e2433 0%, #0d1017 100%);
     }
 
-    .num-pocket-btn.selected {
-      outline: 3px solid var(--brass-bright);
+    .num-pocket-btn.has-chip {
       border-color: var(--brass-bright);
+      outline: 2px solid var(--brass-bright);
+    }
+
+    .spot-chip-badge {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      color: #181104;
+      background-color: var(--brass-bright);
+      border-radius: 999px;
+      padding: 0 5px;
     }
 
     /* Console Controls & Status */
@@ -809,7 +843,7 @@
     }
 
     .bet-input {
-      width: 88px;
+      width: 86px;
       padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid #3b4a6b;
@@ -837,11 +871,11 @@
     }
 
     .btn {
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 9px;
       border: none;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -891,7 +925,7 @@
       color: #c8e0ff;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .roulette-floor {
         grid-template-columns: 1fr;
       }
@@ -958,7 +992,7 @@
       <div class="lounge-header">
         <h2>The Salon — Start with <span>$100</span></h2>
         <p>
-          Wood-railed felt tables, recessed slot cabinets, and a roulette wheel built for crisp contrast and zero lag on PS4.
+          Wood-railed felt tables, recessed slot cabinets, and a multi-bet roulette wheel tuned for crisp contrast and smooth PS4 play.
         </p>
       </div>
 
@@ -985,15 +1019,15 @@
         </div>
 
         <div class="table-card" onclick="switchView('roulette')">
-          <span class="card-tag tag-crimson">Wheel &amp; Felt</span>
+          <span class="card-tag tag-crimson">Multi-Bet Wheel</span>
           <h3>Roulette</h3>
-          <p>Wager Red or Black, Odd or Even, 1–18/19–36, or single numbers 0–36.</p>
+          <p>Place chips on multiple numbers, dozens, Red/Black, or Odd/Even on the same spin.</p>
           <div class="card-enter">Approach Wheel →</div>
         </div>
       </div>
 
       <div class="ps4-bar">
-        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game &nbsp;|&nbsp; <strong>D-Pad ◀ / ▶</strong> = Bet -$5 / +$5 (or card/cabinet focus) &nbsp;|&nbsp; <strong>✕</strong> = Deal / Spin &nbsp;|&nbsp; <strong>○</strong> = Stand / Lobby &nbsp;|&nbsp; <strong>□</strong> = Hit (BJ) / Hold (Poker) &nbsp;|&nbsp; <strong>△</strong> = Double (BJ) / +$100 Reset
+        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game &nbsp;|&nbsp; <strong>D-Pad ◀ / ▶</strong> = Chip -$5 / +$5 (or card/cabinet focus) &nbsp;|&nbsp; <strong>✕</strong> = Deal / Spin &nbsp;|&nbsp; <strong>○</strong> = Stand / Lobby &nbsp;|&nbsp; <strong>□</strong> = Hit (BJ) / Hold (Poker) / Quick-Bet Red (Roulette) &nbsp;|&nbsp; <strong>△</strong> = Double (BJ) / +$100 Reset
       </div>
     </section>
 
@@ -1048,7 +1082,7 @@
       <div class="status-box" id="bjStatus">Place a wager and press <strong>Deal</strong> (or <strong>✕</strong>).</div>
     </section>
 
-    <!-- SLOT MACHINES -->
+    <!-- SLOT CABINETS -->
     <section id="view-slots" class="view">
       <div class="section-head">
         <div>
@@ -1145,19 +1179,18 @@
       <div class="status-box" id="pokerStatus">Deal 5 cards, toggle <strong>HOLD</strong> on keepers, and press <strong>Draw</strong> (<strong>✕</strong>).</div>
     </section>
 
-    <!-- ROULETTE -->
+    <!-- ROULETTE (SPINNING WHEEL & BALL + MULTI-SPOT FELT) -->
     <section id="view-roulette" class="view">
       <div class="section-head">
         <div>
           <h2>Roulette Wheel &amp; Felt</h2>
-          <p>Red/Black, Odd/Even, 1–18/19–36 pay 2× total • Single Number 0–36 pays 36× total</p>
+          <p>Single # 0–36: <strong>36×</strong> • Dozens (1–12 / 13–24 / 25–36): <strong>3×</strong> • Red/Black, Odd/Even, 1–18/19–36: <strong>2×</strong></p>
         </div>
         <button class="btn btn-ghost" onclick="switchView('lobby')">← Lobby (○)</button>
       </div>
 
       <div class="roulette-floor">
         <div class="wheel-bowl-card">
-          <div class="diamond-pointer" title="Pocket Marker"></div>
           <div class="wood-bowl-rim">
             <div class="roulette-rotor" id="rouletteDisc">
               <div class="brass-turret">
@@ -1165,24 +1198,34 @@
                 <div class="wheel-result-color" id="rouletteLastColor">Ready</div>
               </div>
             </div>
+            <div class="ball-track" id="rouletteBallTrack">
+              <div class="ivory-ball"></div>
+            </div>
           </div>
-          <div class="selected-bet-badge" id="rouletteSelectedLabel">
-            Selected Bet: RED (2×)
+
+          <div class="slip-summary-box" id="rouletteSlipSummary">
+            Spots Placed: <strong>0</strong> &nbsp;|&nbsp; Total Wager: <strong>$0.00</strong>
           </div>
         </div>
 
         <div class="roulette-felt-board">
+          <div class="dozens-grid">
+            <button class="spot-btn" data-rbet="doz1" onclick="placeChipOnSpot('doz1')">1st 12 (1–12 • 3×)</button>
+            <button class="spot-btn" data-rbet="doz2" onclick="placeChipOnSpot('doz2')">2nd 12 (13–24 • 3×)</button>
+            <button class="spot-btn" data-rbet="doz3" onclick="placeChipOnSpot('doz3')">3rd 12 (25–36 • 3×)</button>
+          </div>
+
           <div class="outside-bets-grid">
-            <button class="outside-btn red-bet selected" data-rbet="red" onclick="selectRouletteBet('red')">RED (2×)</button>
-            <button class="outside-btn black-bet" data-rbet="black" onclick="selectRouletteBet('black')">BLACK (2×)</button>
-            <button class="outside-btn" data-rbet="even" onclick="selectRouletteBet('even')">EVEN (2×)</button>
-            <button class="outside-btn" data-rbet="odd" onclick="selectRouletteBet('odd')">ODD (2×)</button>
-            <button class="outside-btn" data-rbet="low" onclick="selectRouletteBet('low')">1–18 LOW (2×)</button>
-            <button class="outside-btn" data-rbet="high" onclick="selectRouletteBet('high')">19–36 HIGH (2×)</button>
+            <button class="spot-btn red-bet" data-rbet="red" onclick="placeChipOnSpot('red')">RED (2×)</button>
+            <button class="spot-btn black-bet" data-rbet="black" onclick="placeChipOnSpot('black')">BLACK (2×)</button>
+            <button class="spot-btn" data-rbet="even" onclick="placeChipOnSpot('even')">EVEN (2×)</button>
+            <button class="spot-btn" data-rbet="odd" onclick="placeChipOnSpot('odd')">ODD (2×)</button>
+            <button class="spot-btn" data-rbet="low" onclick="placeChipOnSpot('low')">1–18 LOW (2×)</button>
+            <button class="spot-btn" data-rbet="high" onclick="placeChipOnSpot('high')">19–36 HIGH (2×)</button>
           </div>
 
           <div class="zero-row">
-            <button class="zero-btn" data-rbet="num-0" onclick="selectRouletteBet('num-0')">0 — GREEN (36×)</button>
+            <button class="zero-btn" data-rbet="num-0" onclick="placeChipOnSpot('num-0')">0 — GREEN (36×)</button>
           </div>
 
           <div class="numbers-grid-36" id="rouletteNumbersGrid"></div>
@@ -1191,19 +1234,22 @@
 
       <div class="controls-bar">
         <div class="bet-row">
-          <label for="rouletteBet" style="font-size:0.8rem;color:var(--muted);">Wager ($)</label>
-          <input type="number" id="rouletteBet" class="bet-input" value="10" min="1" step="1" />
-          <button class="chip-btn" onclick="setBet('rouletteBet', 5)">$5</button>
-          <button class="chip-btn" onclick="setBet('rouletteBet', 25)">$25</button>
-          <button class="chip-btn" onclick="setMaxBet('rouletteBet')">Max</button>
+          <label for="rouletteChipAmt" style="font-size:0.8rem;color:var(--muted);">Chip ($)</label>
+          <input type="number" id="rouletteChipAmt" class="bet-input" value="5" min="1" step="1" />
+          <button class="chip-btn" onclick="setBet('rouletteChipAmt', 1)">$1</button>
+          <button class="chip-btn" onclick="setBet('rouletteChipAmt', 5)">$5</button>
+          <button class="chip-btn" onclick="setBet('rouletteChipAmt', 10)">$10</button>
+          <button class="chip-btn" onclick="setBet('rouletteChipAmt', 25)">$25</button>
         </div>
 
         <div class="action-row">
+          <button class="btn btn-ghost" id="rouletteUndoBtn" onclick="undoRouletteBet()">Undo Last</button>
+          <button class="btn btn-ghost" id="rouletteClearBtn" onclick="clearRouletteBets()">Clear Spots</button>
           <button class="btn btn-gold" id="rouletteSpinBtn" onclick="spinRoulette()">Spin Wheel (✕)</button>
         </div>
       </div>
 
-      <div class="status-box" id="rouletteStatus">Select Red/Black, Odd/Even, 1–18/19–36, or any number 0–36, then press <strong>Spin Wheel</strong> (<strong>✕</strong>).</div>
+      <div class="status-box" id="rouletteStatus">Click multiple numbers, dozens, or Red/Black/Odd/Even to drop chips, then press <strong>Spin Wheel</strong> (<strong>✕</strong>).</div>
     </section>
   </main>
 
@@ -1676,34 +1722,121 @@
       }
     }
 
-    // --- ROULETTE ---
+    // --- ROULETTE (MULTI-SPOT CHIPS + SPINNING WHEEL & BALL) ---
     const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
-    let selectedRouletteBet = "red";
-    let rouletteAngle = 0;
+    let rouletteSpotBets = {};   // spotKey -> dollar amount
+    let rouletteBetHistory = []; // [{ spotKey, amount }]
+    let rouletteWheelAngle = 0;
+    let rouletteBallAngle = 0;
+    let rouletteSpinning = false;
 
     function getPocketColor(n) {
       if (n === 0) return "green";
       return RED_NUMBERS.has(n) ? "red" : "black";
     }
 
-    function getRouletteBetLabel(key) {
-      if (key === "red") return "RED (2×)";
-      if (key === "black") return "BLACK (2×)";
-      if (key === "even") return "EVEN (2×)";
-      if (key === "odd") return "ODD (2×)";
-      if (key === "low") return "1–18 LOW (2×)";
-      if (key === "high") return "19–36 HIGH (2×)";
-      if (key.startsWith("num-")) return `NUMBER ${key.slice(4)} (36×)`;
-      return key.toUpperCase();
+    function getSpotLabel(key) {
+      if (key === "red") return "Red";
+      if (key === "black") return "Black";
+      if (key === "even") return "Even";
+      if (key === "odd") return "Odd";
+      if (key === "low") return "1–18";
+      if (key === "high") return "19–36";
+      if (key === "doz1") return "1st 12";
+      if (key === "doz2") return "2nd 12";
+      if (key === "doz3") return "3rd 12";
+      if (key.startsWith("num-")) return "#" + key.slice(4);
+      return key;
     }
 
-    function selectRouletteBet(key) {
-      selectedRouletteBet = key;
+    function getTotalRouletteWager() {
+      return Object.values(rouletteSpotBets).reduce((sum, v) => sum + v, 0);
+    }
+
+    function renderRouletteChips() {
+      const keys = Object.keys(rouletteSpotBets);
+      const totalWager = getTotalRouletteWager();
+
       document.querySelectorAll("[data-rbet]").forEach(el => {
-        el.classList.toggle("selected", el.dataset.rbet === key);
+        const key = el.dataset.rbet;
+        const amt = rouletteSpotBets[key] || 0;
+        el.classList.toggle("has-chip", amt > 0);
+
+        let badge = el.querySelector(".spot-chip-badge");
+        if (amt > 0) {
+          if (!badge) {
+            badge = document.createElement("span");
+            badge.className = "spot-chip-badge";
+            el.appendChild(badge);
+          }
+          badge.textContent = "$" + amt;
+        } else if (badge) {
+          badge.remove();
+        }
       });
-      document.getElementById("rouletteSelectedLabel").textContent =
-        "Selected Bet: " + getRouletteBetLabel(key);
+
+      document.getElementById("rouletteSlipSummary").innerHTML =
+        `Spots Placed: <strong>${keys.length}</strong> &nbsp;|&nbsp; Total Wager: <strong>${formatMoney(totalWager)}</strong>`;
+    }
+
+    function placeChipOnSpot(spotKey) {
+      if (rouletteSpinning) return;
+      const chipCheck = getValidBet("rouletteChipAmt");
+      if (chipCheck.error) {
+        document.getElementById("rouletteStatus").textContent = chipCheck.error;
+        return;
+      }
+      const nextTotal = getTotalRouletteWager() + chipCheck.amount;
+      if (nextTotal > bankroll) {
+        document.getElementById("rouletteStatus").textContent =
+          `Total table wager (${formatMoney(nextTotal)}) exceeds your ${formatMoney(bankroll)} bankroll.`;
+        return;
+      }
+
+      rouletteSpotBets[spotKey] = (rouletteSpotBets[spotKey] || 0) + chipCheck.amount;
+      rouletteBetHistory.push({ spotKey, amount: chipCheck.amount });
+      renderRouletteChips();
+      document.getElementById("rouletteStatus").textContent =
+        `Added $${chipCheck.amount} chip to ${getSpotLabel(spotKey)}. Click more spots or press Spin Wheel (✕).`;
+    }
+
+    function undoRouletteBet() {
+      if (rouletteSpinning || !rouletteBetHistory.length) return;
+      const last = rouletteBetHistory.pop();
+      const updated = (rouletteSpotBets[last.spotKey] || 0) - last.amount;
+      if (updated > 0) {
+        rouletteSpotBets[last.spotKey] = updated;
+      } else {
+        delete rouletteSpotBets[last.spotKey];
+      }
+      renderRouletteChips();
+    }
+
+    function clearRouletteBets() {
+      if (rouletteSpinning) return;
+      rouletteSpotBets = {};
+      rouletteBetHistory = [];
+      renderRouletteChips();
+      document.getElementById("rouletteStatus").textContent = "Cleared all chips from the Roulette felt.";
+    }
+
+    function evaluateSingleSpotPayout(spotKey, wager, num) {
+      const color = getPocketColor(num);
+      if (spotKey.startsWith("num-")) {
+        const target = Number(spotKey.slice(4));
+        return num === target ? wager * 36 : 0;
+      }
+      if (num === 0) return 0;
+      if (spotKey === "doz1") return (num >= 1 && num <= 12) ? wager * 3 : 0;
+      if (spotKey === "doz2") return (num >= 13 && num <= 24) ? wager * 3 : 0;
+      if (spotKey === "doz3") return (num >= 25 && num <= 36) ? wager * 3 : 0;
+      if (spotKey === "red") return color === "red" ? wager * 2 : 0;
+      if (spotKey === "black") return color === "black" ? wager * 2 : 0;
+      if (spotKey === "even") return num % 2 === 0 ? wager * 2 : 0;
+      if (spotKey === "odd") return num % 2 === 1 ? wager * 2 : 0;
+      if (spotKey === "low") return (num >= 1 && num <= 18) ? wager * 2 : 0;
+      if (spotKey === "high") return (num >= 19 && num <= 36) ? wager * 2 : 0;
+      return 0;
     }
 
     function buildRouletteNumbersGrid() {
@@ -1715,59 +1848,80 @@
         btn.className = "num-pocket-btn " + (color === "red" ? "p-red" : "p-black");
         btn.dataset.rbet = "num-" + n;
         btn.textContent = String(n);
-        btn.onclick = () => selectRouletteBet("num-" + n);
+        btn.onclick = () => placeChipOnSpot("num-" + n);
         grid.appendChild(btn);
       }
     }
 
-    function evaluateRouletteWin(betKey, num) {
-      const color = getPocketColor(num);
-      if (betKey.startsWith("num-")) {
-        const target = Number(betKey.slice(4));
-        return num === target ? 36 : 0;
-      }
-      if (num === 0) return 0;
-      if (betKey === "red") return color === "red" ? 2 : 0;
-      if (betKey === "black") return color === "black" ? 2 : 0;
-      if (betKey === "even") return num % 2 === 0 ? 2 : 0;
-      if (betKey === "odd") return num % 2 === 1 ? 2 : 0;
-      if (betKey === "low") return num >= 1 && num <= 18 ? 2 : 0;
-      if (betKey === "high") return num >= 19 && num <= 36 ? 2 : 0;
-      return 0;
-    }
-
     function spinRoulette() {
-      const check = getValidBet("rouletteBet");
-      if (check.error) {
-        document.getElementById("rouletteStatus").textContent = check.error;
+      if (rouletteSpinning) return;
+      const totalWager = getTotalRouletteWager();
+      if (totalWager <= 0) {
+        document.getElementById("rouletteStatus").textContent =
+          "Place at least one chip on a number, dozen, or outside bet first.";
         return;
       }
-      const bet = check.amount;
-      bankroll -= bet;
+      if (totalWager > bankroll) {
+        document.getElementById("rouletteStatus").textContent =
+          "Total wager exceeds your bankroll.";
+        return;
+      }
+
+      rouletteSpinning = true;
+      document.getElementById("rouletteSpinBtn").disabled = true;
+      bankroll = +(bankroll - totalWager).toFixed(2);
       updateBankrollUI();
 
+      const snapshotBets = { ...rouletteSpotBets };
       const landed = Math.floor(Math.random() * 37);
       const color = getPocketColor(landed);
-      rouletteAngle = (rouletteAngle + 240 + landed * 10) % 360;
+      const pocketDeg = landed * (360 / 37);
 
-      document.getElementById("rouletteDisc").style.transform = `rotate(${rouletteAngle}deg)`;
+      // Spin wheel forward and ivory ball counter-clockwise to land cleanly at pocketDeg
+      rouletteWheelAngle += 720 + (360 - pocketDeg);
+      rouletteBallAngle -= 1080;
+
+      document.getElementById("rouletteDisc").style.transform = `rotate(${rouletteWheelAngle}deg)`;
+      document.getElementById("rouletteBallTrack").style.transform = `rotate(${rouletteBallAngle}deg)`;
+
       const numEl = document.getElementById("rouletteLastNum");
       const colEl = document.getElementById("rouletteLastColor");
-      numEl.textContent = String(landed);
-      numEl.style.color = color === "red" ? "#ff7383" : (color === "green" ? "#4ce89b" : "#ffffff");
-      colEl.textContent = color.toUpperCase() + (landed === 0 ? "" : (landed % 2 === 0 ? " • EVEN" : " • ODD"));
+      numEl.textContent = "…";
+      colEl.textContent = "SPINNING";
+      numEl.style.color = "#ffe28f";
 
-      const mult = evaluateRouletteWin(selectedRouletteBet, landed);
-      if (mult > 0) {
-        const payout = +(bet * mult).toFixed(2);
-        bankroll = +(bankroll + payout).toFixed(2);
-        updateBankrollUI();
-        document.getElementById("rouletteStatus").textContent =
-          `Landed on ${landed} (${color.toUpperCase()})! ${getRouletteBetLabel(selectedRouletteBet)} won ${formatMoney(payout)}!`;
-      } else {
-        document.getElementById("rouletteStatus").textContent =
-          `Landed on ${landed} (${color.toUpperCase()}). ${getRouletteBetLabel(selectedRouletteBet)} missed — lost $${bet}.`;
-      }
+      setTimeout(() => {
+        numEl.textContent = String(landed);
+        numEl.style.color = color === "red" ? "#ff7383" : (color === "green" ? "#4ce89b" : "#ffffff");
+        colEl.textContent = color.toUpperCase() + (landed === 0 ? "" : (landed % 2 === 0 ? " • EVEN" : " • ODD"));
+
+        let totalReturn = 0;
+        const hitLabels = [];
+        for (const [spotKey, amt] of Object.entries(snapshotBets)) {
+          const ret = evaluateSingleSpotPayout(spotKey, amt, landed);
+          if (ret > 0) {
+            totalReturn += ret;
+            hitLabels.push(`${getSpotLabel(spotKey)} (${formatMoney(ret)})`);
+          }
+        }
+
+        totalReturn = +totalReturn.toFixed(2);
+        if (totalReturn > 0) {
+          bankroll = +(bankroll + totalReturn).toFixed(2);
+          updateBankrollUI();
+          document.getElementById("rouletteStatus").textContent =
+            `Landed on ${landed} (${color.toUpperCase()})! Hits: ${hitLabels.join(", ")} — Total returned: ${formatMoney(totalReturn)}.`;
+        } else {
+          document.getElementById("rouletteStatus").textContent =
+            `Landed on ${landed} (${color.toUpperCase()}). No winning spots — lost ${formatMoney(totalWager)}.`;
+        }
+
+        rouletteSpotBets = {};
+        rouletteBetHistory = [];
+        renderRouletteChips();
+        rouletteSpinning = false;
+        document.getElementById("rouletteSpinBtn").disabled = false;
+      }, 1180);
     }
 
     // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT (Throttled, No RAF Overhead) ---
@@ -1813,12 +1967,12 @@
         blackjack: "bjBet",
         slots: "slotBet",
         poker: "pokerBet",
-        roulette: "rouletteBet"
+        roulette: "rouletteChipAmt"
       };
       const id = map[view];
       if (!id) return;
       const input = document.getElementById(id);
-      const cur = Math.floor(Number(input.value)) || 10;
+      const cur = Math.floor(Number(input.value)) || 5;
       const maxVal = Math.max(1, Math.floor(bankroll));
       input.value = Math.min(maxVal, Math.max(1, cur + delta));
     }
@@ -1837,7 +1991,7 @@
       if (btnIndex === 1 && view !== "lobby") {
         if (view === "blackjack" && !bjActive) { switchView("lobby"); return; }
         if (view === "poker" && pokerPhase === "idle") { switchView("lobby"); return; }
-        if (view === "roulette") { switchView("lobby"); return; }
+        if (view === "roulette" && !rouletteSpinning) { switchView("lobby"); return; }
         if (view === "slots") { switchView("lobby"); return; }
       }
 
@@ -1893,6 +2047,7 @@
         }
       } else if (view === "roulette") {
         if (btnIndex === 0) spinRoulette();
+        else if (btnIndex === 2) placeChipOnSpot("red");
       }
     }
 
@@ -1926,6 +2081,7 @@
     }, 80);
 
     buildRouletteNumbersGrid();
+    renderRouletteChips();
     updateBankrollUI();
   </script>
 </body>
