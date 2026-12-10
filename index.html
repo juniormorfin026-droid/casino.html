@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELVET &amp; BRASS — 3D Lounge Casino</title>
+  <title>VELVET &amp; BRASS — PS4 Casino</title>
   <style>
     :root {
       --bg-dark: #07090f;
-      --bg-elevated: #111625;
-      --gold: #ffd15c;
-      --gold-deep: #b88418;
-      --crimson: #ff3b54;
-      --emerald: #19b875;
-      --cyan: #57b6ff;
-      --felt-dark: #093624;
-      --felt-light: #156c48;
-      --text: #f5f7fc;
+      --panel: #101522;
+      --panel-2: #171e30;
+      --gold: #f7c648;
+      --crimson: #e63946;
+      --emerald: #179c63;
+      --royal: #3a7bd5;
+      --violet: #8b46d9;
+      --felt: #0c472f;
+      --felt-deep: #072b1c;
+      --text: #f4f6fb;
       --muted: #9aa5be;
-      --glass: rgba(16, 21, 34, 0.94);
-      --border: rgba(255, 209, 92, 0.28);
+      --border: #2a334a;
     }
 
     * {
@@ -30,223 +30,135 @@
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% -8%, rgba(255, 209, 92, 0.16), transparent 46%),
-        var(--bg-dark);
+      background-color: var(--bg-dark);
       color: var(--text);
-      overflow-x: hidden;
-      position: relative;
+      line-height: 1.4;
     }
 
-    /* Lightweight Ambient Suits (GPU transform/opacity only, no blur) */
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .floating-suit {
-      position: absolute;
-      bottom: -48px;
-      font-size: 1.35rem;
-      opacity: 0.1;
-      will-change: transform, opacity;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.12;
-      }
-      85% {
-        opacity: 0.1;
-      }
-      100% {
-        transform: translate3d(14px, -110vh, 0) rotate(240deg);
-        opacity: 0;
-      }
-    }
-
-    /* Win Burst FX */
-    .fx-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      overflow: hidden;
-    }
-
-    .spark {
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      will-change: transform, opacity;
-      animation: sparkFly 0.75s ease-out forwards;
-    }
-
-    @keyframes sparkFly {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(var(--dx), var(--dy), 0) scale(0.25) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Top HUD / Menu Bar (solid translucent fill instead of expensive backdrop-filter blur) */
+    /* Top Navigation & Bankroll */
     header.topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 20;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 22px;
-      background: rgba(9, 12, 20, 0.96);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+      gap: 10px;
+      padding: 12px 18px;
+      background-color: #0c101a;
+      border-bottom: 2px solid var(--gold);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #ffe394, #c58d1b);
-      color: #151005;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--gold);
+      color: #141005;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
-      transform: rotate(-6deg);
+      border: 2px solid #fff0b8;
     }
 
     .brand h1 {
-      font-size: 1.04rem;
-      letter-spacing: 0.12em;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
     .brand span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      letter-spacing: 0.05em;
     }
 
     nav.nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .nav-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background-color: var(--panel);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
     }
 
     .nav-btn.active {
-      background: rgba(255, 209, 92, 0.18);
+      background-color: var(--gold);
+      color: #141005;
       border-color: var(--gold);
-      color: var(--gold);
     }
 
     .hud-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .wallet-box {
+    .hud-box {
       display: flex;
       align-items: center;
-      gap: 11px;
-      background: #141926;
+      gap: 10px;
+      background-color: var(--panel);
       border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 12px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      padding: 6px 12px;
+      border-radius: 9px;
     }
 
-    .wallet-box.pulse-win {
-      transform: scale(1.04);
-      border-color: #5cf2a6;
-    }
-
-    .wallet-box.pulse-loss {
-      transform: scale(0.98);
-      border-color: var(--crimson);
-    }
-
-    .bankroll-label {
-      font-size: 0.66rem;
+    .hud-label {
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
     }
 
-    .bankroll-amount {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #5cf2a6;
+    .bankroll-val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #4ce89b;
       font-variant-numeric: tabular-nums;
+    }
+
+    .ps4-val {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #7ab8ff;
     }
 
     .btn-sm {
       padding: 6px 10px;
-      font-size: 0.75rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 209, 92, 0.38);
-      background: rgba(255, 209, 92, 0.14);
+      font-size: 0.74rem;
+      border-radius: 7px;
+      border: 1px solid var(--gold);
+      background-color: #241d0c;
       color: var(--gold);
+      font-weight: 800;
       cursor: pointer;
-      font-weight: 700;
     }
 
-    .btn-sm:hover {
-      background: rgba(255, 209, 92, 0.25);
-    }
-
-    /* Main Container */
+    /* Main Layout */
     main {
-      position: relative;
-      z-index: 1;
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 20px 16px 48px;
     }
 
     .view {
@@ -255,487 +167,342 @@
 
     .view.active {
       display: block;
-      animation: stageEnter 0.26s ease-out;
     }
 
-    @keyframes stageEnter {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 12px, 0);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    /* Banner */
-    .hero-banner {
+    /* Lobby */
+    .lobby-banner {
+      background: linear-gradient(135deg, #1b243b 0%, #101522 65%, #26182c 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
       text-align: center;
-      margin-bottom: 26px;
-      padding: 26px 20px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(28, 35, 54, 0.9), rgba(14, 18, 30, 0.95));
-      border: 1px solid var(--border);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
     }
 
-    .hero-banner h2 {
-      font-size: clamp(1.55rem, 3.6vw, 2.4rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
+    .lobby-banner h2 {
+      font-size: 1.65rem;
+      color: var(--text);
+      margin-bottom: 6px;
     }
 
-    .hero-banner h2 span {
+    .lobby-banner h2 span {
       color: var(--gold);
     }
 
-    .hero-banner p {
+    .lobby-banner p {
       color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto;
-      font-size: 0.94rem;
-      line-height: 1.48;
+      font-size: 0.9rem;
     }
 
-    /* Lobby Tiles (2.5D tilt without heavy nested 3D perspective layers) */
     .lobby-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      gap: 16px;
     }
 
-    .game-tile {
-      background: linear-gradient(160deg, #1b2236, #0e1320);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 22px;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.22s ease;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .game-tile:hover {
-      transform: translateY(-6px) scale(1.01);
-      border-color: var(--gold);
-      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .tile-icon {
-      width: 52px;
-      height: 52px;
+    .game-card {
+      background-color: var(--panel);
+      border: 2px solid var(--border);
       border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.55rem;
-      margin-bottom: 14px;
-      background: rgba(255, 209, 92, 0.14);
-      border: 1px solid rgba(255, 209, 92, 0.32);
-      transition: transform 0.22s ease;
+      padding: 18px;
+      cursor: pointer;
     }
 
-    .game-tile:hover .tile-icon {
-      transform: scale(1.08) rotate(-4deg);
+    .game-card:hover {
+      border-color: var(--gold);
+      background-color: var(--panel-2);
     }
 
-    .game-tile h3 {
-      font-size: 1.18rem;
-      margin-bottom: 7px;
+    .card-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
-    .game-tile p {
+    .tag-emerald { background-color: #0e4a31; color: #5cf2a6; border: 1px solid var(--emerald); }
+    .tag-gold { background-color: #473509; color: var(--gold); border: 1px solid var(--gold); }
+    .tag-royal { background-color: #152e54; color: #7ab8ff; border: 1px solid var(--royal); }
+    .tag-crimson { background-color: #4d121a; color: #ff7a88; border: 1px solid var(--crimson); }
+
+    .game-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .game-card p {
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .tile-cta {
+    .card-enter {
       font-size: 0.8rem;
       font-weight: 800;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
 
-    /* Table / Stage */
-    .game-header {
+    /* Section Header */
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .game-title-group h2 {
-      font-size: 1.5rem;
+    .section-head h2 {
+      font-size: 1.38rem;
       color: var(--gold);
     }
 
-    .game-title-group p {
-      font-size: 0.85rem;
+    .section-head p {
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .felt-table {
-      position: relative;
-      min-height: 370px;
-      padding: 24px 20px;
-      margin-bottom: 18px;
-      border-radius: 30px;
-      background: linear-gradient(180deg, var(--felt-light) 0%, var(--felt-dark) 100%);
-      border: 8px solid #2b180c;
-      outline: 2px solid rgba(255, 209, 92, 0.35);
-      box-shadow:
-        inset 0 0 36px rgba(0, 0, 0, 0.55),
-        0 16px 32px rgba(0, 0, 0, 0.65);
+    /* Felt Table for Blackjack & Poker */
+    .felt-box {
+      background-color: var(--felt);
+      border: 8px solid #331d10;
+      outline: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      transition: border-color 0.25s ease;
+      min-height: 330px;
     }
 
-    .felt-table.win-glow {
-      border-color: #5cf2a6;
-    }
-
-    .felt-table.shake {
-      animation: tableShake 0.35s ease;
-    }
-
-    @keyframes tableShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-4px); }
-    }
-
-    .zone-label {
-      font-size: 0.74rem;
+    .zone-title {
+      font-size: 0.75rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
-      color: rgba(255, 255, 255, 0.76);
+      letter-spacing: 0.08em;
+      color: #d9f5e8;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .score-pill {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 209, 92, 0.3);
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-weight: 800;
+    .badge-pill {
+      background-color: var(--felt-deep);
+      border: 1px solid var(--gold);
       color: var(--gold);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
     }
 
-    /* Animated Playing Cards */
-    .cards-row {
+    .cards-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      min-height: 112px;
+      gap: 10px;
+      min-height: 104px;
       align-items: center;
     }
 
-    .playing-card {
-      width: 78px;
-      height: 110px;
-      border-radius: 11px;
-      background: linear-gradient(160deg, #ffffff, #e8edf6);
-      color: #131822;
-      padding: 8px;
+    .card-piece {
+      width: 74px;
+      height: 104px;
+      border-radius: 9px;
+      background-color: #ffffff;
+      color: #141821;
+      padding: 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      font-weight: 800;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.48), 0 2px 0 #b4becf;
-      transition: transform 0.18s ease;
-      animation: cardDealIn 0.28s ease-out backwards;
+      font-weight: 900;
+      border: 2px solid #cbd3e3;
       user-select: none;
     }
 
-    @keyframes cardDealIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -24px, 0) scale(0.88);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
+    .card-piece.red {
+      color: #d92338;
     }
 
-    .playing-card:hover {
-      transform: translateY(-5px);
-    }
-
-    .poker-card-wrap.focused .playing-card {
-      outline: 3px solid var(--cyan);
-      transform: translateY(-4px);
-    }
-
-    .playing-card.red {
-      color: #dc263b;
-    }
-
-    .playing-card.face-down {
-      background:
-        repeating-linear-gradient(
-          45deg,
-          #891c2b,
-          #891c2b 8px,
-          #5c111c 8px,
-          #5c111c 16px
-        );
+    .card-piece.back {
+      background-color: #7c1927;
       border: 3px solid var(--gold);
       color: transparent;
     }
 
-    .card-corner {
-      font-size: 0.9rem;
-      line-height: 1;
-    }
+    .card-top { font-size: 0.88rem; line-height: 1; }
+    .card-mid { font-size: 1.65rem; text-align: center; line-height: 1; }
+    .card-bot { font-size: 0.88rem; line-height: 1; transform: rotate(180deg); }
 
-    .card-center {
-      font-size: 1.72rem;
-      text-align: center;
-      line-height: 1;
-    }
-
-    .card-corner.bottom {
-      transform: rotate(180deg);
-    }
-
-    /* Controls Panel */
-    .controls-panel {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
-    }
-
-    .bet-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .bet-input {
-      width: 92px;
-      padding: 8px 11px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(0, 0, 0, 0.45);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.92rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chip-btn {
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px dashed rgba(255, 209, 92, 0.6);
-      background: rgba(255, 209, 92, 0.11);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover {
-      background: rgba(255, 209, 92, 0.24);
-    }
-
-    .action-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      padding: 10px 17px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.16s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    .btn:not(:disabled):active {
-      transform: translateY(1px);
-    }
-
-    .btn-gold {
-      background: linear-gradient(145deg, #ffe28a, #d59b20);
-      color: #161005;
-    }
-
-    .btn-emerald {
-      background: linear-gradient(145deg, #27cb85, #11734a);
-      color: #ffffff;
-    }
-
-    .btn-crimson {
-      background: linear-gradient(145deg, #ff566c, #b81e32);
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .status-banner {
-      margin-top: 12px;
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.5);
-      border-left: 4px solid var(--gold);
-      font-size: 0.9rem;
-      color: #ebf0fa;
-    }
-
-    .ps4-legend {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(87, 182, 255, 0.08);
-      border: 1px solid rgba(87, 182, 255, 0.25);
-      font-size: 0.78rem;
-      color: #cde3ff;
-    }
-
-    /* Slot Cabinet (no per-frame filter: blur on PS4) */
-    .slot-cabinet {
-      margin: 0 auto;
-      max-width: 540px;
-      width: 100%;
-      background: linear-gradient(165deg, #2e182a, #130b14);
-      border: 3px solid var(--gold);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65);
-    }
-
-    .slot-cabinet.jackpot {
-      border-color: #5cf2a6;
-      animation: jackpotFlash 0.45s ease 3;
-    }
-
-    @keyframes jackpotFlash {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.02); }
-    }
-
-    .reels-window {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      background: #080a10;
-      padding: 16px;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 209, 92, 0.35);
-    }
-
-    .reel {
-      height: 110px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #151a26 0%, #2a3347 50%, #151a26 100%);
-      display: grid;
-      place-items: center;
-      font-size: 3rem;
-      user-select: none;
-    }
-
-    .reel.spinning {
-      animation: reelStep 0.14s infinite alternate;
-    }
-
-    .reel.landed {
-      animation: reelBounce 0.24s ease-out;
-    }
-
-    @keyframes reelStep {
-      from { transform: translateY(-3px); }
-      to { transform: translateY(3px); }
-    }
-
-    @keyframes reelBounce {
-      0% { transform: scale(1.14); }
-      100% { transform: scale(1); }
-    }
-
-    .paytable-mini {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .paytable-mini span strong {
-      color: var(--gold);
-    }
-
-    /* Cylinder for Chamber Risk */
-    .cylinder-stage {
+    .poker-slot-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 12px 0;
-      gap: 16px;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 2px solid transparent;
     }
 
-    .revolver-wheel {
+    .poker-slot-col.focused {
+      border-color: #7ab8ff;
+      background-color: rgba(122, 184, 255, 0.14);
+    }
+
+    .hold-btn {
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid #ffffff;
+      background-color: #141b29;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .hold-btn.held {
+      background-color: var(--gold);
+      color: #141005;
+      border-color: var(--gold);
+    }
+
+    /* Slot Machine Cabinets (Authentic Machine Look) */
+    .machine-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .machine-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background-color: var(--panel);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .machine-tab.active {
+      border-color: var(--gold);
+      background-color: #2c2109;
+      color: var(--gold);
+    }
+
+    .slot-stage {
+      background-color: #121624;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .cabinet-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 22px;
+      padding: 18px;
+      border: 4px solid var(--gold);
       position: relative;
-      width: 204px;
-      height: 204px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #727b90, #232836 75%, #10131a);
-      border: 6px solid #9ea8bc;
-      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.65);
-      transition: transform 0.55s cubic-bezier(0.2, 0.88, 0.3, 1.1);
     }
 
-    .chamber-hole {
-      position: absolute;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #07090e;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      top: 50%;
-      left: 50%;
-      margin: -18px 0 0 -18px;
+    .cabinet-classic {
+      background: linear-gradient(180deg, #5c121e 0%, #2b080e 100%);
     }
 
-    .firing-pointer {
+    .cabinet-diamond {
+      background: linear-gradient(180deg, #12365c 0%, #09192b 100%);
+      border-color: #7ab8ff;
+    }
+
+    .cabinet-vault {
+      background: linear-gradient(180deg, #3b175c 0%, #1b092b 100%);
+      border-color: #d09aff;
+    }
+
+    .cabinet-marquee {
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background-color: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
+    }
+
+    .cabinet-marquee h3 {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cabinet-marquee span {
+      font-size: 0.74rem;
+      color: #dce3f2;
+    }
+
+    .reel-bay {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background-color: #07090f;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+    }
+
+    .reel-cell {
+      height: 104px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #161b29 0%, #2c354d 50%, #161b29 100%);
+      border-top: 3px solid var(--crimson);
+      border-bottom: 3px solid var(--crimson);
+      display: grid;
+      place-items: center;
+      font-size: 2.75rem;
+      user-select: none;
+    }
+
+    .payline-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: rgba(0, 0, 0, 0.45);
+      font-size: 0.78rem;
+      color: #e2e8f5;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .payline-strip strong {
+      color: var(--gold);
+    }
+
+    /* Russian Roulette Revolver Panel */
+    .rr-stage {
+      background-color: #161115;
+      border: 3px solid var(--crimson);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .revolver-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pointer-arrow {
       width: 0;
       height: 0;
       border-left: 12px solid transparent;
@@ -743,97 +510,183 @@
       border-top: 20px solid var(--crimson);
     }
 
-    .roulette-stats {
+    .cylinder-disc {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background-color: #2d3446;
+      border: 6px solid #8f9bb3;
+    }
+
+    .chamber-slot {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #090b10;
+      border: 2px solid #59637a;
+      top: 50%;
+      left: 50%;
+      margin: -18px 0 0 -18px;
+      color: #cbd5eb;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .rr-metrics {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      font-size: 0.86rem;
+      gap: 10px;
+      font-size: 0.84rem;
     }
 
-    .roulette-stats .stat-chip {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    .rr-metric {
+      background-color: #0c0f17;
+      border: 1px solid var(--border);
       padding: 6px 12px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-variant-numeric: tabular-nums;
     }
 
-    .poker-card-wrap {
+    /* Controls & Status */
+    .controls-bar {
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .hold-toggle {
-      padding: 4px 10px;
-      font-size: 0.72rem;
+    .bet-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bet-input {
+      width: 88px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: #090c14;
+      color: var(--text);
       font-weight: 800;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.5);
-      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .chip-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--gold);
+      background-color: #231c0a;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .hold-toggle.held {
-      background: var(--gold);
-      color: #161106;
-      border-color: var(--gold);
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-gold { background-color: var(--gold); color: #141005; }
+    .btn-emerald { background-color: var(--emerald); color: #ffffff; }
+    .btn-crimson { background-color: var(--crimson); color: #ffffff; }
+    .btn-ghost { background-color: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background-color: #0e1320;
+      border-left: 4px solid var(--gold);
+      font-size: 0.88rem;
+      color: #e8eef9;
+    }
+
+    .ps4-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: #0f1b2e;
+      border: 1px solid #2b4c7e;
+      font-size: 0.78rem;
+      color: #c5defc;
     }
 
     @media (max-width: 640px) {
-      .playing-card {
-        width: 64px;
-        height: 94px;
-        padding: 6px;
+      .card-piece {
+        width: 62px;
+        height: 90px;
+        padding: 5px;
       }
-      .card-center {
-        font-size: 1.4rem;
+      .card-mid {
+        font-size: 1.35rem;
+      }
+      .reel-cell {
+        height: 86px;
+        font-size: 2.1rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
-  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
-
   <header class="topbar">
     <div class="brand" onclick="switchView('lobby')">
-      <div class="brand-badge">V&amp;B</div>
+      <div class="brand-mark">V&amp;B</div>
       <div>
         <h1>Velvet &amp; Brass</h1>
-        <span>3D Lounge Casino</span>
+        <span>PS4 Casino Floor</span>
       </div>
     </div>
 
-    <nav class="nav-tabs" aria-label="Casino Games">
-      <button class="nav-btn active" data-view="lobby" onclick="switchView('lobby')">Menu / Lobby</button>
+    <nav class="nav-tabs" aria-label="Casino Menu">
+      <button class="nav-btn active" data-view="lobby" onclick="switchView('lobby')">Lobby</button>
       <button class="nav-btn" data-view="blackjack" onclick="switchView('blackjack')">Blackjack</button>
-      <button class="nav-btn" data-view="slots" onclick="switchView('slots')">Slots</button>
-      <button class="nav-btn" data-view="poker" onclick="switchView('poker')">5-Card Poker</button>
-      <button class="nav-btn" data-view="roulette" onclick="switchView('roulette')">Chamber Risk</button>
+      <button class="nav-btn" data-view="slots" onclick="switchView('slots')">Slots (3 Machines)</button>
+      <button class="nav-btn" data-view="poker" onclick="switchView('poker')">Poker</button>
+      <button class="nav-btn" data-view="roulette" onclick="switchView('roulette')">Russian Roulette</button>
     </nav>
 
     <div class="hud-right">
-      <button class="btn-sm" id="soundToggleBtn" onclick="toggleSound()" title="Toggle synthesized casino audio">🔊 SFX On</button>
-
-      <div class="wallet-box" id="ps4Badge" style="border-color: rgba(154, 165, 190, 0.25);">
+      <div class="hud-box">
         <div>
-          <div class="bankroll-label">PS4 Pad</div>
-          <div id="ps4StatusText" style="font-size:0.82rem;font-weight:700;color:var(--muted);">
-            Press Any Btn
-          </div>
+          <div class="hud-label">PS4 Pad</div>
+          <div class="ps4-val" id="ps4StatusText">Press Any Btn</div>
         </div>
       </div>
 
-      <div class="wallet-box" id="walletBox">
+      <div class="hud-box">
         <div>
-          <div class="bankroll-label">Bankroll</div>
-          <div class="bankroll-amount" id="bankrollDisplay">$100.00</div>
+          <div class="hud-label">Bankroll</div>
+          <div class="bankroll-val" id="bankrollDisplay">$100.00</div>
         </div>
-        <button class="btn-sm" onclick="topUpBankroll()" title="Reset bankroll to $100">+$100 Reset</button>
+        <button class="btn-sm" onclick="topUpBankroll()">+$100 Reset</button>
       </div>
     </div>
   </header>
@@ -841,77 +694,77 @@
   <main>
     <!-- LOBBY MENU -->
     <section id="view-lobby" class="view active">
-      <div class="hero-banner">
-        <h2>Step Into the Floor — Start with <span>$100</span></h2>
+      <div class="lobby-banner">
+        <h2>Casino Floor — Start with <span>$100</span></h2>
         <p>
-          Optimized for smooth play with animated cards, reels, sound effects, and PS4 DualShock 4 support. Use <strong>L1 / R1</strong> to switch tables, <strong>D-Pad ◀/▶</strong> to adjust bets, and <strong>✕ / ○ / □ / △</strong> to play.
+          Pick a table or slot machine. No animations, no sound, fast PS4 performance, and full DualShock 4 controller support.
         </p>
       </div>
 
       <div class="lobby-grid">
-        <div class="game-tile" onclick="switchView('blackjack')">
-          <div class="tile-icon">🃏</div>
+        <div class="game-card" onclick="switchView('blackjack')">
+          <span class="card-tag tag-emerald">Card Table</span>
           <h3>Blackjack 21</h3>
-          <p>Animated card deals, 3:2 Blackjacks, Hit, Stand, and Double Down against the dealer.</p>
-          <div class="tile-cta">Enter Table →</div>
+          <p>Hit, Stand, or Double Down to beat the dealer to 21. Blackjack pays 3:2.</p>
+          <div class="card-enter">Play Blackjack →</div>
         </div>
 
-        <div class="game-tile" onclick="switchView('slots')">
-          <div class="tile-icon">🎰</div>
-          <h3>Neon &amp; Gold Slots</h3>
-          <p>Three-reel cabinet with crisp reel stops, win bursts, and multipliers up to 25×.</p>
-          <div class="tile-cta">Spin Reels →</div>
+        <div class="game-card" onclick="switchView('slots')">
+          <span class="card-tag tag-gold">3 Slot Cabinets</span>
+          <h3>Slot Machines</h3>
+          <p>Switch between Red Cherry Classic, Sapphire Diamond, and Royal Vault slots.</p>
+          <div class="card-enter">Play Slots →</div>
         </div>
 
-        <div class="game-tile" onclick="switchView('poker')">
-          <div class="tile-icon">♠️</div>
-          <h3>5-Card Draw Poker</h3>
-          <p>Lock in your keepers, swap the rest, and get paid on Pairs, Straights, Flushes &amp; more.</p>
-          <div class="tile-cta">Play Hand →</div>
+        <div class="game-card" onclick="switchView('poker')">
+          <span class="card-tag tag-royal">5-Card Draw</span>
+          <h3>Draw Poker</h3>
+          <p>Hold your best cards, draw replacements, and score Pairs, Straights, Flushes &amp; more.</p>
+          <div class="card-enter">Play Poker →</div>
         </div>
 
-        <div class="game-tile" onclick="switchView('roulette')">
-          <div class="tile-icon">🎯</div>
-          <h3>Chamber Risk</h3>
-          <p>Watch the 6-chamber cylinder spin and advance chamber-by-chamber as your multiplier climbs.</p>
-          <div class="tile-cta">Test Luck →</div>
+        <div class="game-card" onclick="switchView('roulette')">
+          <span class="card-tag tag-crimson">6-Chamber Risk</span>
+          <h3>Russian Roulette</h3>
+          <p>1 live chamber in 6. Each safe pull raises your payout multiplier—cash out or pull again.</p>
+          <div class="card-enter">Play Roulette →</div>
         </div>
       </div>
 
-      <div class="ps4-legend">
-        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game &nbsp;•&nbsp; <strong>D-Pad ◀ / ▶</strong> = Bet -$5 / +$5 &nbsp;•&nbsp; <strong>✕</strong> = Deal / Spin / Hit / Pull &nbsp;•&nbsp; <strong>○</strong> = Stand / Cash Out / Menu &nbsp;•&nbsp; <strong>□</strong> = Hit (BJ) / Hold Card (Poker) &nbsp;•&nbsp; <strong>△</strong> = Double (BJ) / +$100 Reset
+      <div class="ps4-bar">
+        <strong>PS4 Controls:</strong> <strong>L1 / R1</strong> = Switch Game &nbsp;|&nbsp; <strong>D-Pad ◀ / ▶</strong> = Bet -$5 / +$5 &nbsp;|&nbsp; <strong>✕</strong> = Main Action &nbsp;|&nbsp; <strong>○</strong> = Stand / Cash Out / Lobby &nbsp;|&nbsp; <strong>□</strong> = Hit (BJ) / Hold Card (Poker) &nbsp;|&nbsp; <strong>△</strong> = Double (BJ) / +$100 Reset
       </div>
     </section>
 
     <!-- BLACKJACK -->
     <section id="view-blackjack" class="view">
-      <div class="game-header">
-        <div class="game-title-group">
+      <div class="section-head">
+        <div>
           <h2>Blackjack 21</h2>
-          <p>Dealer stands on all 17s • Blackjack pays 3:2</p>
+          <p>Dealer stands on 17 • Blackjack pays 3:2</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Lobby (○)</button>
       </div>
 
-      <div class="felt-table" id="bjTable">
+      <div class="felt-box">
         <div>
-          <div class="zone-label">
-            Dealer Hand <span class="score-pill" id="bjDealerScore">?</span>
+          <div class="zone-title">
+            Dealer <span class="badge-pill" id="bjDealerScore">?</span>
           </div>
-          <div class="cards-row" id="bjDealerCards"></div>
+          <div class="cards-strip" id="bjDealerCards"></div>
         </div>
 
         <div>
-          <div class="zone-label">
-            Your Hand <span class="score-pill" id="bjPlayerScore">0</span>
+          <div class="zone-title">
+            Player <span class="badge-pill" id="bjPlayerScore">0</span>
           </div>
-          <div class="cards-row" id="bjPlayerCards"></div>
+          <div class="cards-strip" id="bjPlayerCards"></div>
         </div>
       </div>
 
-      <div class="controls-panel">
-        <div class="bet-group">
-          <label for="bjBet" style="font-size:0.82rem;color:var(--muted);">Bet ($)</label>
+      <div class="controls-bar">
+        <div class="bet-row">
+          <label for="bjBet" style="font-size:0.8rem;color:var(--muted);">Bet ($)</label>
           <input type="number" id="bjBet" class="bet-input" value="10" min="1" step="1" />
           <button class="chip-btn" onclick="setBet('bjBet', 5)">$5</button>
           <button class="chip-btn" onclick="setBet('bjBet', 25)">$25</button>
@@ -919,46 +772,58 @@
           <button class="chip-btn" onclick="setMaxBet('bjBet')">Max</button>
         </div>
 
-        <div class="action-group">
-          <button class="btn btn-gold" id="bjDealBtn" onclick="bjDeal()">Deal Hand (✕)</button>
+        <div class="action-row">
+          <button class="btn btn-gold" id="bjDealBtn" onclick="bjDeal()">Deal (✕)</button>
           <button class="btn btn-emerald" id="bjHitBtn" onclick="bjHit()" disabled>Hit (□ / ✕)</button>
           <button class="btn btn-crimson" id="bjStandBtn" onclick="bjStand()" disabled>Stand (○)</button>
           <button class="btn btn-ghost" id="bjDoubleBtn" onclick="bjDouble()" disabled>Double (△)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="bjStatus">Place a bet and click <strong>Deal Hand</strong> (or press <strong>✕</strong>) to begin.</div>
+      <div class="status-box" id="bjStatus">Set a bet and press <strong>Deal</strong> (or <strong>✕</strong>).</div>
     </section>
 
-    <!-- SLOTS -->
+    <!-- MULTIPLE SLOT MACHINES -->
     <section id="view-slots" class="view">
-      <div class="game-header">
-        <div class="game-title-group">
-          <h2>Neon &amp; Gold Slots</h2>
-          <p>Match 3 symbols on the center payline for big multipliers</p>
+      <div class="section-head">
+        <div>
+          <h2>Slot Machines</h2>
+          <p>Pick a cabinet below and spin the 3 reels</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Lobby (○)</button>
       </div>
 
-      <div class="felt-table" id="slotTable" style="justify-content:center;align-items:center;">
-        <div class="slot-cabinet" id="slotCabinet">
-          <div class="reels-window">
-            <div class="reel" id="reel0">🍒</div>
-            <div class="reel" id="reel1">💎</div>
-            <div class="reel" id="reel2">7️⃣</div>
+      <div class="machine-picker">
+        <button class="machine-tab active" id="tab-classic" onclick="selectSlotMachine('classic')">1. Red Cherry Classic</button>
+        <button class="machine-tab" id="tab-diamond" onclick="selectSlotMachine('diamond')">2. Sapphire Diamond</button>
+        <button class="machine-tab" id="tab-vault" onclick="selectSlotMachine('vault')">3. Royal Vault 777</button>
+      </div>
+
+      <div class="slot-stage">
+        <div class="cabinet-shell cabinet-classic" id="slotCabinet">
+          <div class="cabinet-marquee">
+            <h3 id="slotCabinetTitle">Red Cherry Classic</h3>
+            <span id="slotCabinetSub">Balanced 3-reel fruit &amp; bell cabinet</span>
           </div>
-          <div class="paytable-mini">
-            <span>7️⃣ 7️⃣ 7️⃣ — <strong>25×</strong></span>
-            <span>💎 💎 💎 — <strong>12×</strong></span>
-            <span>🔔 🔔 🔔 — <strong>6×</strong></span>
-            <span>🍒 🍒 🍒 / Any 2 🍒 — <strong>3× / 1.5×</strong></span>
+
+          <div class="reel-bay">
+            <div class="reel-cell" id="reel0">🍒</div>
+            <div class="reel-cell" id="reel1">🔔</div>
+            <div class="reel-cell" id="reel2">🍒</div>
+          </div>
+
+          <div class="payline-strip" id="slotPayline">
+            <span>3 Matching — <strong>5×</strong></span>
+            <span>7️⃣ 7️⃣ 7️⃣ — <strong>20×</strong></span>
+            <span>2 Cherries — <strong>1.5×</strong></span>
+            <span>Any 3 Same — <strong>3×</strong></span>
           </div>
         </div>
       </div>
 
-      <div class="controls-panel">
-        <div class="bet-group">
-          <label for="slotBet" style="font-size:0.82rem;color:var(--muted);">Spin Bet ($)</label>
+      <div class="controls-bar">
+        <div class="bet-row">
+          <label for="slotBet" style="font-size:0.8rem;color:var(--muted);">Spin Bet ($)</label>
           <input type="number" id="slotBet" class="bet-input" value="10" min="1" step="1" />
           <button class="chip-btn" onclick="setBet('slotBet', 5)">$5</button>
           <button class="chip-btn" onclick="setBet('slotBet', 20)">$20</button>
@@ -966,232 +831,107 @@
           <button class="chip-btn" onclick="setMaxBet('slotBet')">Max</button>
         </div>
 
-        <div class="action-group">
-          <button class="btn btn-gold" id="spinBtn" onclick="spinSlots()">Spin Reels (✕)</button>
+        <div class="action-row">
+          <button class="btn btn-gold" id="spinBtn" onclick="spinSlots()">Spin (✕)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="slotStatus">Ready to spin. Choose your bet and press <strong>Spin Reels</strong> or <strong>✕</strong>!</div>
+      <div class="status-box" id="slotStatus">Select a slot cabinet, set your bet, and press <strong>Spin</strong> (or <strong>✕</strong>).</div>
     </section>
 
     <!-- 5-CARD DRAW POKER -->
     <section id="view-poker" class="view">
-      <div class="game-header">
-        <div class="game-title-group">
-          <h2>5-Card Draw Poker</h2>
-          <p>Jacks or Better pays • Straight 4× • Flush 6× • Full House 9× • Four of a Kind 25×</p>
-        </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
-      </div>
-
-      <div class="felt-table" id="pokerTable">
+      <div class="section-head">
         <div>
-          <div class="zone-label">
-            Your 5-Card Hand <span class="score-pill" id="pokerHandName">Waiting</span>
+          <h2>5-Card Draw Poker</h2>
+          <p>Jacks+ 1× • Two Pair 2× • Trips 3× • Straight 4× • Flush 6× • Full House 9× • Quads 25×</p>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Lobby (○)</button>
+      </div>
+
+      <div class="felt-box">
+        <div>
+          <div class="zone-title">
+            Your Hand <span class="badge-pill" id="pokerHandName">Waiting</span>
           </div>
-          <div class="cards-row" id="pokerCards"></div>
+          <div class="cards-strip" id="pokerCards"></div>
         </div>
       </div>
 
-      <div class="controls-panel">
-        <div class="bet-group">
-          <label for="pokerBet" style="font-size:0.82rem;color:var(--muted);">Ante ($)</label>
+      <div class="controls-bar">
+        <div class="bet-row">
+          <label for="pokerBet" style="font-size:0.8rem;color:var(--muted);">Ante ($)</label>
           <input type="number" id="pokerBet" class="bet-input" value="10" min="1" step="1" />
           <button class="chip-btn" onclick="setBet('pokerBet', 5)">$5</button>
           <button class="chip-btn" onclick="setBet('pokerBet', 25)">$25</button>
           <button class="chip-btn" onclick="setMaxBet('pokerBet')">Max</button>
         </div>
 
-        <div class="action-group">
-          <button class="btn btn-gold" id="pokerDealBtn" onclick="pokerDeal()">Deal 5 Cards (✕)</button>
-          <button class="btn btn-emerald" id="pokerDrawBtn" onclick="pokerDraw()" disabled>Draw Selected (✕)</button>
+        <div class="action-row">
+          <button class="btn btn-gold" id="pokerDealBtn" onclick="pokerDeal()">Deal 5 (✕)</button>
+          <button class="btn btn-emerald" id="pokerDrawBtn" onclick="pokerDraw()" disabled>Draw (✕)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="pokerStatus">Deal five cards, toggle <strong>HOLD</strong> (D-Pad ◀/▶ + <strong>□</strong>), then draw (<strong>✕</strong>).</div>
+      <div class="status-box" id="pokerStatus">Deal 5 cards, toggle <strong>HOLD</strong> on keepers, and click <strong>Draw</strong> (<strong>✕</strong>).</div>
     </section>
 
-    <!-- CHAMBER RISK (6-CHAMBER CYLINDER) -->
+    <!-- RUSSIAN ROULETTE -->
     <section id="view-roulette" class="view">
-      <div class="game-header">
-        <div class="game-title-group">
-          <h2>Chamber Risk (6-Chamber Cylinder)</h2>
-          <p>1 live chamber out of 6 • Each click advances &amp; boosts your cash-out multiplier</p>
+      <div class="section-head">
+        <div>
+          <h2>Russian Roulette (6 Chambers)</h2>
+          <p>1 live chamber out of 6 • Cash out any time after a safe pull</p>
         </div>
-        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Lobby (○)</button>
       </div>
 
-      <div class="felt-table" id="rrTable">
-        <div class="cylinder-stage">
-          <div class="firing-pointer" title="Active Firing Position"></div>
-          <div class="revolver-wheel" id="revolverWheel">
-            <div class="chamber-hole" style="transform: rotate(0deg) translateY(-66px);"></div>
-            <div class="chamber-hole" style="transform: rotate(60deg) translateY(-66px);"></div>
-            <div class="chamber-hole" style="transform: rotate(120deg) translateY(-66px);"></div>
-            <div class="chamber-hole" style="transform: rotate(180deg) translateY(-66px);"></div>
-            <div class="chamber-hole" style="transform: rotate(240deg) translateY(-66px);"></div>
-            <div class="chamber-hole" style="transform: rotate(300deg) translateY(-66px);"></div>
+      <div class="rr-stage">
+        <div class="revolver-wrap">
+          <div class="pointer-arrow" title="Firing Position"></div>
+          <div class="cylinder-disc" id="cylinderDisc">
+            <div class="chamber-slot" style="transform: rotate(0deg) translateY(-64px) rotate(0deg);">1</div>
+            <div class="chamber-slot" style="transform: rotate(60deg) translateY(-64px) rotate(-60deg);">2</div>
+            <div class="chamber-slot" style="transform: rotate(120deg) translateY(-64px) rotate(-120deg);">3</div>
+            <div class="chamber-slot" style="transform: rotate(180deg) translateY(-64px) rotate(-180deg);">4</div>
+            <div class="chamber-slot" style="transform: rotate(240deg) translateY(-64px) rotate(-240deg);">5</div>
+            <div class="chamber-slot" style="transform: rotate(300deg) translateY(-64px) rotate(-300deg);">6</div>
           </div>
 
-          <div class="roulette-stats">
-            <div class="stat-chip">Safe Pulls: <strong id="rrPulls">0</strong> / 5</div>
-            <div class="stat-chip">Current Multiplier: <strong id="rrMult" style="color:var(--gold);">1.00×</strong></div>
-            <div class="stat-chip">Pot at Risk: <strong id="rrPot" style="color:#5cf2a6;">$0.00</strong></div>
+          <div class="rr-metrics">
+            <div class="rr-metric">Safe Pulls: <strong id="rrPulls">0</strong> / 5</div>
+            <div class="rr-metric">Multiplier: <strong id="rrMult" style="color:var(--gold);">1.00×</strong></div>
+            <div class="rr-metric">Cash-Out Pot: <strong id="rrPot" style="color:#4ce89b;">$0.00</strong></div>
           </div>
         </div>
       </div>
 
-      <div class="controls-panel">
-        <div class="bet-group">
-          <label for="rrBet" style="font-size:0.82rem;color:var(--muted);">Stake ($)</label>
+      <div class="controls-bar">
+        <div class="bet-row">
+          <label for="rrBet" style="font-size:0.8rem;color:var(--muted);">Stake ($)</label>
           <input type="number" id="rrBet" class="bet-input" value="10" min="1" step="1" />
           <button class="chip-btn" onclick="setBet('rrBet', 5)">$5</button>
           <button class="chip-btn" onclick="setBet('rrBet', 25)">$25</button>
           <button class="chip-btn" onclick="setMaxBet('rrBet')">Max</button>
         </div>
 
-        <div class="action-group">
-          <button class="btn btn-gold" id="rrLoadBtn" onclick="rrStartRound()">Load &amp; Spin (✕)</button>
+        <div class="action-row">
+          <button class="btn btn-gold" id="rrLoadBtn" onclick="rrStartRound()">Load Cylinder (✕)</button>
           <button class="btn btn-crimson" id="rrPullBtn" onclick="rrPullChamber()" disabled>Pull Trigger (✕)</button>
-          <button class="btn btn-emerald" id="rrCashBtn" onclick="rrCashOut()" disabled>Cash Out Pot (○)</button>
+          <button class="btn btn-emerald" id="rrCashBtn" onclick="rrCashOut()" disabled>Cash Out (○)</button>
         </div>
       </div>
 
-      <div class="status-banner" id="rrStatus">Load a stake into the cylinder to begin a round.</div>
+      <div class="status-box" id="rrStatus">Load a stake to spin the 6-chamber cylinder.</div>
     </section>
   </main>
 
   <script>
-    // --- Lightweight Ambient Suit Particles ---
-    (function initAmbientParticles() {
-      const layer = document.getElementById("ambientLayer");
-      const glyphs = ["♠", "♥", "♦", "♣"];
-      for (let i = 0; i < 8; i++) {
-        const el = document.createElement("div");
-        el.className = "floating-suit";
-        const g = glyphs[i % glyphs.length];
-        el.textContent = g;
-        el.style.left = (8 + i * 11) + "%";
-        el.style.animationDuration = (14 + (i % 4) * 3) + "s";
-        el.style.animationDelay = (-i * 2.2) + "s";
-        el.style.color = (g === "♥" || g === "♦") ? "#ff5b70" : "#ffd15c";
-        layer.appendChild(el);
-      }
-    })();
-
-    // --- Synthesized Web Audio Casino SFX ---
-    let soundEnabled = true;
-    let audioCtx = null;
-
-    function getAudio() {
-      if (!soundEnabled) return null;
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      const btn = document.getElementById("soundToggleBtn");
-      btn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
-      if (soundEnabled) playTone(580, 0.07, "triangle", 0.08);
-    }
-
-    function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
-      const ctx = getAudio();
-      if (!ctx) return;
-      const start = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + duration + 0.02);
-    }
-
-    function sfxCard() {
-      playTone(340, 0.05, "triangle", 0.07);
-    }
-
-    function sfxClick() {
-      playTone(680, 0.04, "triangle", 0.04);
-    }
-
-    function sfxWin(big = false) {
-      const notes = big ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
-      notes.forEach((n, idx) => playTone(n, 0.14, "triangle", 0.09, idx * 0.075));
-    }
-
-    function sfxLoss() {
-      playTone(240, 0.14, "sawtooth", 0.06, 0);
-      playTone(170, 0.18, "sawtooth", 0.06, 0.1);
-    }
-
-    function spawnWinBurst(count = 14) {
-      const fx = document.getElementById("fxLayer");
-      const colors = ["#ffd15c", "#5cf2a6", "#57b6ff", "#ff5b70"];
-      const cx = Math.floor(window.innerWidth * 0.5);
-      const cy = Math.floor(window.innerHeight * 0.42);
-
-      for (let i = 0; i < count; i++) {
-        const spark = document.createElement("div");
-        spark.className = "spark";
-        const angle = (Math.PI * 2 * i) / count;
-        const dist = 90 + (i % 4) * 45;
-        spark.style.left = cx + "px";
-        spark.style.top = cy + "px";
-        spark.style.background = colors[i % colors.length];
-        spark.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
-        spark.style.setProperty("--dy", Math.round(Math.sin(angle) * dist) + "px");
-        fx.appendChild(spark);
-        setTimeout(() => spark.remove(), 800);
-      }
-    }
-
-    function celebrateTable(tableId, big = false) {
-      const table = document.getElementById(tableId);
-      const wallet = document.getElementById("walletBox");
-      sfxWin(big);
-      spawnWinBurst(big ? 24 : 12);
-      if (table) {
-        table.classList.add("win-glow");
-        setTimeout(() => table.classList.remove("win-glow"), 750);
-      }
-      if (wallet) {
-        wallet.classList.add("pulse-win");
-        setTimeout(() => wallet.classList.remove("pulse-win"), 420);
-      }
-    }
-
-    function penalizeTable(tableId) {
-      const table = document.getElementById(tableId);
-      const wallet = document.getElementById("walletBox");
-      sfxLoss();
-      if (table) {
-        table.classList.add("shake");
-        setTimeout(() => table.classList.remove("shake"), 380);
-      }
-      if (wallet) {
-        wallet.classList.add("pulse-loss");
-        setTimeout(() => wallet.classList.remove("pulse-loss"), 350);
-      }
-    }
-
-    // --- Shared Bankroll & Navigation ---
+    // --- Bankroll & Navigation ---
     let bankroll = 100.0;
 
-    function formatMoney(val) {
-      return "$" + Number(val).toFixed(2);
+    function formatMoney(v) {
+      return "$" + Number(v).toFixed(2);
     }
 
     function updateBankrollUI() {
@@ -1199,13 +939,11 @@
     }
 
     function topUpBankroll() {
-      sfxWin(false);
       bankroll = 100.0;
       updateBankrollUI();
     }
 
     function switchView(viewName) {
-      sfxClick();
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + viewName).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -1220,22 +958,20 @@
         return { error: "Enter a bet of at least $1." };
       }
       if (val > bankroll) {
-        return { error: "Insufficient bankroll for a $" + val + " bet." };
+        return { error: "Not enough bankroll for a $" + val + " bet." };
       }
       return { amount: val };
     }
 
     function setBet(inputId, amount) {
-      sfxClick();
       document.getElementById(inputId).value = Math.min(amount, Math.max(1, Math.floor(bankroll)));
     }
 
     function setMaxBet(inputId) {
-      sfxClick();
       document.getElementById(inputId).value = Math.max(1, Math.floor(bankroll));
     }
 
-    // --- Card Helpers ---
+    // --- Cards ---
     const SUITS = ["♠", "♥", "♦", "♣"];
     const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
 
@@ -1253,21 +989,18 @@
       return deck;
     }
 
-    function renderCardElement(card, faceDown = false, animDelayMs = 0) {
+    function makeCardNode(card, faceDown = false) {
       const div = document.createElement("div");
-      if (animDelayMs > 0) {
-        div.style.animationDelay = animDelayMs + "ms";
-      }
       if (faceDown) {
-        div.className = "playing-card face-down";
+        div.className = "card-piece back";
         return div;
       }
       const isRed = card.suit === "♥" || card.suit === "♦";
-      div.className = "playing-card" + (isRed ? " red" : "");
+      div.className = "card-piece" + (isRed ? " red" : "");
       div.innerHTML = `
-        <div class="card-corner">${card.rank}${card.suit}</div>
-        <div class="card-center">${card.suit}</div>
-        <div class="card-corner bottom">${card.rank}${card.suit}</div>
+        <div class="card-top">${card.rank}${card.suit}</div>
+        <div class="card-mid">${card.suit}</div>
+        <div class="card-bot">${card.rank}${card.suit}</div>
       `;
       return div;
     }
@@ -1306,10 +1039,9 @@
       pRow.innerHTML = "";
       dRow.innerHTML = "";
 
-      bjPlayer.forEach((c, idx) => pRow.appendChild(renderCardElement(c, false, idx * 55)));
+      bjPlayer.forEach(c => pRow.appendChild(makeCardNode(c, false)));
       bjDealer.forEach((c, idx) => {
-        const hide = bjHideDealerHole && idx === 1;
-        dRow.appendChild(renderCardElement(c, hide, idx * 65));
+        dRow.appendChild(makeCardNode(c, bjHideDealerHole && idx === 1));
       });
 
       document.getElementById("bjPlayerScore").textContent = bjPlayer.length ? bjHandValue(bjPlayer) : "0";
@@ -1335,7 +1067,6 @@
         document.getElementById("bjStatus").textContent = check.error;
         return;
       }
-      sfxCard();
       bjCurrentBet = check.amount;
       bankroll -= bjCurrentBet;
       updateBankrollUI();
@@ -1357,26 +1088,23 @@
         setBjButtons(false);
         if (pVal === 21 && dVal === 21) {
           bankroll += bjCurrentBet;
-          document.getElementById("bjStatus").textContent = "Push! Both you and the dealer hit 21.";
+          document.getElementById("bjStatus").textContent = "Push at 21.";
         } else if (pVal === 21) {
           const payout = bjCurrentBet * 2.5;
           bankroll += payout;
-          celebrateTable("bjTable", true);
-          document.getElementById("bjStatus").textContent = `Blackjack! You win ${formatMoney(payout - bjCurrentBet)} profit!`;
+          document.getElementById("bjStatus").textContent = `Blackjack! Won ${formatMoney(payout - bjCurrentBet)} profit.`;
         } else {
-          penalizeTable("bjTable");
-          document.getElementById("bjStatus").textContent = "Dealer has Blackjack. Better luck next hand.";
+          document.getElementById("bjStatus").textContent = "Dealer Blackjack.";
         }
         updateBankrollUI();
         renderBlackjack();
       } else {
-        document.getElementById("bjStatus").textContent = `Bet set to $${bjCurrentBet}. Hit, Stand, or Double Down.`;
+        document.getElementById("bjStatus").textContent = `Bet $${bjCurrentBet}. Hit, Stand, or Double.`;
       }
     }
 
     function bjHit() {
       if (!bjActive) return;
-      sfxCard();
       bjPlayer.push(bjDeck.pop());
       renderBlackjack();
       const val = bjHandValue(bjPlayer);
@@ -1385,8 +1113,7 @@
         bjActive = false;
         setBjButtons(false);
         renderBlackjack();
-        penalizeTable("bjTable");
-        document.getElementById("bjStatus").textContent = `Bust at ${val}! You lost $${bjCurrentBet}.`;
+        document.getElementById("bjStatus").textContent = `Bust at ${val}. Lost $${bjCurrentBet}.`;
       } else if (val === 21) {
         bjStand();
       } else {
@@ -1396,7 +1123,6 @@
 
     function bjDouble() {
       if (!bjActive || bankroll < bjCurrentBet) return;
-      sfxCard();
       bankroll -= bjCurrentBet;
       bjCurrentBet *= 2;
       updateBankrollUI();
@@ -1407,8 +1133,7 @@
         bjActive = false;
         setBjButtons(false);
         renderBlackjack();
-        penalizeTable("bjTable");
-        document.getElementById("bjStatus").textContent = `Bust after doubling! Lost $${bjCurrentBet}.`;
+        document.getElementById("bjStatus").textContent = `Bust after Double. Lost $${bjCurrentBet}.`;
         return;
       }
       bjStand();
@@ -1423,7 +1148,6 @@
       while (bjHandValue(bjDealer) < 17) {
         bjDealer.push(bjDeck.pop());
       }
-      sfxCard();
       renderBlackjack();
 
       const pVal = bjHandValue(bjPlayer);
@@ -1431,96 +1155,135 @@
       let msg = "";
 
       if (dVal > 21 || pVal > dVal) {
-        const returnAmt = bjCurrentBet * 2;
-        bankroll += returnAmt;
-        celebrateTable("bjTable", false);
-        msg = `You win! (${pVal} vs Dealer ${dVal}) — +$${bjCurrentBet} profit.`;
+        bankroll += bjCurrentBet * 2;
+        msg = `You win (${pVal} vs ${dVal})! +$${bjCurrentBet}.`;
       } else if (pVal < dVal) {
-        penalizeTable("bjTable");
-        msg = `Dealer wins (${dVal} vs Your ${pVal}). Lost $${bjCurrentBet}.`;
+        msg = `Dealer wins (${dVal} vs ${pVal}). Lost $${bjCurrentBet}.`;
       } else {
         bankroll += bjCurrentBet;
-        msg = `Push at ${pVal}. Your $${bjCurrentBet} bet is returned.`;
+        msg = `Push at ${pVal}. Bet returned.`;
       }
       updateBankrollUI();
       document.getElementById("bjStatus").textContent = msg;
     }
 
-    // --- SLOTS ---
-    const SLOT_SYMBOLS = ["🍒", "🍋", "🔔", "💎", "7️⃣"];
-    let slotSpinning = false;
+    // --- MULTIPLE SLOT MACHINES (INSTANT RESULT, NO ANIMATION LAG) ---
+    const SLOT_MACHINES = {
+      classic: {
+        title: "Red Cherry Classic",
+        sub: "Classic fruit & bell paytable",
+        shellClass: "cabinet-classic",
+        symbols: ["🍒", "🍋", "🔔", "⭐", "7️⃣"],
+        initial: ["🍒", "🔔", "🍒"],
+        payHtml: `
+          <span>7️⃣ 7️⃣ 7️⃣ — <strong>20×</strong></span>
+          <span>⭐ ⭐ ⭐ — <strong>10×</strong></span>
+          <span>🔔 🔔 🔔 — <strong>5×</strong></span>
+          <span>2 🍒 / Any 3 Same — <strong>1.5× / 3×</strong></span>
+        `,
+        score(s) {
+          const [a, b, c] = s;
+          if (a === "7️⃣" && b === "7️⃣" && c === "7️⃣") return 20;
+          if (a === "⭐" && b === "⭐" && c === "⭐") return 10;
+          if (a === "🔔" && b === "🔔" && c === "🔔") return 5;
+          if (a === b && b === c) return 3;
+          if (s.filter(x => x === "🍒").length === 2) return 1.5;
+          return 0;
+        }
+      },
+      diamond: {
+        title: "Sapphire Diamond",
+        sub: "High-gem & crown reel set",
+        shellClass: "cabinet-diamond",
+        symbols: ["💎", "👑", "🍀", "🔔", "7️⃣"],
+        initial: ["💎", "👑", "💎"],
+        payHtml: `
+          <span>👑 👑 👑 — <strong>30×</strong></span>
+          <span>💎 💎 💎 — <strong>15×</strong></span>
+          <span>🍀 🍀 🍀 — <strong>7×</strong></span>
+          <span>Any 3 Same — <strong>4×</strong></span>
+        `,
+        score(s) {
+          const [a, b, c] = s;
+          if (a === "👑" && b === "👑" && c === "👑") return 30;
+          if (a === "💎" && b === "💎" && c === "💎") return 15;
+          if (a === "🍀" && b === "🍀" && c === "🍀") return 7;
+          if (a === b && b === c) return 4;
+          return 0;
+        }
+      },
+      vault: {
+        title: "Royal Vault 777",
+        sub: "Big top-end multipliers",
+        shellClass: "cabinet-vault",
+        symbols: ["7️⃣", "💰", "💎", "🔥", "🔔"],
+        initial: ["💰", "7️⃣", "💰"],
+        payHtml: `
+          <span>7️⃣ 7️⃣ 7️⃣ — <strong>50×</strong></span>
+          <span>💰 💰 💰 — <strong>20×</strong></span>
+          <span>🔥 🔥 🔥 — <strong>8×</strong></span>
+          <span>Any 2 💰 — <strong>2×</strong></span>
+        `,
+        score(s) {
+          const [a, b, c] = s;
+          if (a === "7️⃣" && b === "7️⃣" && c === "7️⃣") return 50;
+          if (a === "💰" && b === "💰" && c === "💰") return 20;
+          if (a === "🔥" && b === "🔥" && c === "🔥") return 8;
+          if (s.filter(x => x === "💰").length === 2) return 2;
+          return 0;
+        }
+      }
+    };
+
+    let currentMachineKey = "classic";
+
+    function selectSlotMachine(key) {
+      if (!SLOT_MACHINES[key]) return;
+      currentMachineKey = key;
+      const m = SLOT_MACHINES[key];
+
+      document.querySelectorAll(".machine-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById("tab-" + key).classList.add("active");
+
+      const shell = document.getElementById("slotCabinet");
+      shell.className = "cabinet-shell " + m.shellClass;
+      document.getElementById("slotCabinetTitle").textContent = m.title;
+      document.getElementById("slotCabinetSub").textContent = m.sub;
+      document.getElementById("slotPayline").innerHTML = m.payHtml;
+
+      m.initial.forEach((sym, i) => {
+        document.getElementById("reel" + i).textContent = sym;
+      });
+      document.getElementById("slotStatus").textContent = `${m.title} selected. Press Spin (✕).`;
+    }
 
     function spinSlots() {
-      if (slotSpinning) return;
       const check = getValidBet("slotBet");
       if (check.error) {
         document.getElementById("slotStatus").textContent = check.error;
         return;
       }
-      sfxClick();
       const bet = check.amount;
       bankroll -= bet;
       updateBankrollUI();
 
-      slotSpinning = true;
-      document.getElementById("spinBtn").disabled = true;
-      document.getElementById("slotStatus").textContent = "Spinning the reels...";
-
-      const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
-      reels.forEach(r => {
-        r.classList.remove("landed");
-        r.classList.add("spinning");
+      const m = SLOT_MACHINES[currentMachineKey];
+      const result = [0, 1, 2].map(() => m.symbols[Math.floor(Math.random() * m.symbols.length)]);
+      result.forEach((sym, i) => {
+        document.getElementById("reel" + i).textContent = sym;
       });
 
-      const interval = setInterval(() => {
-        reels.forEach(r => {
-          r.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
-        });
-      }, 95);
-
-      const finalSymbols = [0, 1, 2].map(() => SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
-
-      [0, 1, 2].forEach((idx) => {
-        setTimeout(() => {
-          reels[idx].classList.remove("spinning");
-          reels[idx].textContent = finalSymbols[idx];
-          reels[idx].classList.add("landed");
-          playTone(620 + idx * 110, 0.05, "triangle", 0.05);
-        }, 650 + idx * 160);
-      });
-
-      setTimeout(() => {
-        clearInterval(interval);
-
-        const [a, b, c] = finalSymbols;
-        let mult = 0;
-        if (a === "7️⃣" && b === "7️⃣" && c === "7️⃣") mult = 25;
-        else if (a === "💎" && b === "💎" && c === "💎") mult = 12;
-        else if (a === "🔔" && b === "🔔" && c === "🔔") mult = 6;
-        else if (a === b && b === c) mult = 4;
-        else if (finalSymbols.filter(x => x === "🍒").length === 2) mult = 1.5;
-
-        if (mult > 0) {
-          const payout = +(bet * mult).toFixed(2);
-          bankroll = +(bankroll + payout).toFixed(2);
-          updateBankrollUI();
-          celebrateTable("slotTable", mult >= 12);
-          if (mult >= 12) {
-            const cab = document.getElementById("slotCabinet");
-            cab.classList.add("jackpot");
-            setTimeout(() => cab.classList.remove("jackpot"), 1400);
-          }
-          document.getElementById("slotStatus").textContent =
-            `Hit ${mult}× (${a} ${b} ${c})! Payout: ${formatMoney(payout)}.`;
-        } else {
-          penalizeTable("slotTable");
-          document.getElementById("slotStatus").textContent =
-            `No match (${a} ${b} ${c}). Try another spin!`;
-        }
-
-        slotSpinning = false;
-        document.getElementById("spinBtn").disabled = false;
-      }, 1050);
+      const mult = m.score(result);
+      if (mult > 0) {
+        const payout = +(bet * mult).toFixed(2);
+        bankroll = +(bankroll + payout).toFixed(2);
+        updateBankrollUI();
+        document.getElementById("slotStatus").textContent =
+          `[${m.title}] ${result.join(" ")} — ${mult}× payout (${formatMoney(payout)})!`;
+      } else {
+        document.getElementById("slotStatus").textContent =
+          `[${m.title}] ${result.join(" ")} — No win.`;
+      }
     }
 
     // --- 5-CARD DRAW POKER ---
@@ -1563,23 +1326,22 @@
       const container = document.getElementById("pokerCards");
       container.innerHTML = "";
       pokerHand.forEach((card, idx) => {
-        const wrap = document.createElement("div");
-        wrap.className = "poker-card-wrap" + (pokerPhase === "draw" && idx === pokerFocusIdx ? " focused" : "");
-        wrap.appendChild(renderCardElement(card, false, idx * 45));
+        const col = document.createElement("div");
+        col.className = "poker-slot-col" + (pokerPhase === "draw" && idx === pokerFocusIdx ? " focused" : "");
+        col.appendChild(makeCardNode(card, false));
 
         const btn = document.createElement("button");
-        btn.className = "hold-toggle" + (pokerHeld[idx] ? " held" : "");
+        btn.className = "hold-btn" + (pokerHeld[idx] ? " held" : "");
         btn.textContent = pokerHeld[idx] ? "HELD" : "HOLD";
         btn.disabled = pokerPhase !== "draw";
         btn.onclick = () => {
           if (pokerPhase !== "draw") return;
-          sfxClick();
           pokerFocusIdx = idx;
           pokerHeld[idx] = !pokerHeld[idx];
           renderPokerHand();
         };
-        wrap.appendChild(btn);
-        container.appendChild(wrap);
+        col.appendChild(btn);
+        container.appendChild(col);
       });
 
       document.getElementById("pokerHandName").textContent =
@@ -1592,7 +1354,6 @@
         document.getElementById("pokerStatus").textContent = check.error;
         return;
       }
-      sfxCard();
       pokerBetAmt = check.amount;
       bankroll -= pokerBetAmt;
       updateBankrollUI();
@@ -1606,12 +1367,11 @@
       document.getElementById("pokerDealBtn").disabled = true;
       document.getElementById("pokerDrawBtn").disabled = false;
       renderPokerHand();
-      document.getElementById("pokerStatus").textContent = "Select cards to HOLD, then click Draw Selected (or press ✕).";
+      document.getElementById("pokerStatus").textContent = "Toggle HOLD on cards to keep, then press Draw (✕).";
     }
 
     function pokerDraw() {
       if (pokerPhase !== "draw") return;
-      sfxCard();
       for (let i = 0; i < 5; i++) {
         if (!pokerHeld[i]) {
           pokerHand[i] = pokerDeck.pop();
@@ -1621,31 +1381,27 @@
       pokerHeld = [false, false, false, false, false];
       renderPokerHand();
 
-      const result = evaluatePokerHand(pokerHand);
+      const res = evaluatePokerHand(pokerHand);
       document.getElementById("pokerDealBtn").disabled = false;
       document.getElementById("pokerDrawBtn").disabled = true;
 
-      if (result.mult > 0) {
-        const payout = pokerBetAmt * result.mult;
+      if (res.mult > 0) {
+        const payout = pokerBetAmt * res.mult;
         bankroll += payout;
         updateBankrollUI();
-        celebrateTable("pokerTable", result.mult >= 6);
-        document.getElementById("pokerStatus").textContent =
-          `${result.name}! Paid ${result.mult}× (${formatMoney(payout)}).`;
+        document.getElementById("pokerStatus").textContent = `${res.name}! Paid ${res.mult}× (${formatMoney(payout)}).`;
       } else {
-        penalizeTable("pokerTable");
-        document.getElementById("pokerStatus").textContent =
-          `${result.name} — no payout this hand. Deal again!`;
+        document.getElementById("pokerStatus").textContent = `${res.name} — no payout.`;
       }
     }
 
-    // --- CHAMBER RISK (6-CHAMBER CYLINDER) ---
+    // --- RUSSIAN ROULETTE (6 CHAMBERS) ---
     let rrActive = false;
     let rrLiveChamber = 0;
     let rrCurrentChamber = 0;
     let rrSafePulls = 0;
     let rrStake = 0;
-    let rrRotation = 0;
+    let rrAngle = 0;
 
     const RR_MULTS = [1.0, 1.25, 1.6, 2.1, 2.9, 4.2];
 
@@ -1664,7 +1420,6 @@
         document.getElementById("rrStatus").textContent = check.error;
         return;
       }
-      sfxClick();
       rrStake = check.amount;
       bankroll -= rrStake;
       updateBankrollUI();
@@ -1673,21 +1428,20 @@
       rrLiveChamber = Math.floor(Math.random() * 6);
       rrCurrentChamber = 0;
       rrSafePulls = 0;
-      rrRotation += 360;
+      rrAngle = (rrAngle + 120) % 360;
 
-      document.getElementById("revolverWheel").style.transform = `rotate(${rrRotation}deg)`;
+      document.getElementById("cylinderDisc").style.transform = `rotate(${rrAngle}deg)`;
       document.getElementById("rrLoadBtn").disabled = true;
       document.getElementById("rrPullBtn").disabled = false;
       document.getElementById("rrCashBtn").disabled = true;
       updateRouletteUI();
-      document.getElementById("rrStatus").textContent =
-        `Cylinder spun with $${rrStake} at stake. Pull Trigger (✕) to test each chamber.`;
+      document.getElementById("rrStatus").textContent = `Loaded $${rrStake}. Pull Trigger (✕) to test chamber 1.`;
     }
 
     function rrPullChamber() {
       if (!rrActive) return;
-      rrRotation += 60;
-      document.getElementById("revolverWheel").style.transform = `rotate(${rrRotation}deg)`;
+      rrAngle = (rrAngle + 60) % 360;
+      document.getElementById("cylinderDisc").style.transform = `rotate(${rrAngle}deg)`;
 
       if (rrCurrentChamber === rrLiveChamber) {
         rrActive = false;
@@ -1695,13 +1449,11 @@
         document.getElementById("rrPullBtn").disabled = true;
         document.getElementById("rrCashBtn").disabled = true;
         updateRouletteUI();
-        penalizeTable("rrTable");
         document.getElementById("rrStatus").textContent =
-          `CLICK/BANG! Hit the live chamber on pull #${rrSafePulls + 1}. Lost $${rrStake}.`;
+          `LIVE CHAMBER on pull #${rrSafePulls + 1}! Lost $${rrStake}.`;
         return;
       }
 
-      playTone(840 + rrSafePulls * 90, 0.06, "triangle", 0.07);
       rrCurrentChamber = (rrCurrentChamber + 1) % 6;
       rrSafePulls += 1;
       updateRouletteUI();
@@ -1716,12 +1468,11 @@
         document.getElementById("rrLoadBtn").disabled = false;
         document.getElementById("rrPullBtn").disabled = true;
         document.getElementById("rrCashBtn").disabled = true;
-        celebrateTable("rrTable", true);
         document.getElementById("rrStatus").textContent =
-          `All 5 safe chambers cleared! Auto-cashed ${formatMoney(payout)} (${finalMult}×)!`;
+          `All 5 safe chambers cleared! Auto-cashed ${formatMoney(payout)} (${finalMult}×).`;
       } else {
         document.getElementById("rrStatus").textContent =
-          `Empty chamber! Safe pull #${rrSafePulls} — cash out (○) ${formatMoney(rrStake * RR_MULTS[rrSafePulls])} or pull again (✕).`;
+          `Safe pull #${rrSafePulls}! Cash Out (○) ${formatMoney(rrStake * RR_MULTS[rrSafePulls])} or Pull Trigger (✕).`;
       }
     }
 
@@ -1737,13 +1488,13 @@
       document.getElementById("rrPullBtn").disabled = true;
       document.getElementById("rrCashBtn").disabled = true;
       updateRouletteUI();
-      celebrateTable("rrTable", mult >= 2.1);
       document.getElementById("rrStatus").textContent =
         `Cashed out ${formatMoney(payout)} at ${mult.toFixed(2)}×!`;
     }
 
-    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT (Throttled for PS4 CPU/Browser) ---
+    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT (Throttled, No RAF Overhead) ---
     const VIEWS = ["lobby", "blackjack", "slots", "poker", "roulette"];
+    const SLOT_KEYS = ["classic", "diamond", "vault"];
     let ps4Index = null;
     let ps4PrevButtons = [];
 
@@ -1752,25 +1503,16 @@
       return active ? active.id.replace("view-", "") : "lobby";
     }
 
-    function setPs4Indicator(connected, label = "") {
+    function setPs4Indicator(connected) {
       const txt = document.getElementById("ps4StatusText");
-      const badge = document.getElementById("ps4Badge");
-      if (!txt || !badge) return;
-      if (connected) {
-        txt.textContent = label || "PS4 Ready";
-        txt.style.color = "#68a8ff";
-        badge.style.borderColor = "rgba(104, 168, 255, 0.55)";
-      } else {
-        txt.textContent = "Press Any Btn";
-        txt.style.color = "var(--muted)";
-        badge.style.borderColor = "rgba(154, 165, 190, 0.25)";
-      }
+      if (!txt) return;
+      txt.textContent = connected ? "PS4 Ready" : "Press Any Btn";
     }
 
     window.addEventListener("gamepadconnected", (e) => {
       ps4Index = e.gamepad.index;
       ps4PrevButtons = e.gamepad.buttons.map(b => b.pressed);
-      setPs4Indicator(true, "PS4 Ready");
+      setPs4Indicator(true);
     });
 
     window.addEventListener("gamepaddisconnected", (e) => {
@@ -1789,19 +1531,13 @@
 
     function adjustActiveBet(delta) {
       const view = getCurrentView();
-      const map = {
-        blackjack: "bjBet",
-        slots: "slotBet",
-        poker: "pokerBet",
-        roulette: "rrBet"
-      };
-      const inputId = map[view];
-      if (!inputId) return;
-      sfxClick();
-      const input = document.getElementById(inputId);
-      const current = Math.floor(Number(input.value)) || 10;
+      const map = { blackjack: "bjBet", slots: "slotBet", poker: "pokerBet", roulette: "rrBet" };
+      const id = map[view];
+      if (!id) return;
+      const input = document.getElementById(id);
+      const cur = Math.floor(Number(input.value)) || 10;
       const maxVal = Math.max(1, Math.floor(bankroll));
-      input.value = Math.min(maxVal, Math.max(1, current + delta));
+      input.value = Math.min(maxVal, Math.max(1, cur + delta));
     }
 
     function handlePs4Button(btnIndex) {
@@ -1819,16 +1555,16 @@
         if (view === "blackjack" && !bjActive) { switchView("lobby"); return; }
         if (view === "poker" && pokerPhase === "idle") { switchView("lobby"); return; }
         if (view === "roulette" && !rrActive) { switchView("lobby"); return; }
-        if (view === "slots" && !slotSpinning) { switchView("lobby"); return; }
+        if (view === "slots") { switchView("lobby"); return; }
       }
 
       if (btnIndex === 14) {
         if (view === "poker" && pokerPhase === "draw") {
-          sfxClick();
           pokerFocusIdx = (pokerFocusIdx + 4) % 5;
           renderPokerHand();
-          document.getElementById("pokerStatus").textContent =
-            `Selected Card #${pokerFocusIdx + 1}. Press Square (□) to toggle HOLD.`;
+        } else if (view === "slots") {
+          const idx = SLOT_KEYS.indexOf(currentMachineKey);
+          selectSlotMachine(SLOT_KEYS[(idx + SLOT_KEYS.length - 1) % SLOT_KEYS.length]);
         } else {
           adjustActiveBet(-5);
         }
@@ -1837,11 +1573,11 @@
 
       if (btnIndex === 15) {
         if (view === "poker" && pokerPhase === "draw") {
-          sfxClick();
           pokerFocusIdx = (pokerFocusIdx + 1) % 5;
           renderPokerHand();
-          document.getElementById("pokerStatus").textContent =
-            `Selected Card #${pokerFocusIdx + 1}. Press Square (□) to toggle HOLD.`;
+        } else if (view === "slots") {
+          const idx = SLOT_KEYS.indexOf(currentMachineKey);
+          selectSlotMachine(SLOT_KEYS[(idx + 1) % SLOT_KEYS.length]);
         } else {
           adjustActiveBet(5);
         }
@@ -1863,13 +1599,12 @@
           bjDouble();
         }
       } else if (view === "slots") {
-        if (btnIndex === 0 && !slotSpinning) spinSlots();
+        if (btnIndex === 0) spinSlots();
       } else if (view === "poker") {
         if (btnIndex === 0) {
           if (pokerPhase === "idle") pokerDeal();
           else pokerDraw();
         } else if (btnIndex === 2 && pokerPhase === "draw") {
-          sfxClick();
           pokerHeld[pokerFocusIdx] = !pokerHeld[pokerFocusIdx];
           renderPokerHand();
         }
@@ -1890,11 +1625,11 @@
 
       if (!pad) {
         for (let i = 0; i < pads.length; i++) {
-          const candidate = pads[i];
-          if (candidate && candidate.connected && candidate.buttons.some(b => b.pressed)) {
-            pad = candidate;
-            ps4Index = candidate.index;
-            setPs4Indicator(true, "PS4 Ready");
+          const c = pads[i];
+          if (c && c.connected && c.buttons.some(b => b.pressed)) {
+            pad = c;
+            ps4Index = c.index;
+            setPs4Indicator(true);
             break;
           }
         }
@@ -1910,9 +1645,8 @@
           ps4PrevButtons[idx] = pressed;
         }
       }
-    }, 65);
+    }, 80);
 
-    // Initialize UI
     updateBankrollUI();
     updateRouletteUI();
   </script>
