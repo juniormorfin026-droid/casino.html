@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET &amp; BRASS — 3D Lounge Casino</title>
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-elevated: #121622;
+      --gold: #f5c451;
+      --gold-dim: #9e7721;
+      --crimson: #e03c4e;
+      --emerald: #178a5b;
+      --felt-dark: #0b3d29;
+      --felt-light: #166343;
+      --text: #f3f5fa;
+      --muted: #98a2b8;
+      --glass: rgba(20, 25, 38, 0.78);
+      --border: rgba(245, 196, 81, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(245, 196, 81, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(23, 138, 91, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(224, 60, 78, 0.14), transparent 45%),
+        var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Top HUD / Menu Bar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(10, 13, 20, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ffd875, #b4831e);
+      color: #141006;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(245, 196, 81, 0.35), inset 0 1px 1px rgba(255,255,255,0.65);
+      transform: perspective(400px) rotateY(-12deg);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    nav.nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.24), rgba(245, 196, 81, 0.08));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 20px rgba(245, 196, 81, 0.2);
+    }
+
+    .wallet-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(145deg, #1a2030, #10141f);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .bankroll-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .bankroll-amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #5cf2a6;
+      text-shadow: 0 0 14px rgba(92, 242, 166, 0.3);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      background: rgba(245, 196, 81, 0.12);
+      color: var(--gold);
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.18s;
+    }
+
+    .btn-sm:hover {
+      background: rgba(245, 196, 81, 0.24);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lobby 3D Cards */
+    .hero-banner {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 26px 20px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner h2 span {
+      color: var(--gold);
+    }
+
+    .hero-banner p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+      perspective: 1100px;
+    }
+
+    .game-tile {
+      position: relative;
+      background: linear-gradient(160deg, #1b2234, #0f131e);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 24px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .game-tile:hover {
+      transform: translateY(-8px) rotateX(6deg) rotateY(-4deg);
+      border-color: var(--gold);
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.72), 0 0 28px rgba(245, 196, 81, 0.16);
+    }
+
+    .tile-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      transform: translateZ(24px);
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .game-tile h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      transform: translateZ(18px);
+    }
+
+    .game-tile p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      transform: translateZ(12px);
+    }
+
+    .tile-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      transform: translateZ(20px);
+    }
+
+    /* 3D Table / Stage Styling */
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .game-title-group h2 {
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    .game-title-group p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stage-3d {
+      perspective: 1200px;
+      margin-bottom: 20px;
+    }
+
+    .felt-table {
+      position: relative;
+      min-height: 390px;
+      padding: 28px 22px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 50% 35%, var(--felt-light), var(--felt-dark) 78%);
+      border: 10px solid #2a180d;
+      outline: 2px solid rgba(245, 196, 81, 0.35);
+      box-shadow:
+        inset 0 0 65px rgba(0, 0, 0, 0.65),
+        0 28px 60px rgba(0, 0, 0, 0.75),
+        0 12px 0 #160c06;
+      transform: rotateX(7deg);
+      transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .zone-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Playing Cards with 3D Depth */
+    .cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 118px;
+      align-items: center;
+    }
+
+    .playing-card {
+      width: 78px;
+      height: 112px;
+      border-radius: 11px;
+      background: linear-gradient(160deg, #ffffff, #e9edf5);
+      color: #141821;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-weight: 800;
+      box-shadow:
+        0 12px 22px rgba(0, 0, 0, 0.55),
+        0 3px 0 #b7c0d1,
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateZ(18px);
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
+
+    .playing-card:hover {
+      transform: translateZ(30px) translateY(-6px);
+    }
+
+    .playing-card.red {
+      color: #d62839;
+    }
+
+    .playing-card.face-down {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #7a1c28,
+          #7a1c28 8px,
+          #59121b 8px,
+          #59121b 16px
+        );
+      border: 3px solid #f5c451;
+      color: transparent;
+    }
+
+    .card-corner {
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+
+    .card-center {
+      font-size: 1.75rem;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .card-corner.bottom {
+      transform: rotate(180deg);
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .bet-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bet-input {
+      width: 96px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .chip-btn {
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px dashed rgba(245, 196, 81, 0.55);
+      background: rgba(245, 196, 81, 0.1);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .chip-btn:hover {
+      background: rgba(245, 196, 81, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(145deg, #ffd875, #d19924);
+      color: #161106;
+      box-shadow: 0 8px 20px rgba(245, 196, 81, 0.3);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(145deg, #25b87b, #126b46);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(23, 138, 91, 0.3);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(145deg, #ff5467, #b52233);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(224, 60, 78, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.45);
+      border-left: 4px solid var(--gold);
+      font-size: 0.92rem;
+      color: #e6ecf8;
+    }
+
+    /* 3D Slot Cabinet */
+    .slot-cabinet {
+      margin: 0 auto;
+      max-width: 560px;
+      background: linear-gradient(165deg, #2c1928, #140c14);
+      border: 3px solid var(--gold);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.78),
+        inset 0 2px 6px rgba(255, 255, 255, 0.16),
+        0 0 35px rgba(245, 196, 81, 0.15);
+      transform: perspective(900px) rotateX(4deg);
+    }
+
+    .reels-window {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      background: #090b10;
+      padding: 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(245, 196, 81, 0.35);
+      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.9);
+    }
+
+    .reel {
+      height: 116px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #161b26 0%, #2a3245 50%, #161b26 100%);
+      display: grid;
+      place-items: center;
+      font-size: 3.1rem;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
+      user-select: none;
+    }
+
+    .reel.spinning {
+      animation: reelPulse 0.12s infinite alternate;
+      filter: blur(0.6px);
+    }
+
+    @keyframes reelPulse {
+      from { transform: scaleY(0.95); }
+      to { transform: scaleY(1.04); }
+    }
+
+    .paytable-mini {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .paytable-mini span strong {
+      color: var(--gold);
+    }
+
+    /* 3D Cylinder for Chamber Risk (Russian Roulette) */
+    .cylinder-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+      gap: 18px;
+    }
+
+    .revolver-wheel {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #6d768a, #242936 72%, #12151d);
+      border: 6px solid #9aa4b8;
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.75),
+        inset 0 0 24px rgba(0, 0, 0, 0.85);
+      transition: transform 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+    }
+
+    .chamber-hole {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #050608, #1c202b);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      top: 50%;
+      left: 50%;
+      margin: -19px 0 0 -19px;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .chamber-hole.loaded-hint {
+      border-color: rgba(224, 60, 78, 0.55);
+    }
+
+    .firing-pointer {
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 20px solid var(--crimson);
+      filter: drop-shadow(0 4px 10px rgba(224, 60, 78, 0.6));
+    }
+
+    .roulette-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.86rem;
+    }
+
+    .roulette-stats .stat-chip {
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .poker-card-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hold-toggle {
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .hold-toggle.held {
+      background: var(--gold);
+      color: #161106;
+      border-color: var(--gold);
+    }
+
+    @media (max-width: 640px) {
+      .playing-card {
+        width: 64px;
+        height: 94px;
+        padding: 6px;
+      }
+      .card-center {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="switchView('lobby')">
+      <div class="brand-badge">V&amp;B</div>
+      <div>
+        <h1>Velvet &amp; Brass</h1>
+        <span>3D Lounge Casino</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Casino Games">
+      <button class="nav-btn active" data-view="lobby" onclick="switchView('lobby')">Menu / Lobby</button>
+      <button class="nav-btn" data-view="blackjack" onclick="switchView('blackjack')">Blackjack</button>
+      <button class="nav-btn" data-view="slots" onclick="switchView('slots')">Slots</button>
+      <button class="nav-btn" data-view="poker" onclick="switchView('poker')">5-Card Poker</button>
+      <button class="nav-btn" data-view="roulette" onclick="switchView('roulette')">Chamber Risk</button>
+    </nav>
+
+    <div class="wallet-box">
+      <div>
+        <div class="bankroll-label">Bankroll</div>
+        <div class="bankroll-amount" id="bankrollDisplay">$100.00</div>
+      </div>
+      <button class="btn-sm" onclick="topUpBankroll()" title="Reset or add $100 starter chips">+$100 Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOBBY MENU -->
+    <section id="view-lobby" class="view active">
+      <div class="hero-banner">
+        <h2>Welcome to the Floor — Start with <span>$100</span></h2>
+        <p>
+          Pick a table from the menu above or jump straight in below. All wagers use virtual casino chips—play smart, press your luck, and hit the top-right reset anytime you want a fresh $100 stack.
+        </p>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="game-tile" onclick="switchView('blackjack')">
+          <div class="tile-icon">🃏</div>
+          <h3>Blackjack 21</h3>
+          <p>Beat the dealer to 21 without busting. Blackjacks pay 3:2 with hit, stand, and double-down controls.</p>
+          <div class="tile-cta">Enter Table →</div>
+        </div>
+
+        <div class="game-tile" onclick="switchView('slots')">
+          <div class="tile-icon">🎰</div>
+          <h3>Neon &amp; Gold Slots</h3>
+          <p>Three-reel 3D cabinet packed with cherries, bells, diamonds, and sevens up to 25× your spin bet.</p>
+          <div class="tile-cta">Spin Reels →</div>
+        </div>
+
+        <div class="game-tile" onclick="switchView('poker')">
+          <div class="tile-icon">♠️</div>
+          <h3>5-Card Draw Poker</h3>
+          <p>Draw five cards, hold your keepers, swap the rest, and get paid on Pairs, Two Pair, Trips, Straights, Flushes &amp; more.</p>
+          <div class="tile-cta">Play Hand →</div>
+        </div>
+
+        <div class="game-tile" onclick="switchView('roulette')">
+          <div class="tile-icon">🎯</div>
+          <h3>Chamber Risk</h3>
+          <p>High-tension 6-chamber cylinder game. Each safe pull multiplies your pot—cash out before hitting the live chamber.</p>
+          <div class="tile-cta">Test Luck →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLACKJACK -->
+    <section id="view-blackjack" class="view">
+      <div class="game-header">
+        <div class="game-title-group">
+          <h2>Blackjack 21</h2>
+          <p>Dealer stands on all 17s • Blackjack pays 3:2</p>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+      </div>
+
+      <div class="stage-3d">
+        <div class="felt-table">
+          <div>
+            <div class="zone-label">
+              Dealer Hand <span class="score-pill" id="bjDealerScore">?</span>
+            </div>
+            <div class="cards-row" id="bjDealerCards"></div>
+          </div>
+
+          <div>
+            <div class="zone-label">
+              Your Hand <span class="score-pill" id="bjPlayerScore">0</span>
+            </div>
+            <div class="cards-row" id="bjPlayerCards"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="bet-group">
+          <label for="bjBet" style="font-size:0.82rem;color:var(--muted);">Bet ($)</label>
+          <input type="number" id="bjBet" class="bet-input" value="10" min="1" step="1" />
+          <button class="chip-btn" onclick="setBet('bjBet', 5)">$5</button>
+          <button class="chip-btn" onclick="setBet('bjBet', 25)">$25</button>
+          <button class="chip-btn" onclick="setBet('bjBet', 50)">$50</button>
+          <button class="chip-btn" onclick="setMaxBet('bjBet')">Max</button>
+        </div>
+
+        <div class="action-group">
+          <button class="btn btn-gold" id="bjDealBtn" onclick="bjDeal()">Deal Hand</button>
+          <button class="btn btn-emerald" id="bjHitBtn" onclick="bjHit()" disabled>Hit</button>
+          <button class="btn btn-crimson" id="bjStandBtn" onclick="bjStand()" disabled>Stand</button>
+          <button class="btn btn-ghost" id="bjDoubleBtn" onclick="bjDouble()" disabled>Double</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="bjStatus">Place a bet and click <strong>Deal Hand</strong> to begin.</div>
+    </section>
+
+    <!-- SLOTS -->
+    <section id="view-slots" class="view">
+      <div class="game-header">
+        <div class="game-title-group">
+          <h2>Neon &amp; Gold Slots</h2>
+          <p>Match 3 symbols on the center payline for big multipliers</p>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+      </div>
+
+      <div class="stage-3d">
+        <div class="felt-table" style="justify-content:center;align-items:center;">
+          <div class="slot-cabinet">
+            <div class="reels-window">
+              <div class="reel" id="reel0">🍒</div>
+              <div class="reel" id="reel1">💎</div>
+              <div class="reel" id="reel2">7️⃣</div>
+            </div>
+            <div class="paytable-mini">
+              <span>7️⃣ 7️⃣ 7️⃣ — <strong>25×</strong></span>
+              <span>💎 💎 💎 — <strong>12×</strong></span>
+              <span>🔔 🔔 🔔 — <strong>6×</strong></span>
+              <span>🍒 🍒 🍒 / Any 2 🍒 — <strong>3× / 1.5×</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="bet-group">
+          <label for="slotBet" style="font-size:0.82rem;color:var(--muted);">Spin Bet ($)</label>
+          <input type="number" id="slotBet" class="bet-input" value="10" min="1" step="1" />
+          <button class="chip-btn" onclick="setBet('slotBet', 5)">$5</button>
+          <button class="chip-btn" onclick="setBet('slotBet', 20)">$20</button>
+          <button class="chip-btn" onclick="setBet('slotBet', 50)">$50</button>
+          <button class="chip-btn" onclick="setMaxBet('slotBet')">Max</button>
+        </div>
+
+        <div class="action-group">
+          <button class="btn btn-gold" id="spinBtn" onclick="spinSlots()">Spin Reels</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="slotStatus">Ready to spin. Choose your bet and pull the lever!</div>
+    </section>
+
+    <!-- 5-CARD DRAW POKER -->
+    <section id="view-poker" class="view">
+      <div class="game-header">
+        <div class="game-title-group">
+          <h2>5-Card Draw Poker</h2>
+          <p>Jacks or Better pays • Straight 4× • Flush 6× • Full House 9× • Four of a Kind 25×</p>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+      </div>
+
+      <div class="stage-3d">
+        <div class="felt-table">
+          <div>
+            <div class="zone-label">
+              Your 5-Card Hand <span class="score-pill" id="pokerHandName">Waiting</span>
+            </div>
+            <div class="cards-row" id="pokerCards"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="bet-group">
+          <label for="pokerBet" style="font-size:0.82rem;color:var(--muted);">Ante ($)</label>
+          <input type="number" id="pokerBet" class="bet-input" value="10" min="1" step="1" />
+          <button class="chip-btn" onclick="setBet('pokerBet', 5)">$5</button>
+          <button class="chip-btn" onclick="setBet('pokerBet', 25)">$25</button>
+          <button class="chip-btn" onclick="setMaxBet('pokerBet')">Max</button>
+        </div>
+
+        <div class="action-group">
+          <button class="btn btn-gold" id="pokerDealBtn" onclick="pokerDeal()">Deal 5 Cards</button>
+          <button class="btn btn-emerald" id="pokerDrawBtn" onclick="pokerDraw()" disabled>Draw Selected</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="pokerStatus">Deal five cards, toggle <strong>HOLD</strong> on cards you want to keep, then draw.</div>
+    </section>
+
+    <!-- CHAMBER RISK (RUSSIAN ROULETTE STYLE) -->
+    <section id="view-roulette" class="view">
+      <div class="game-header">
+        <div class="game-title-group">
+          <h2>Chamber Risk (6-Chamber Cylinder)</h2>
+          <p>1 live chamber out of 6 • Each click advances &amp; boosts your cash-out multiplier</p>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu</button>
+      </div>
+
+      <div class="stage-3d">
+        <div class="felt-table">
+          <div class="cylinder-stage">
+            <div class="firing-pointer" title="Active Firing Position"></div>
+            <div class="revolver-wheel" id="revolverWheel">
+              <div class="chamber-hole" style="transform: rotate(0deg) translateY(-68px);"></div>
+              <div class="chamber-hole" style="transform: rotate(60deg) translateY(-68px);"></div>
+              <div class="chamber-hole" style="transform: rotate(120deg) translateY(-68px);"></div>
+              <div class="chamber-hole" style="transform: rotate(180deg) translateY(-68px);"></div>
+              <div class="chamber-hole" style="transform: rotate(240deg) translateY(-68px);"></div>
+              <div class="chamber-hole" style="transform: rotate(300deg) translateY(-68px);"></div>
+            </div>
+
+            <div class="roulette-stats">
+              <div class="stat-chip">Safe Pulls: <strong id="rrPulls">0</strong> / 5</div>
+              <div class="stat-chip">Current Multiplier: <strong id="rrMult" style="color:var(--gold);">1.00×</strong></div>
+              <div class="stat-chip">Pot at Risk: <strong id="rrPot" style="color:#5cf2a6;">$0.00</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="bet-group">
+          <label for="rrBet" style="font-size:0.82rem;color:var(--muted);">Stake ($)</label>
+          <input type="number" id="rrBet" class="bet-input" value="10" min="1" step="1" />
+          <button class="chip-btn" onclick="setBet('rrBet', 5)">$5</button>
+          <button class="chip-btn" onclick="setBet('rrBet', 25)">$25</button>
+          <button class="chip-btn" onclick="setMaxBet('rrBet')">Max</button>
+        </div>
+
+        <div class="action-group">
+          <button class="btn btn-gold" id="rrLoadBtn" onclick="rrStartRound()">Load &amp; Spin</button>
+          <button class="btn btn-crimson" id="rrPullBtn" onclick="rrPullChamber()" disabled>Pull Trigger</button>
+          <button class="btn btn-emerald" id="rrCashBtn" onclick="rrCashOut()" disabled>Cash Out Pot</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="rrStatus">Load a stake into the cylinder to begin a round.</div>
+    </section>
+  </main>
+
+  <script>
+    // --- Shared Bankroll & Navigation ---
+    let bankroll = 100.0;
+
+    function formatMoney(val) {
+      return "$" + Number(val).toFixed(2);
+    }
+
+    function updateBankrollUI() {
+      document.getElementById("bankrollDisplay").textContent = formatMoney(bankroll);
+    }
+
+    function topUpBankroll() {
+      bankroll = 100.0;
+      updateBankrollUI();
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+    }
+
+    function getValidBet(inputId) {
+      const el = document.getElementById(inputId);
+      const val = Math.floor(Number(el.value));
+      if (!Number.isFinite(val) || val < 1) {
+        return { error: "Enter a bet of at least $1." };
+      }
+      if (val > bankroll) {
+        return { error: "Insufficient bankroll for a $" + val + " bet." };
+      }
+      return { amount: val };
+    }
+
+    function setBet(inputId, amount) {
+      document.getElementById(inputId).value = Math.min(amount, Math.max(1, Math.floor(bankroll)));
+    }
+
+    function setMaxBet(inputId) {
+      document.getElementById(inputId).value = Math.max(1, Math.floor(bankroll));
+    }
+
+    // --- Card Helpers ---
+    const SUITS = ["♠", "♥", "♦", "♣"];
+    const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+
+    function createDeck() {
+      const deck = [];
+      for (const s of SUITS) {
+        for (const r of RANKS) {
+          deck.push({ suit: s, rank: r });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function renderCardElement(card, faceDown = false) {
+      const div = document.createElement("div");
+      if (faceDown) {
+        div.className = "playing-card face-down";
+        return div;
+      }
+      const isRed = card.suit === "♥" || card.suit === "♦";
+      div.className = "playing-card" + (isRed ? " red" : "");
+      div.innerHTML = `
+        <div class="card-corner">${card.rank}${card.suit}</div>
+        <div class="card-center">${card.suit}</div>
+        <div class="card-corner bottom">${card.rank}${card.suit}</div>
+      `;
+      return div;
+    }
+
+    // --- BLACKJACK ---
+    let bjDeck = [];
+    let bjPlayer = [];
+    let bjDealer = [];
+    let bjCurrentBet = 0;
+    let bjActive = false;
+    let bjHideDealerHole = true;
+
+    function bjHandValue(hand) {
+      let total = 0;
+      let aces = 0;
+      for (const c of hand) {
+        if (c.rank === "A") {
+          total += 11;
+          aces += 1;
+        } else if (["K", "Q", "J", "10"].includes(c.rank)) {
+          total += 10;
+        } else {
+          total += Number(c.rank);
+        }
+      }
+      while (total > 21 && aces > 0) {
+        total -= 10;
+        aces -= 1;
+      }
+      return total;
+    }
+
+    function renderBlackjack() {
+      const pRow = document.getElementById("bjPlayerCards");
+      const dRow = document.getElementById("bjDealerCards");
+      pRow.innerHTML = "";
+      dRow.innerHTML = "";
+
+      bjPlayer.forEach(c => pRow.appendChild(renderCardElement(c, false)));
+      bjDealer.forEach((c, idx) => {
+        const hide = bjHideDealerHole && idx === 1;
+        dRow.appendChild(renderCardElement(c, hide));
+      });
+
+      document.getElementById("bjPlayerScore").textContent = bjPlayer.length ? bjHandValue(bjPlayer) : "0";
+      if (!bjDealer.length) {
+        document.getElementById("bjDealerScore").textContent = "?";
+      } else if (bjHideDealerHole) {
+        document.getElementById("bjDealerScore").textContent = bjHandValue([bjDealer[0]]) + "+";
+      } else {
+        document.getElementById("bjDealerScore").textContent = bjHandValue(bjDealer);
+      }
+    }
+
+    function setBjButtons(playing, canDouble = false) {
+      document.getElementById("bjDealBtn").disabled = playing;
+      document.getElementById("bjHitBtn").disabled = !playing;
+      document.getElementById("bjStandBtn").disabled = !playing;
+      document.getElementById("bjDoubleBtn").disabled = !(playing && canDouble);
+    }
+
+    function bjDeal() {
+      const check = getValidBet("bjBet");
+      if (check.error) {
+        document.getElementById("bjStatus").textContent = check.error;
+        return;
+      }
+      bjCurrentBet = check.amount;
+      bankroll -= bjCurrentBet;
+      updateBankrollUI();
+
+      bjDeck = createDeck();
+      bjPlayer = [bjDeck.pop(), bjDeck.pop()];
+      bjDealer = [bjDeck.pop(), bjDeck.pop()];
+      bjHideDealerHole = true;
+      bjActive = true;
+
+      renderBlackjack();
+      setBjButtons(true, bankroll >= bjCurrentBet);
+
+      const pVal = bjHandValue(bjPlayer);
+      const dVal = bjHandValue(bjDealer);
+      if (pVal === 21 || dVal === 21) {
+        bjHideDealerHole = false;
+        bjActive = false;
+        setBjButtons(false);
+        if (pVal === 21 && dVal === 21) {
+          bankroll += bjCurrentBet;
+          document.getElementById("bjStatus").textContent = "Push! Both you and the dealer hit 21.";
+        } else if (pVal === 21) {
+          const payout = bjCurrentBet * 2.5;
+          bankroll += payout;
+          document.getElementById("bjStatus").textContent = `Blackjack! You win ${formatMoney(payout - bjCurrentBet)} profit!`;
+        } else {
+          document.getElementById("bjStatus").textContent = "Dealer has Blackjack. Better luck next hand.";
+        }
+        updateBankrollUI();
+        renderBlackjack();
+      } else {
+        document.getElementById("bjStatus").textContent = `Bet set to $${bjCurrentBet}. Hit, Stand, or Double Down.`;
+      }
+    }
+
+    function bjHit() {
+      if (!bjActive) return;
+      bjPlayer.push(bjDeck.pop());
+      renderBlackjack();
+      const val = bjHandValue(bjPlayer);
+      if (val > 21) {
+        bjHideDealerHole = false;
+        bjActive = false;
+        setBjButtons(false);
+        renderBlackjack();
+        document.getElementById("bjStatus").textContent = `Bust at ${val}! You lost $${bjCurrentBet}.`;
+      } else if (val === 21) {
+        bjStand();
+      } else {
+        setBjButtons(true, false);
+      }
+    }
+
+    function bjDouble() {
+      if (!bjActive || bankroll < bjCurrentBet) return;
+      bankroll -= bjCurrentBet;
+      bjCurrentBet *= 2;
+      updateBankrollUI();
+      bjPlayer.push(bjDeck.pop());
+      renderBlackjack();
+      if (bjHandValue(bjPlayer) > 21) {
+        bjHideDealerHole = false;
+        bjActive = false;
+        setBjButtons(false);
+        renderBlackjack();
+        document.getElementById("bjStatus").textContent = `Bust after doubling! Lost $${bjCurrentBet}.`;
+        return;
+      }
+      bjStand();
+    }
+
+    function bjStand() {
+      if (!bjActive) return;
+      bjActive = false;
+      bjHideDealerHole = false;
+      setBjButtons(false);
+
+      while (bjHandValue(bjDealer) < 17) {
+        bjDealer.push(bjDeck.pop());
+      }
+      renderBlackjack();
+
+      const pVal = bjHandValue(bjPlayer);
+      const dVal = bjHandValue(bjDealer);
+      let msg = "";
+
+      if (dVal > 21 || pVal > dVal) {
+        const returnAmt = bjCurrentBet * 2;
+        bankroll += returnAmt;
+        msg = `You win! (${pVal} vs Dealer ${dVal}) — +$${bjCurrentBet} profit.`;
+      } else if (pVal < dVal) {
+        msg = `Dealer wins (${dVal} vs Your ${pVal}). Lost $${bjCurrentBet}.`;
+      } else {
+        bankroll += bjCurrentBet;
+        msg = `Push at ${pVal}. Your $${bjCurrentBet} bet is returned.`;
+      }
+      updateBankrollUI();
+      document.getElementById("bjStatus").textContent = msg;
+    }
+
+    // --- SLOTS ---
+    const SLOT_SYMBOLS = ["🍒", "🍋", "🔔", "💎", "7️⃣"];
+    let slotSpinning = false;
+
+    function spinSlots() {
+      if (slotSpinning) return;
+      const check = getValidBet("slotBet");
+      if (check.error) {
+        document.getElementById("slotStatus").textContent = check.error;
+        return;
+      }
+      const bet = check.amount;
+      bankroll -= bet;
+      updateBankrollUI();
+
+      slotSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+      document.getElementById("slotStatus").textContent = "Spinning the reels...";
+
+      const reels = [0, 1, 2].map(i => document.getElementById("reel" + i));
+      reels.forEach(r => r.classList.add("spinning"));
+
+      const interval = setInterval(() => {
+        reels.forEach(r => {
+          r.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
+        });
+      }, 75);
+
+      const finalSymbols = [0, 1, 2].map(() => SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        reels.forEach((r, idx) => {
+          r.classList.remove("spinning");
+          r.textContent = finalSymbols[idx];
+        });
+
+        const [a, b, c] = finalSymbols;
+        let mult = 0;
+        if (a === "7️⃣" && b === "7️⃣" && c === "7️⃣") mult = 25;
+        else if (a === "💎" && b === "💎" && c === "💎") mult = 12;
+        else if (a === "🔔" && b === "🔔" && c === "🔔") mult = 6;
+        else if (a === b && b === c) mult = 4;
+        else if (finalSymbols.filter(x => x === "🍒").length === 2) mult = 1.5;
+
+        if (mult > 0) {
+          const payout = +(bet * mult).toFixed(2);
+          bankroll = +(bankroll + payout).toFixed(2);
+          updateBankrollUI();
+          document.getElementById("slotStatus").textContent =
+            `Hit ${mult}× (${a} ${b} ${c})! Payout: ${formatMoney(payout)}.`;
+        } else {
+          document.getElementById("slotStatus").textContent =
+            `No match (${a} ${b} ${c}). Try another spin!`;
+        }
+
+        slotSpinning = false;
+        document.getElementById("spinBtn").disabled = false;
+      }, 950);
+    }
+
+    // --- 5-CARD DRAW POKER ---
+    let pokerDeck = [];
+    let pokerHand = [];
+    let pokerHeld = [false, false, false, false, false];
+    let pokerBetAmt = 0;
+    let pokerPhase = "idle"; // "idle" | "draw"
+
+    function evaluatePokerHand(hand) {
+      const rankOrder = { "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10, "J": 11, "Q": 12, "K": 13, "A": 14 };
+      const vals = hand.map(c => rankOrder[c.rank]).sort((a, b) => a - b);
+      const suits = hand.map(c => c.suit);
+      const isFlush = suits.every(s => s === suits[0]);
+
+      let isStraight = vals.every((v, i) => i === 0 || v === vals[i - 1] + 1);
+      if (!isStraight && JSON.stringify(vals) === JSON.stringify([2, 3, 4, 5, 14])) {
+        isStraight = true;
+      }
+
+      const counts = {};
+      for (const v of vals) counts[v] = (counts[v] || 0) + 1;
+      const freq = Object.entries(counts).sort((a, b) => b[1] - a[1] || b[0] - a[0]);
+
+      if (isFlush && isStraight && vals[4] === 14) return { name: "Royal Flush", mult: 100 };
+      if (isFlush && isStraight) return { name: "Straight Flush", mult: 50 };
+      if (freq[0][1] === 4) return { name: "Four of a Kind", mult: 25 };
+      if (freq[0][1] === 3 && freq[1] && freq[1][1] === 2) return { name: "Full House", mult: 9 };
+      if (isFlush) return { name: "Flush", mult: 6 };
+      if (isStraight) return { name: "Straight", mult: 4 };
+      if (freq[0][1] === 3) return { name: "Three of a Kind", mult: 3 };
+      if (freq[0][1] === 2 && freq[1] && freq[1][1] === 2) return { name: "Two Pair", mult: 2 };
+      if (freq[0][1] === 2 && Number(freq[0][0]) >= 11) return { name: "Jacks or Better", mult: 1 };
+
+      return { name: "High Card", mult: 0 };
+    }
+
+    function renderPokerHand() {
+      const container = document.getElementById("pokerCards");
+      container.innerHTML = "";
+      pokerHand.forEach((card, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "poker-card-wrap";
+        wrap.appendChild(renderCardElement(card, false));
+
+        const btn = document.createElement("button");
+        btn.className = "hold-toggle" + (pokerHeld[idx] ? " held" : "");
+        btn.textContent = pokerHeld[idx] ? "HELD" : "HOLD";
+        btn.disabled = pokerPhase !== "draw";
+        btn.onclick = () => {
+          if (pokerPhase !== "draw") return;
+          pokerHeld[idx] = !pokerHeld[idx];
+          renderPokerHand();
+        };
+        wrap.appendChild(btn);
+        container.appendChild(wrap);
+      });
+
+      document.getElementById("pokerHandName").textContent =
+        pokerHand.length === 5 ? evaluatePokerHand(pokerHand).name : "Waiting";
+    }
+
+    function pokerDeal() {
+      const check = getValidBet("pokerBet");
+      if (check.error) {
+        document.getElementById("pokerStatus").textContent = check.error;
+        return;
+      }
+      pokerBetAmt = check.amount;
+      bankroll -= pokerBetAmt;
+      updateBankrollUI();
+
+      pokerDeck = createDeck();
+      pokerHand = [pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop(), pokerDeck.pop()];
+      pokerHeld = [false, false, false, false, false];
+      pokerPhase = "draw";
+
+      document.getElementById("pokerDealBtn").disabled = true;
+      document.getElementById("pokerDrawBtn").disabled = false;
+      renderPokerHand();
+      document.getElementById("pokerStatus").textContent = "Select cards to HOLD, then click Draw Selected.";
+    }
+
+    function pokerDraw() {
+      if (pokerPhase !== "draw") return;
+      for (let i = 0; i < 5; i++) {
+        if (!pokerHeld[i]) {
+          pokerHand[i] = pokerDeck.pop();
+        }
+      }
+      pokerPhase = "idle";
+      pokerHeld = [false, false, false, false, false];
+      renderPokerHand();
+
+      const result = evaluatePokerHand(pokerHand);
+      document.getElementById("pokerDealBtn").disabled = false;
+      document.getElementById("pokerDrawBtn").disabled = true;
+
+      if (result.mult > 0) {
+        const payout = pokerBetAmt * result.mult;
+        bankroll += payout;
+        updateBankrollUI();
+        document.getElementById("pokerStatus").textContent =
+          `${result.name}! Paid ${result.mult}× (${formatMoney(payout)}).`;
+      } else {
+        document.getElementById("pokerStatus").textContent =
+          `${result.name} — no payout this hand. Deal again!`;
+      }
+    }
+
+    // --- CHAMBER RISK (6-CHAMBER CYLINDER) ---
+    let rrActive = false;
+    let rrLiveChamber = 0;
+    let rrCurrentChamber = 0;
+    let rrSafePulls = 0;
+    let rrStake = 0;
+    let rrRotation = 0;
+
+    // Multipliers per safe pull (1 to 5 safe pulls)
+    const RR_MULTS = [1.0, 1.25, 1.6, 2.1, 2.9, 4.2];
+
+    function updateRouletteUI() {
+      document.getElementById("rrPulls").textContent = rrSafePulls;
+      const mult = RR_MULTS[rrSafePulls] || 1.0;
+      document.getElementById("rrMult").textContent = mult.toFixed(2) + "×";
+      const pot = rrActive ? +(rrStake * mult).toFixed(2) : 0;
+      document.getElementById("rrPot").textContent = formatMoney(pot);
+    }
+
+    function rrStartRound() {
+      if (rrActive) return;
+      const check = getValidBet("rrBet");
+      if (check.error) {
+        document.getElementById("rrStatus").textContent = check.error;
+        return;
+      }
+      rrStake = check.amount;
+      bankroll -= rrStake;
+      updateBankrollUI();
+
+      rrActive = true;
+      rrLiveChamber = Math.floor(Math.random() * 6);
+      rrCurrentChamber = 0;
+      rrSafePulls = 0;
+      rrRotation += 360;
+
+      document.getElementById("revolverWheel").style.transform = `rotate(${rrRotation}deg)`;
+      document.getElementById("rrLoadBtn").disabled = true;
+      document.getElementById("rrPullBtn").disabled = false;
+      document.getElementById("rrCashBtn").disabled = true;
+      updateRouletteUI();
+      document.getElementById("rrStatus").textContent =
+        `Cylinder spun with $${rrStake} at stake. Pull the trigger or spin again next round.`;
+    }
+
+    function rrPullChamber() {
+      if (!rrActive) return;
+      rrRotation += 60;
+      document.getElementById("revolverWheel").style.transform = `rotate(${rrRotation}deg)`;
+
+      if (rrCurrentChamber === rrLiveChamber) {
+        rrActive = false;
+        document.getElementById("rrLoadBtn").disabled = false;
+        document.getElementById("rrPullBtn").disabled = true;
+        document.getElementById("rrCashBtn").disabled = true;
+        updateRouletteUI();
+        document.getElementById("rrStatus").textContent =
+          `CLICK/BANG! Hit the live chamber on pull #${rrSafePulls + 1}. Lost $${rrStake}.`;
+        return;
+      }
+
+      rrCurrentChamber = (rrCurrentChamber + 1) % 6;
+      rrSafePulls += 1;
+      updateRouletteUI();
+      document.getElementById("rrCashBtn").disabled = false;
+
+      if (rrSafePulls >= 5) {
+        const finalMult = RR_MULTS[5];
+        const payout = +(rrStake * finalMult).toFixed(2);
+        bankroll = +(bankroll + payout).toFixed(2);
+        updateBankrollUI();
+        rrActive = false;
+        document.getElementById("rrLoadBtn").disabled = false;
+        document.getElementById("rrPullBtn").disabled = true;
+        document.getElementById("rrCashBtn").disabled = true;
+        document.getElementById("rrStatus").textContent =
+          `All 5 safe chambers cleared! Auto-cashed ${formatMoney(payout)} (${finalMult}×)!`;
+      } else {
+        document.getElementById("rrStatus").textContent =
+          `Empty chamber! Safe pull #${rrSafePulls} — cash out ${formatMoney(rrStake * RR_MULTS[rrSafePulls])} or pull again.`;
+      }
+    }
+
+    function rrCashOut() {
+      if (!rrActive || rrSafePulls === 0) return;
+      const mult = RR_MULTS[rrSafePulls];
+      const payout = +(rrStake * mult).toFixed(2);
+      bankroll = +(bankroll + payout).toFixed(2);
+      updateBankrollUI();
+
+      rrActive = false;
+      document.getElementById("rrLoadBtn").disabled = false;
+      document.getElementById("rrPullBtn").disabled = true;
+      document.getElementById("rrCashBtn").disabled = true;
+      updateRouletteUI();
+      document.getElementById("rrStatus").textContent =
+        `Cashed out ${formatMoney(payout)} at ${mult.toFixed(2)}×!`;
+    }
+
+    // Initialize UI
+    updateBankrollUI();
+    updateRouletteUI();
+  </script>
+</body>
+</html>
