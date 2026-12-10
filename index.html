@@ -842,7 +842,7 @@
       <div class="lounge-header">
         <h2>The Salon — Start with <span>$100</span></h2>
         <p>
-          Wood-railed felt tables, recessed slot cabinets, and a numbered roulette wheel with a trackable, pocket-bouncing ball for PS4.
+          Wood-railed felt tables, recessed slot cabinets, and a numbered roulette wheel with synced pocket payouts for PS4.
         </p>
       </div>
 
@@ -871,7 +871,7 @@
         <div class="table-card" onclick="switchView('roulette')">
           <span class="card-tag tag-crimson">Circular Wheel</span>
           <h3>Roulette</h3>
-          <p>Bet multiple numbers (0–36), dozens, Red/Black, or Odd/Even and watch the ball bounce into the pocket.</p>
+          <p>Bet multiple numbers (0–36), dozens, Red/Black, or Odd/Even with exact pocket-locked results.</p>
           <div class="card-enter">Approach Wheel →</div>
         </div>
       </div>
@@ -1567,7 +1567,7 @@
       }
     }
 
-    // --- ROULETTE (TRACKABLE SPEED + OUTER-SQUARE BOUNCE INTO POCKET) ---
+    // --- ROULETTE (EXACT POCKET UNDER BALL LOCK + BOUNCE + MULTI-SPOT CHIPS) ---
     const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
     const WHEEL_ORDER = [
       0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
@@ -1584,6 +1584,17 @@
     function getPocketColor(n) {
       if (n === 0) return "green";
       return RED_NUMBERS.has(n) ? "red" : "black";
+    }
+
+    function normalizeDeg(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function getPocketAtAngles(wheelDeg, ballDeg) {
+      const stepDeg = 360 / WHEEL_ORDER.length;
+      const relDeg = normalizeDeg(ballDeg - wheelDeg);
+      const idx = Math.floor(((relDeg + stepDeg / 2) % 360) / stepDeg) % WHEEL_ORDER.length;
+      return { index: idx, number: WHEEL_ORDER[idx] };
     }
 
     function polarToCartesian(cx, cy, r, angleDeg) {
@@ -1791,9 +1802,7 @@
       updateBankrollUI();
 
       const snapshotBets = { ...rouletteSpotBets };
-      const pocketIndex = Math.floor(Math.random() * WHEEL_ORDER.length);
-      const landed = WHEEL_ORDER[pocketIndex];
-      const color = getPocketColor(landed);
+      const targetPocketIndex = Math.floor(Math.random() * WHEEL_ORDER.length);
       const stepDeg = 360 / WHEEL_ORDER.length;
 
       const discEl = document.getElementById("rouletteSvgWheel");
@@ -1806,15 +1815,20 @@
       colEl.textContent = "TRACKING";
       numEl.style.color = "#ffe28f";
 
-      const startWheelAngle = rouletteWheelAngle % 360;
-      const startBallAngle = rouletteBallAngle % 360;
+      const startWheelAngle = normalizeDeg(rouletteWheelAngle);
+      const startBallAngle = normalizeDeg(rouletteBallAngle);
       const targetWheelAngle = startWheelAngle + 540 + Math.floor(Math.random() * 60);
-      const pocketScreenAngle = (pocketIndex * stepDeg + targetWheelAngle) % 360;
-      const deltaBall = ((pocketScreenAngle - startBallAngle) % 360 + 360) % 360;
-      // Trackable ball speed: ~2.25 full counter-orbits over 3.2s
-      const targetBallAngle = startBallAngle - 810 + deltaBall;
 
-      // Outer rim top = 8px, outer edge of number square = 20px, pocket center = 34px
+      // Exact screen angle of the chosen pocket center when the wheel stops
+      const targetPocketCenterAngle = normalizeDeg(targetWheelAngle + targetPocketIndex * stepDeg);
+      const deltaBall = normalizeDeg(targetPocketCenterAngle - startBallAngle);
+      const finalBallAngle = startBallAngle - 810 + deltaBall;
+
+      // Read the exact pocket sitting at finalBallAngle vs targetWheelAngle so display & payout always match
+      const exactHit = getPocketAtAngles(targetWheelAngle, finalBallAngle);
+      const landed = exactHit.number;
+      const color = getPocketColor(landed);
+
       const rOuterTrack = 8;
       const rSquareRim = 20;
       const rPocket = 34;
@@ -1826,28 +1840,24 @@
         const elapsed = now - t0;
         const p = Math.min(1, elapsed / durationMs);
 
-        // Smooth natural deceleration so you can track the ball
         const ballEase = 1 - Math.pow(1 - p, 3.1);
         const wheelEase = 1 - Math.pow(1 - p, 2.2);
 
         const curWheel = startWheelAngle + (targetWheelAngle - startWheelAngle) * wheelEase;
-        const curBall = startBallAngle + (targetBallAngle - startBallAngle) * ballEase;
+        const curBall = startBallAngle + (finalBallAngle - startBallAngle) * ballEase;
 
         discEl.style.transform = `rotate(${curWheel.toFixed(2)}deg)`;
         ballOrbitEl.style.transform = `rotate(${curBall.toFixed(2)}deg)`;
 
-        // Drop inward and bounce off the outer edge of the number square
         let ballTop = rOuterTrack;
         if (p < 0.58) {
           const dropT = p / 0.58;
           ballTop = rOuterTrack + (rSquareRim - rOuterTrack) * (dropT * dropT);
         } else if (p < 0.78) {
-          // Hit outer edge of square and rebound slightly outward
           const bounceUpT = (p - 0.58) / 0.20;
           ballTop = rSquareRim - Math.sin(bounceUpT * Math.PI) * 8;
           colEl.textContent = "BOUNCE";
         } else {
-          // Settle cleanly into the numbered pocket
           const settleT = (p - 0.78) / 0.22;
           const damped = 1 - Math.cos(settleT * Math.PI * 1.5) * Math.exp(-settleT * 4.5);
           ballTop = rSquareRim + (rPocket - rSquareRim) * damped;
@@ -1862,8 +1872,8 @@
         }
 
         rouletteRafId = null;
-        rouletteWheelAngle = targetWheelAngle % 360;
-        rouletteBallAngle = targetBallAngle % 360;
+        rouletteWheelAngle = normalizeDeg(targetWheelAngle);
+        rouletteBallAngle = normalizeDeg(finalBallAngle);
         discEl.style.transform = `rotate(${rouletteWheelAngle.toFixed(2)}deg)`;
         ballOrbitEl.style.transform = `rotate(${rouletteBallAngle.toFixed(2)}deg)`;
         ballEl.style.top = `${rPocket}px`;
@@ -1887,10 +1897,10 @@
           bankroll = +(bankroll + totalReturn).toFixed(2);
           updateBankrollUI();
           document.getElementById("rouletteStatus").textContent =
-            `Ball settled in ${landed} (${color.toUpperCase()})! Hits: ${hitLabels.join(", ")} — Returned: ${formatMoney(totalReturn)}.`;
+            `Landed on ${landed} (${color.toUpperCase()})! Hits: ${hitLabels.join(", ")} — Returned: ${formatMoney(totalReturn)}.`;
         } else {
           document.getElementById("rouletteStatus").textContent =
-            `Ball settled in ${landed} (${color.toUpperCase()}). No winning spots — lost ${formatMoney(totalWager)}.`;
+            `Landed on ${landed} (${color.toUpperCase()}). No winning spots — lost ${formatMoney(totalWager)}.`;
         }
 
         rouletteSpotBets = {};
