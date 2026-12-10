@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VELVET &amp; BRASS — Animated 3D Lounge Casino</title>
+  <title>VELVET &amp; BRASS — 3D Lounge Casino</title>
   <style>
     :root {
       --bg-dark: #07090f;
@@ -13,11 +13,11 @@
       --crimson: #ff3b54;
       --emerald: #19b875;
       --cyan: #57b6ff;
-      --felt-dark: #083322;
-      --felt-light: #16754e;
+      --felt-dark: #093624;
+      --felt-light: #156c48;
       --text: #f5f7fc;
       --muted: #9aa5be;
-      --glass: rgba(16, 21, 34, 0.78);
+      --glass: rgba(16, 21, 34, 0.94);
       --border: rgba(255, 209, 92, 0.28);
     }
 
@@ -31,16 +31,14 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% -8%, rgba(255, 209, 92, 0.22), transparent 46%),
-        radial-gradient(circle at 12% 88%, rgba(25, 184, 117, 0.2), transparent 48%),
-        radial-gradient(circle at 88% 82%, rgba(255, 59, 84, 0.16), transparent 48%),
+        radial-gradient(circle at 50% -8%, rgba(255, 209, 92, 0.16), transparent 46%),
         var(--bg-dark);
       color: var(--text);
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Animated Ambient Suit Particles */
+    /* Lightweight Ambient Suits (GPU transform/opacity only, no blur) */
     .ambient-layer {
       position: fixed;
       inset: 0;
@@ -51,29 +49,26 @@
 
     .floating-suit {
       position: absolute;
-      bottom: -60px;
-      font-size: 1.5rem;
-      opacity: 0.12;
+      bottom: -48px;
+      font-size: 1.35rem;
+      opacity: 0.1;
+      will-change: transform, opacity;
       animation: floatUp linear infinite;
-      filter: drop-shadow(0 0 10px rgba(255, 209, 92, 0.25));
     }
 
     @keyframes floatUp {
       0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        transform: translate3d(0, 0, 0) rotate(0deg);
         opacity: 0;
       }
-      12% {
-        opacity: 0.14;
-      }
-      50% {
-        transform: translateY(-52vh) translateX(22px) rotate(180deg) scale(1.05);
-      }
-      88% {
+      15% {
         opacity: 0.12;
       }
+      85% {
+        opacity: 0.1;
+      }
       100% {
-        transform: translateY(-112vh) translateX(-18px) rotate(360deg) scale(0.9);
+        transform: translate3d(14px, -110vh, 0) rotate(240deg);
         opacity: 0;
       }
     }
@@ -89,24 +84,25 @@
 
     .spark {
       position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      animation: sparkFly 0.95s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      will-change: transform, opacity;
+      animation: sparkFly 0.75s ease-out forwards;
     }
 
     @keyframes sparkFly {
       0% {
-        transform: translate(0, 0) scale(1) rotate(0deg);
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
         opacity: 1;
       }
       100% {
-        transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(540deg);
+        transform: translate3d(var(--dx), var(--dy), 0) scale(0.25) rotate(360deg);
         opacity: 0;
       }
     }
 
-    /* Top HUD / Menu Bar */
+    /* Top HUD / Menu Bar (solid translucent fill instead of expensive backdrop-filter blur) */
     header.topbar {
       position: sticky;
       top: 0;
@@ -116,11 +112,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 24px;
-      background: rgba(8, 11, 18, 0.86);
-      backdrop-filter: blur(16px);
+      padding: 12px 22px;
+      background: rgba(9, 12, 20, 0.96);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
     }
 
     .brand {
@@ -131,39 +126,31 @@
     }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(145deg, #ffe394, #c58d1b);
       color: #151005;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 22px rgba(255, 209, 92, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.75);
-      animation: badgeFloat 3.6s ease-in-out infinite;
-    }
-
-    @keyframes badgeFloat {
-      0%, 100% { transform: perspective(400px) rotateY(-12deg) translateY(0); }
-      50% { transform: perspective(400px) rotateY(12deg) translateY(-2px); }
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+      transform: rotate(-6deg);
     }
 
     .brand h1 {
-      font-size: 1.06rem;
-      letter-spacing: 0.13em;
+      font-size: 1.04rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #ffe59e, var(--gold), #e5a828);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--gold);
     }
 
     .brand span {
       display: block;
       font-size: 0.72rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     nav.nav-tabs {
@@ -173,30 +160,26 @@
     }
 
     .nav-btn {
-      position: relative;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.2, 0.85, 0.3, 1);
-      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
     .nav-btn:hover {
       border-color: var(--gold);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      transform: translateY(-1px);
     }
 
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(255, 209, 92, 0.25), rgba(255, 209, 92, 0.08));
+      background: rgba(255, 209, 92, 0.18);
       border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 22px rgba(255, 209, 92, 0.26);
     }
 
     .hud-right {
@@ -210,38 +193,35 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      background: linear-gradient(145deg, #1b2234, #0f1421);
+      background: #141926;
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 20px rgba(0, 0, 0, 0.48);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .wallet-box.pulse-win {
-      transform: scale(1.06);
-      box-shadow: 0 0 28px rgba(92, 242, 166, 0.55);
+      transform: scale(1.04);
       border-color: #5cf2a6;
     }
 
     .wallet-box.pulse-loss {
-      transform: scale(0.97);
-      box-shadow: 0 0 24px rgba(255, 59, 84, 0.45);
+      transform: scale(0.98);
       border-color: var(--crimson);
     }
 
     .bankroll-label {
       font-size: 0.66rem;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--muted);
     }
 
     .bankroll-amount {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: #5cf2a6;
-      text-shadow: 0 0 14px rgba(92, 242, 166, 0.35);
       font-variant-numeric: tabular-nums;
     }
 
@@ -250,25 +230,23 @@
       font-size: 0.75rem;
       border-radius: 8px;
       border: 1px solid rgba(255, 209, 92, 0.38);
-      background: rgba(255, 209, 92, 0.13);
+      background: rgba(255, 209, 92, 0.14);
       color: var(--gold);
       cursor: pointer;
       font-weight: 700;
-      transition: 0.18s;
     }
 
     .btn-sm:hover {
-      background: rgba(255, 209, 92, 0.26);
-      transform: translateY(-1px);
+      background: rgba(255, 209, 92, 0.25);
     }
 
     /* Main Container */
     main {
       position: relative;
       z-index: 1;
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 24px 18px 56px;
     }
 
     .view {
@@ -277,236 +255,170 @@
 
     .view.active {
       display: block;
-      animation: stageEnter 0.38s cubic-bezier(0.18, 0.9, 0.32, 1);
+      animation: stageEnter 0.26s ease-out;
     }
 
     @keyframes stageEnter {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.985);
+        transform: translate3d(0, 12px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translate3d(0, 0, 0);
       }
     }
 
-    /* Animated Shimmer Banner */
+    /* Banner */
     .hero-banner {
-      position: relative;
       text-align: center;
-      margin-bottom: 30px;
-      padding: 30px 22px;
-      border-radius: 24px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+      margin-bottom: 26px;
+      padding: 26px 20px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(28, 35, 54, 0.9), rgba(14, 18, 30, 0.95));
       border: 1px solid var(--border);
-      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 209, 92, 0.12), transparent);
-      transform: skewX(-22deg);
-      animation: sheenSweep 6.5s ease-in-out infinite;
-    }
-
-    @keyframes sheenSweep {
-      0%, 70% { left: -120%; }
-      100% { left: 180%; }
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
     }
 
     .hero-banner h2 {
-      font-size: clamp(1.65rem, 3.8vw, 2.6rem);
+      font-size: clamp(1.55rem, 3.6vw, 2.4rem);
       font-weight: 900;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-banner h2 span {
       color: var(--gold);
-      text-shadow: 0 0 24px rgba(255, 209, 92, 0.45);
     }
 
     .hero-banner p {
       color: var(--muted);
-      max-width: 690px;
+      max-width: 680px;
       margin: 0 auto;
-      font-size: 0.96rem;
-      line-height: 1.5;
+      font-size: 0.94rem;
+      line-height: 1.48;
     }
 
-    /* Lobby 3D Interactive Tiles */
+    /* Lobby Tiles (2.5D tilt without heavy nested 3D perspective layers) */
     .lobby-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-      perspective: 1200px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
 
     .game-tile {
-      position: relative;
-      background: linear-gradient(160deg, #1d253a, #0e1320);
+      background: linear-gradient(160deg, #1b2236, #0e1320);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 22px;
-      padding: 25px;
+      border-radius: 20px;
+      padding: 22px;
       cursor: pointer;
-      transform-style: preserve-3d;
-      transition: transform 0.34s cubic-bezier(0.2, 0.88, 0.3, 1), border-color 0.25s, box-shadow 0.35s;
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-      overflow: hidden;
-    }
-
-    .game-tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 209, 92, 0.16), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
+      transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
     }
 
     .game-tile:hover {
-      transform: translateY(-9px) rotateX(7deg) rotateY(-5deg);
+      transform: translateY(-6px) scale(1.01);
       border-color: var(--gold);
-      box-shadow: 0 30px 56px rgba(0, 0, 0, 0.78), 0 0 32px rgba(255, 209, 92, 0.22);
-    }
-
-    .game-tile:hover::after {
-      opacity: 1;
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.65);
     }
 
     .tile-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 15px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 1.65rem;
-      margin-bottom: 16px;
-      transform: translateZ(26px);
-      background: linear-gradient(145deg, rgba(255, 209, 92, 0.2), rgba(255, 209, 92, 0.05));
-      border: 1px solid rgba(255, 209, 92, 0.35);
-      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45);
-      transition: transform 0.3s ease;
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      background: rgba(255, 209, 92, 0.14);
+      border: 1px solid rgba(255, 209, 92, 0.32);
+      transition: transform 0.22s ease;
     }
 
     .game-tile:hover .tile-icon {
-      transform: translateZ(38px) scale(1.08) rotate(-4deg);
+      transform: scale(1.08) rotate(-4deg);
     }
 
     .game-tile h3 {
-      font-size: 1.22rem;
-      margin-bottom: 8px;
-      transform: translateZ(18px);
+      font-size: 1.18rem;
+      margin-bottom: 7px;
     }
 
     .game-tile p {
       color: var(--muted);
-      font-size: 0.87rem;
-      line-height: 1.48;
-      margin-bottom: 18px;
-      transform: translateZ(12px);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 16px;
     }
 
     .tile-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      transform: translateZ(22px);
-      transition: transform 0.25s ease;
     }
 
-    .game-tile:hover .tile-cta {
-      transform: translateZ(28px) translateX(5px);
-    }
-
-    /* 3D Table / Stage Styling */
+    /* Table / Stage */
     .game-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .game-title-group h2 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       color: var(--gold);
-      text-shadow: 0 0 18px rgba(255, 209, 92, 0.25);
     }
 
     .game-title-group p {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-    }
-
-    .stage-3d {
-      perspective: 1250px;
-      margin-bottom: 20px;
     }
 
     .felt-table {
       position: relative;
-      min-height: 395px;
-      padding: 28px 24px;
-      border-radius: 36px;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), transparent 55%),
-        radial-gradient(circle at 50% 42%, var(--felt-light), var(--felt-dark) 80%);
-      border: 10px solid #2b180c;
-      outline: 2px solid rgba(255, 209, 92, 0.4);
+      min-height: 370px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, var(--felt-light) 0%, var(--felt-dark) 100%);
+      border: 8px solid #2b180c;
+      outline: 2px solid rgba(255, 209, 92, 0.35);
       box-shadow:
-        inset 0 0 70px rgba(0, 0, 0, 0.7),
-        0 30px 65px rgba(0, 0, 0, 0.8),
-        0 14px 0 #150b05;
-      transform: rotateX(7deg);
-      transform-style: preserve-3d;
+        inset 0 0 36px rgba(0, 0, 0, 0.55),
+        0 16px 32px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
-      transition: box-shadow 0.35s ease;
+      gap: 18px;
+      transition: border-color 0.25s ease;
     }
 
     .felt-table.win-glow {
-      box-shadow:
-        inset 0 0 75px rgba(25, 184, 117, 0.28),
-        0 0 42px rgba(92, 242, 166, 0.35),
-        0 30px 65px rgba(0, 0, 0, 0.8),
-        0 14px 0 #150b05;
+      border-color: #5cf2a6;
     }
 
     .felt-table.shake {
-      animation: tableShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+      animation: tableShake 0.35s ease;
     }
 
     @keyframes tableShake {
-      0%, 100% { transform: rotateX(7deg) translateX(0); }
-      20% { transform: rotateX(7deg) translateX(-10px) rotateZ(-0.6deg); }
-      40% { transform: rotateX(7deg) translateX(10px) rotateZ(0.6deg); }
-      60% { transform: rotateX(7deg) translateX(-6px); }
-      80% { transform: rotateX(7deg) translateX(6px); }
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
     }
 
     .zone-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: rgba(255, 255, 255, 0.74);
-      margin-bottom: 10px;
+      letter-spacing: 0.11em;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -514,27 +426,26 @@
 
     .score-pill {
       background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 209, 92, 0.32);
-      padding: 3px 10px;
+      border: 1px solid rgba(255, 209, 92, 0.3);
+      padding: 2px 10px;
       border-radius: 999px;
       font-weight: 800;
       color: var(--gold);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    /* Animated 3D Cards */
+    /* Animated Playing Cards */
     .cards-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 13px;
-      min-height: 118px;
+      gap: 12px;
+      min-height: 112px;
       align-items: center;
     }
 
     .playing-card {
-      width: 80px;
-      height: 114px;
-      border-radius: 12px;
+      width: 78px;
+      height: 110px;
+      border-radius: 11px;
       background: linear-gradient(160deg, #ffffff, #e8edf6);
       color: #131822;
       padding: 8px;
@@ -542,36 +453,30 @@
       flex-direction: column;
       justify-content: space-between;
       font-weight: 800;
-      box-shadow:
-        0 14px 24px rgba(0, 0, 0, 0.58),
-        0 3px 0 #b4becf,
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transform: translateZ(20px);
-      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.25s ease;
-      animation: cardDealIn 0.36s cubic-bezier(0.18, 0.9, 0.32, 1.15) backwards;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.48), 0 2px 0 #b4becf;
+      transition: transform 0.18s ease;
+      animation: cardDealIn 0.28s ease-out backwards;
       user-select: none;
     }
 
     @keyframes cardDealIn {
       0% {
         opacity: 0;
-        transform: translateZ(60px) translateY(-38px) rotateY(75deg) scale(0.84);
+        transform: translate3d(0, -24px, 0) scale(0.88);
       }
       100% {
         opacity: 1;
-        transform: translateZ(20px) translateY(0) rotateY(0deg) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
 
     .playing-card:hover {
-      transform: translateZ(34px) translateY(-7px) rotate(-1.5deg);
-      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.68), 0 3px 0 #b4becf;
+      transform: translateY(-5px);
     }
 
     .poker-card-wrap.focused .playing-card {
       outline: 3px solid var(--cyan);
-      box-shadow: 0 0 24px rgba(87, 182, 255, 0.7), 0 16px 26px rgba(0, 0, 0, 0.65);
-      transform: translateZ(30px) translateY(-5px);
+      transform: translateY(-4px);
     }
 
     .playing-card.red {
@@ -592,12 +497,12 @@
     }
 
     .card-corner {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       line-height: 1;
     }
 
     .card-center {
-      font-size: 1.8rem;
+      font-size: 1.72rem;
       text-align: center;
       line-height: 1;
     }
@@ -609,16 +514,15 @@
     /* Controls Panel */
     .controls-panel {
       background: var(--glass);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
     }
 
     .bet-group {
@@ -629,32 +533,30 @@
     }
 
     .bet-input {
-      width: 96px;
-      padding: 9px 12px;
-      border-radius: 10px;
+      width: 92px;
+      padding: 8px 11px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(0, 0, 0, 0.45);
       color: var(--text);
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-variant-numeric: tabular-nums;
     }
 
     .chip-btn {
-      padding: 8px 11px;
+      padding: 7px 11px;
       border-radius: 999px;
-      border: 1px dashed rgba(255, 209, 92, 0.62);
+      border: 1px dashed rgba(255, 209, 92, 0.6);
       background: rgba(255, 209, 92, 0.11);
       color: var(--gold);
       font-weight: 800;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease;
     }
 
     .chip-btn:hover {
-      background: rgba(255, 209, 92, 0.25);
-      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 209, 92, 0.24);
     }
 
     .action-group {
@@ -664,47 +566,41 @@
     }
 
     .btn {
-      position: relative;
-      padding: 10px 18px;
-      border-radius: 11px;
+      padding: 10px 17px;
+      border-radius: 10px;
       border: none;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.2s ease, opacity 0.2s ease;
-      overflow: hidden;
+      transition: transform 0.14s ease, opacity 0.16s ease;
     }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .btn:disabled {
-      opacity: 0.4;
+      opacity: 0.42;
       cursor: not-allowed;
-      transform: none;
     }
 
     .btn:not(:disabled):active {
-      transform: translateY(2px) scale(0.98);
+      transform: translateY(1px);
     }
 
     .btn-gold {
       background: linear-gradient(145deg, #ffe28a, #d59b20);
       color: #161005;
-      box-shadow: 0 8px 22px rgba(255, 209, 92, 0.34);
     }
 
     .btn-emerald {
       background: linear-gradient(145deg, #27cb85, #11734a);
       color: #ffffff;
-      box-shadow: 0 8px 22px rgba(25, 184, 117, 0.34);
     }
 
     .btn-crimson {
       background: linear-gradient(145deg, #ff566c, #b81e32);
       color: #ffffff;
-      box-shadow: 0 8px 22px rgba(255, 59, 84, 0.34);
     }
 
     .btn-ghost {
@@ -714,106 +610,91 @@
     }
 
     .status-banner {
-      margin-top: 14px;
-      padding: 13px 16px;
+      margin-top: 12px;
+      padding: 12px 15px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.52);
+      background: rgba(0, 0, 0, 0.5);
       border-left: 4px solid var(--gold);
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       color: #ebf0fa;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      animation: bannerPop 0.25s ease;
-    }
-
-    @keyframes bannerPop {
-      from { transform: translateX(-6px); opacity: 0.7; }
-      to { transform: translateX(0); opacity: 1; }
     }
 
     .ps4-legend {
       margin-top: 12px;
-      padding: 11px 15px;
+      padding: 10px 14px;
       border-radius: 12px;
       background: rgba(87, 182, 255, 0.08);
       border: 1px solid rgba(87, 182, 255, 0.25);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: #cde3ff;
     }
 
-    /* Animated 3D Slot Cabinet */
+    /* Slot Cabinet (no per-frame filter: blur on PS4) */
     .slot-cabinet {
       margin: 0 auto;
-      max-width: 560px;
+      max-width: 540px;
       width: 100%;
-      background: linear-gradient(165deg, #321a2d, #130b14);
+      background: linear-gradient(165deg, #2e182a, #130b14);
       border: 3px solid var(--gold);
-      border-radius: 28px;
-      padding: 26px;
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.82),
-        inset 0 2px 8px rgba(255, 255, 255, 0.18),
-        0 0 38px rgba(255, 209, 92, 0.2);
-      transform: perspective(950px) rotateX(4deg);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65);
     }
 
     .slot-cabinet.jackpot {
-      animation: jackpotGlow 0.65s ease 3;
+      border-color: #5cf2a6;
+      animation: jackpotFlash 0.45s ease 3;
     }
 
-    @keyframes jackpotGlow {
-      0%, 100% { box-shadow: 0 0 38px rgba(255, 209, 92, 0.25); }
-      50% { box-shadow: 0 0 75px rgba(92, 242, 166, 0.8), 0 0 45px rgba(255, 209, 92, 0.8); }
+    @keyframes jackpotFlash {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
     }
 
     .reels-window {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       background: #080a10;
-      padding: 18px;
-      border-radius: 18px;
-      border: 2px solid rgba(255, 209, 92, 0.4);
-      box-shadow: inset 0 14px 28px rgba(0, 0, 0, 0.92);
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 209, 92, 0.35);
     }
 
     .reel {
-      height: 118px;
-      border-radius: 13px;
-      background: linear-gradient(180deg, #151a26 0%, #2d374d 50%, #151a26 100%);
+      height: 110px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #151a26 0%, #2a3347 50%, #151a26 100%);
       display: grid;
       place-items: center;
-      font-size: 3.2rem;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.88);
+      font-size: 3rem;
       user-select: none;
-      transition: transform 0.2s cubic-bezier(0.2, 0.95, 0.3, 1.2);
     }
 
     .reel.spinning {
-      animation: reelBlurSpin 0.1s infinite linear;
-      filter: blur(1.2px);
+      animation: reelStep 0.14s infinite alternate;
     }
 
     .reel.landed {
-      animation: reelLandBounce 0.32s cubic-bezier(0.2, 0.95, 0.3, 1.3);
+      animation: reelBounce 0.24s ease-out;
     }
 
-    @keyframes reelBlurSpin {
-      0% { transform: translateY(-4px) scaleY(0.94); }
-      50% { transform: translateY(4px) scaleY(1.05); }
-      100% { transform: translateY(-4px) scaleY(0.94); }
+    @keyframes reelStep {
+      from { transform: translateY(-3px); }
+      to { transform: translateY(3px); }
     }
 
-    @keyframes reelLandBounce {
-      0% { transform: scale(1.18); }
+    @keyframes reelBounce {
+      0% { transform: scale(1.14); }
       100% { transform: scale(1); }
     }
 
     .paytable-mini {
-      margin-top: 16px;
+      margin-top: 14px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -821,70 +702,59 @@
       color: var(--gold);
     }
 
-    /* 3D Cylinder for Chamber Risk */
+    /* Cylinder for Chamber Risk */
     .cylinder-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 0;
-      gap: 18px;
+      padding: 12px 0;
+      gap: 16px;
     }
 
     .revolver-wheel {
       position: relative;
-      width: 214px;
-      height: 214px;
+      width: 204px;
+      height: 204px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #7d879c, #242a38 72%, #10131a);
-      border: 6px solid #a6b0c4;
-      box-shadow:
-        0 22px 42px rgba(0, 0, 0, 0.8),
-        inset 0 0 26px rgba(0, 0, 0, 0.88),
-        0 0 24px rgba(255, 209, 92, 0.12);
-      transition: transform 0.72s cubic-bezier(0.18, 0.9, 0.3, 1.16);
+      background: radial-gradient(circle at 35% 30%, #727b90, #232836 75%, #10131a);
+      border: 6px solid #9ea8bc;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.65);
+      transition: transform 0.55s cubic-bezier(0.2, 0.88, 0.3, 1.1);
     }
 
     .chamber-hole {
       position: absolute;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #040507, #1d222e);
+      background: #07090e;
       border: 2px solid rgba(255, 255, 255, 0.18);
       top: 50%;
       left: 50%;
-      margin: -19px 0 0 -19px;
-      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.96);
+      margin: -18px 0 0 -18px;
     }
 
     .firing-pointer {
       width: 0;
       height: 0;
-      border-left: 13px solid transparent;
-      border-right: 13px solid transparent;
-      border-top: 22px solid var(--crimson);
-      filter: drop-shadow(0 4px 14px rgba(255, 59, 84, 0.75));
-      animation: pointerPulse 1.3s ease-in-out infinite;
-    }
-
-    @keyframes pointerPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 20px solid var(--crimson);
     }
 
     .roulette-stats {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       font-size: 0.86rem;
     }
 
     .roulette-stats .stat-chip {
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(0, 0, 0, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 10px;
       font-variant-numeric: tabular-nums;
     }
@@ -893,11 +763,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .hold-toggle {
-      padding: 4px 11px;
+      padding: 4px 10px;
       font-size: 0.72rem;
       font-weight: 800;
       border-radius: 7px;
@@ -905,18 +775,12 @@
       background: rgba(0, 0, 0, 0.5);
       color: #fff;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .hold-toggle:hover:not(:disabled) {
-      transform: scale(1.06);
     }
 
     .hold-toggle.held {
       background: var(--gold);
       color: #161106;
       border-color: var(--gold);
-      box-shadow: 0 0 14px rgba(255, 209, 92, 0.45);
     }
 
     @media (max-width: 640px) {
@@ -940,7 +804,7 @@
       <div class="brand-badge">V&amp;B</div>
       <div>
         <h1>Velvet &amp; Brass</h1>
-        <span>Animated 3D Casino</span>
+        <span>3D Lounge Casino</span>
       </div>
     </div>
 
@@ -980,7 +844,7 @@
       <div class="hero-banner">
         <h2>Step Into the Floor — Start with <span>$100</span></h2>
         <p>
-          High-energy animated tables, glowing cabinets, synthesized sound effects, and full PS4 DualShock 4 support. Pick a game to chase a streak—and hit <strong>+$100 Reset</strong> anytime.
+          Optimized for smooth play with animated cards, reels, sound effects, and PS4 DualShock 4 support. Use <strong>L1 / R1</strong> to switch tables, <strong>D-Pad ◀/▶</strong> to adjust bets, and <strong>✕ / ○ / □ / △</strong> to play.
         </p>
       </div>
 
@@ -988,28 +852,28 @@
         <div class="game-tile" onclick="switchView('blackjack')">
           <div class="tile-icon">🃏</div>
           <h3>Blackjack 21</h3>
-          <p>Animated 3D card flips, 3:2 Blackjacks, Hit, Stand, and Double Down against the dealer.</p>
+          <p>Animated card deals, 3:2 Blackjacks, Hit, Stand, and Double Down against the dealer.</p>
           <div class="tile-cta">Enter Table →</div>
         </div>
 
         <div class="game-tile" onclick="switchView('slots')">
           <div class="tile-icon">🎰</div>
           <h3>Neon &amp; Gold Slots</h3>
-          <p>High-speed spinning reels with bounce landings, jackpot bursts, and multipliers up to 25×.</p>
+          <p>Three-reel cabinet with crisp reel stops, win bursts, and multipliers up to 25×.</p>
           <div class="tile-cta">Spin Reels →</div>
         </div>
 
         <div class="game-tile" onclick="switchView('poker')">
           <div class="tile-icon">♠️</div>
           <h3>5-Card Draw Poker</h3>
-          <p>Lock in your keepers, swap the rest with crisp card animations, and score big poker hands.</p>
+          <p>Lock in your keepers, swap the rest, and get paid on Pairs, Straights, Flushes &amp; more.</p>
           <div class="tile-cta">Play Hand →</div>
         </div>
 
         <div class="game-tile" onclick="switchView('roulette')">
           <div class="tile-icon">🎯</div>
           <h3>Chamber Risk</h3>
-          <p>Watch the 6-chamber cylinder spin and click chamber-by-chamber as your cash-out multiplier climbs.</p>
+          <p>Watch the 6-chamber cylinder spin and advance chamber-by-chamber as your multiplier climbs.</p>
           <div class="tile-cta">Test Luck →</div>
         </div>
       </div>
@@ -1029,21 +893,19 @@
         <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
-      <div class="stage-3d">
-        <div class="felt-table" id="bjTable">
-          <div>
-            <div class="zone-label">
-              Dealer Hand <span class="score-pill" id="bjDealerScore">?</span>
-            </div>
-            <div class="cards-row" id="bjDealerCards"></div>
+      <div class="felt-table" id="bjTable">
+        <div>
+          <div class="zone-label">
+            Dealer Hand <span class="score-pill" id="bjDealerScore">?</span>
           </div>
+          <div class="cards-row" id="bjDealerCards"></div>
+        </div>
 
-          <div>
-            <div class="zone-label">
-              Your Hand <span class="score-pill" id="bjPlayerScore">0</span>
-            </div>
-            <div class="cards-row" id="bjPlayerCards"></div>
+        <div>
+          <div class="zone-label">
+            Your Hand <span class="score-pill" id="bjPlayerScore">0</span>
           </div>
+          <div class="cards-row" id="bjPlayerCards"></div>
         </div>
       </div>
 
@@ -1078,20 +940,18 @@
         <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
-      <div class="stage-3d">
-        <div class="felt-table" id="slotTable" style="justify-content:center;align-items:center;">
-          <div class="slot-cabinet" id="slotCabinet">
-            <div class="reels-window">
-              <div class="reel" id="reel0">🍒</div>
-              <div class="reel" id="reel1">💎</div>
-              <div class="reel" id="reel2">7️⃣</div>
-            </div>
-            <div class="paytable-mini">
-              <span>7️⃣ 7️⃣ 7️⃣ — <strong>25×</strong></span>
-              <span>💎 💎 💎 — <strong>12×</strong></span>
-              <span>🔔 🔔 🔔 — <strong>6×</strong></span>
-              <span>🍒 🍒 🍒 / Any 2 🍒 — <strong>3× / 1.5×</strong></span>
-            </div>
+      <div class="felt-table" id="slotTable" style="justify-content:center;align-items:center;">
+        <div class="slot-cabinet" id="slotCabinet">
+          <div class="reels-window">
+            <div class="reel" id="reel0">🍒</div>
+            <div class="reel" id="reel1">💎</div>
+            <div class="reel" id="reel2">7️⃣</div>
+          </div>
+          <div class="paytable-mini">
+            <span>7️⃣ 7️⃣ 7️⃣ — <strong>25×</strong></span>
+            <span>💎 💎 💎 — <strong>12×</strong></span>
+            <span>🔔 🔔 🔔 — <strong>6×</strong></span>
+            <span>🍒 🍒 🍒 / Any 2 🍒 — <strong>3× / 1.5×</strong></span>
           </div>
         </div>
       </div>
@@ -1124,14 +984,12 @@
         <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
-      <div class="stage-3d">
-        <div class="felt-table" id="pokerTable">
-          <div>
-            <div class="zone-label">
-              Your 5-Card Hand <span class="score-pill" id="pokerHandName">Waiting</span>
-            </div>
-            <div class="cards-row" id="pokerCards"></div>
+      <div class="felt-table" id="pokerTable">
+        <div>
+          <div class="zone-label">
+            Your 5-Card Hand <span class="score-pill" id="pokerHandName">Waiting</span>
           </div>
+          <div class="cards-row" id="pokerCards"></div>
         </div>
       </div>
 
@@ -1163,24 +1021,22 @@
         <button class="btn btn-ghost" onclick="switchView('lobby')">← Back to Menu (○)</button>
       </div>
 
-      <div class="stage-3d">
-        <div class="felt-table" id="rrTable">
-          <div class="cylinder-stage">
-            <div class="firing-pointer" title="Active Firing Position"></div>
-            <div class="revolver-wheel" id="revolverWheel">
-              <div class="chamber-hole" style="transform: rotate(0deg) translateY(-68px);"></div>
-              <div class="chamber-hole" style="transform: rotate(60deg) translateY(-68px);"></div>
-              <div class="chamber-hole" style="transform: rotate(120deg) translateY(-68px);"></div>
-              <div class="chamber-hole" style="transform: rotate(180deg) translateY(-68px);"></div>
-              <div class="chamber-hole" style="transform: rotate(240deg) translateY(-68px);"></div>
-              <div class="chamber-hole" style="transform: rotate(300deg) translateY(-68px);"></div>
-            </div>
+      <div class="felt-table" id="rrTable">
+        <div class="cylinder-stage">
+          <div class="firing-pointer" title="Active Firing Position"></div>
+          <div class="revolver-wheel" id="revolverWheel">
+            <div class="chamber-hole" style="transform: rotate(0deg) translateY(-66px);"></div>
+            <div class="chamber-hole" style="transform: rotate(60deg) translateY(-66px);"></div>
+            <div class="chamber-hole" style="transform: rotate(120deg) translateY(-66px);"></div>
+            <div class="chamber-hole" style="transform: rotate(180deg) translateY(-66px);"></div>
+            <div class="chamber-hole" style="transform: rotate(240deg) translateY(-66px);"></div>
+            <div class="chamber-hole" style="transform: rotate(300deg) translateY(-66px);"></div>
+          </div>
 
-            <div class="roulette-stats">
-              <div class="stat-chip">Safe Pulls: <strong id="rrPulls">0</strong> / 5</div>
-              <div class="stat-chip">Current Multiplier: <strong id="rrMult" style="color:var(--gold);">1.00×</strong></div>
-              <div class="stat-chip">Pot at Risk: <strong id="rrPot" style="color:#5cf2a6;">$0.00</strong></div>
-            </div>
+          <div class="roulette-stats">
+            <div class="stat-chip">Safe Pulls: <strong id="rrPulls">0</strong> / 5</div>
+            <div class="stat-chip">Current Multiplier: <strong id="rrMult" style="color:var(--gold);">1.00×</strong></div>
+            <div class="stat-chip">Pot at Risk: <strong id="rrPot" style="color:#5cf2a6;">$0.00</strong></div>
           </div>
         </div>
       </div>
@@ -1206,33 +1062,21 @@
   </main>
 
   <script>
-    // --- Ambient Suit Particles & Tilt Sheen ---
+    // --- Lightweight Ambient Suit Particles ---
     (function initAmbientParticles() {
       const layer = document.getElementById("ambientLayer");
-      const glyphs = ["♠", "♥", "♦", "♣", "✦"];
-      for (let i = 0; i < 18; i++) {
+      const glyphs = ["♠", "♥", "♦", "♣"];
+      for (let i = 0; i < 8; i++) {
         const el = document.createElement("div");
         el.className = "floating-suit";
         const g = glyphs[i % glyphs.length];
         el.textContent = g;
-        el.style.left = (Math.random() * 96) + "%";
-        el.style.animationDuration = (11 + Math.random() * 11) + "s";
-        el.style.animationDelay = (-Math.random() * 14) + "s";
-        el.style.fontSize = (1.15 + Math.random() * 1.1) + "rem";
-        if (g === "♥" || g === "♦") el.style.color = "#ff5b70";
-        else el.style.color = "#ffd15c";
+        el.style.left = (8 + i * 11) + "%";
+        el.style.animationDuration = (14 + (i % 4) * 3) + "s";
+        el.style.animationDelay = (-i * 2.2) + "s";
+        el.style.color = (g === "♥" || g === "♦") ? "#ff5b70" : "#ffd15c";
         layer.appendChild(el);
       }
-
-      document.querySelectorAll(".game-tile").forEach(tile => {
-        tile.addEventListener("mousemove", (e) => {
-          const rect = tile.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          tile.style.setProperty("--mx", x + "%");
-          tile.style.setProperty("--my", y + "%");
-        });
-      });
     })();
 
     // --- Synthesized Web Audio Casino SFX ---
@@ -1255,10 +1099,10 @@
       soundEnabled = !soundEnabled;
       const btn = document.getElementById("soundToggleBtn");
       btn.textContent = soundEnabled ? "🔊 SFX On" : "🔇 SFX Off";
-      if (soundEnabled) playTone(580, 0.08, "triangle", 0.08);
+      if (soundEnabled) playTone(580, 0.07, "triangle", 0.08);
     }
 
-    function playTone(freq, duration, type = "sine", gainVal = 0.09, delay = 0) {
+    function playTone(freq, duration, type = "sine", gainVal = 0.08, delay = 0) {
       const ctx = getAudio();
       if (!ctx) return;
       const start = ctx.currentTime + delay;
@@ -1267,7 +1111,7 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, start);
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(gainVal, start + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -1276,42 +1120,41 @@
     }
 
     function sfxCard() {
-      playTone(320, 0.06, "triangle", 0.08);
-      playTone(540, 0.04, "sine", 0.05, 0.02);
+      playTone(340, 0.05, "triangle", 0.07);
     }
 
     function sfxClick() {
-      playTone(720, 0.045, "square", 0.04);
+      playTone(680, 0.04, "triangle", 0.04);
     }
 
     function sfxWin(big = false) {
-      const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99];
-      notes.forEach((n, idx) => playTone(n, 0.16, "triangle", 0.1, idx * 0.08));
+      const notes = big ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+      notes.forEach((n, idx) => playTone(n, 0.14, "triangle", 0.09, idx * 0.075));
     }
 
     function sfxLoss() {
-      playTone(250, 0.16, "sawtooth", 0.07, 0);
-      playTone(175, 0.22, "sawtooth", 0.07, 0.12);
+      playTone(240, 0.14, "sawtooth", 0.06, 0);
+      playTone(170, 0.18, "sawtooth", 0.06, 0.1);
     }
 
-    function spawnWinBurst(count = 26) {
+    function spawnWinBurst(count = 14) {
       const fx = document.getElementById("fxLayer");
-      const colors = ["#ffd15c", "#5cf2a6", "#57b6ff", "#ff5b70", "#ffffff"];
-      const cx = window.innerWidth * 0.5;
-      const cy = window.innerHeight * 0.42;
+      const colors = ["#ffd15c", "#5cf2a6", "#57b6ff", "#ff5b70"];
+      const cx = Math.floor(window.innerWidth * 0.5);
+      const cy = Math.floor(window.innerHeight * 0.42);
 
       for (let i = 0; i < count; i++) {
         const spark = document.createElement("div");
         spark.className = "spark";
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-        const dist = 110 + Math.random() * 240;
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 90 + (i % 4) * 45;
         spark.style.left = cx + "px";
         spark.style.top = cy + "px";
         spark.style.background = colors[i % colors.length];
-        spark.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-        spark.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+        spark.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
+        spark.style.setProperty("--dy", Math.round(Math.sin(angle) * dist) + "px");
         fx.appendChild(spark);
-        setTimeout(() => spark.remove(), 1000);
+        setTimeout(() => spark.remove(), 800);
       }
     }
 
@@ -1319,14 +1162,14 @@
       const table = document.getElementById(tableId);
       const wallet = document.getElementById("walletBox");
       sfxWin(big);
-      spawnWinBurst(big ? 40 : 20);
+      spawnWinBurst(big ? 24 : 12);
       if (table) {
         table.classList.add("win-glow");
-        setTimeout(() => table.classList.remove("win-glow"), 950);
+        setTimeout(() => table.classList.remove("win-glow"), 750);
       }
       if (wallet) {
         wallet.classList.add("pulse-win");
-        setTimeout(() => wallet.classList.remove("pulse-win"), 550);
+        setTimeout(() => wallet.classList.remove("pulse-win"), 420);
       }
     }
 
@@ -1336,44 +1179,23 @@
       sfxLoss();
       if (table) {
         table.classList.add("shake");
-        setTimeout(() => table.classList.remove("shake"), 450);
+        setTimeout(() => table.classList.remove("shake"), 380);
       }
       if (wallet) {
         wallet.classList.add("pulse-loss");
-        setTimeout(() => wallet.classList.remove("pulse-loss"), 400);
+        setTimeout(() => wallet.classList.remove("pulse-loss"), 350);
       }
     }
 
     // --- Shared Bankroll & Navigation ---
     let bankroll = 100.0;
-    let displayedBankroll = 100.0;
-    let bankrollRaf = null;
 
     function formatMoney(val) {
       return "$" + Number(val).toFixed(2);
     }
 
     function updateBankrollUI() {
-      const el = document.getElementById("bankrollDisplay");
-      if (bankrollRaf) cancelAnimationFrame(bankrollRaf);
-      const startVal = displayedBankroll;
-      const targetVal = bankroll;
-      const startTime = performance.now();
-      const dur = 320;
-
-      function step(now) {
-        const t = Math.min(1, (now - startTime) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        displayedBankroll = startVal + (targetVal - startVal) * eased;
-        el.textContent = formatMoney(displayedBankroll);
-        if (t < 1) {
-          bankrollRaf = requestAnimationFrame(step);
-        } else {
-          displayedBankroll = targetVal;
-          el.textContent = formatMoney(targetVal);
-        }
-      }
-      bankrollRaf = requestAnimationFrame(step);
+      document.getElementById("bankrollDisplay").textContent = formatMoney(bankroll);
     }
 
     function topUpBankroll() {
@@ -1484,10 +1306,10 @@
       pRow.innerHTML = "";
       dRow.innerHTML = "";
 
-      bjPlayer.forEach((c, idx) => pRow.appendChild(renderCardElement(c, false, idx * 75)));
+      bjPlayer.forEach((c, idx) => pRow.appendChild(renderCardElement(c, false, idx * 55)));
       bjDealer.forEach((c, idx) => {
         const hide = bjHideDealerHole && idx === 1;
-        dRow.appendChild(renderCardElement(c, hide, idx * 85));
+        dRow.appendChild(renderCardElement(c, hide, idx * 65));
       });
 
       document.getElementById("bjPlayerScore").textContent = bjPlayer.length ? bjHandValue(bjPlayer) : "0";
@@ -1654,8 +1476,7 @@
         reels.forEach(r => {
           r.textContent = SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)];
         });
-        playTone(420 + Math.random() * 140, 0.025, "sine", 0.025);
-      }, 75);
+      }, 95);
 
       const finalSymbols = [0, 1, 2].map(() => SLOT_SYMBOLS[Math.floor(Math.random() * SLOT_SYMBOLS.length)]);
 
@@ -1664,8 +1485,8 @@
           reels[idx].classList.remove("spinning");
           reels[idx].textContent = finalSymbols[idx];
           reels[idx].classList.add("landed");
-          playTone(620 + idx * 110, 0.06, "triangle", 0.06);
-        }, 720 + idx * 170);
+          playTone(620 + idx * 110, 0.05, "triangle", 0.05);
+        }, 650 + idx * 160);
       });
 
       setTimeout(() => {
@@ -1687,7 +1508,7 @@
           if (mult >= 12) {
             const cab = document.getElementById("slotCabinet");
             cab.classList.add("jackpot");
-            setTimeout(() => cab.classList.remove("jackpot"), 2100);
+            setTimeout(() => cab.classList.remove("jackpot"), 1400);
           }
           document.getElementById("slotStatus").textContent =
             `Hit ${mult}× (${a} ${b} ${c})! Payout: ${formatMoney(payout)}.`;
@@ -1699,7 +1520,7 @@
 
         slotSpinning = false;
         document.getElementById("spinBtn").disabled = false;
-      }, 1150);
+      }, 1050);
     }
 
     // --- 5-CARD DRAW POKER ---
@@ -1744,7 +1565,7 @@
       pokerHand.forEach((card, idx) => {
         const wrap = document.createElement("div");
         wrap.className = "poker-card-wrap" + (pokerPhase === "draw" && idx === pokerFocusIdx ? " focused" : "");
-        wrap.appendChild(renderCardElement(card, false, idx * 55));
+        wrap.appendChild(renderCardElement(card, false, idx * 45));
 
         const btn = document.createElement("button");
         btn.className = "hold-toggle" + (pokerHeld[idx] ? " held" : "");
@@ -1880,7 +1701,7 @@
         return;
       }
 
-      playTone(840 + rrSafePulls * 90, 0.07, "triangle", 0.08);
+      playTone(840 + rrSafePulls * 90, 0.06, "triangle", 0.07);
       rrCurrentChamber = (rrCurrentChamber + 1) % 6;
       rrSafePulls += 1;
       updateRouletteUI();
@@ -1921,7 +1742,7 @@
         `Cashed out ${formatMoney(payout)} at ${mult.toFixed(2)}×!`;
     }
 
-    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT ---
+    // --- PS4 DUALSHOCK 4 GAMEPAD SUPPORT (Throttled for PS4 CPU/Browser) ---
     const VIEWS = ["lobby", "blackjack", "slots", "poker", "roulette"];
     let ps4Index = null;
     let ps4PrevButtons = [];
@@ -1936,7 +1757,7 @@
       const badge = document.getElementById("ps4Badge");
       if (!txt || !badge) return;
       if (connected) {
-        txt.textContent = label || "PS4 Connected";
+        txt.textContent = label || "PS4 Ready";
         txt.style.color = "#68a8ff";
         badge.style.borderColor = "rgba(104, 168, 255, 0.55)";
       } else {
@@ -2062,12 +1883,14 @@
       }
     }
 
-    function pollGamepad() {
-      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    setInterval(() => {
+      if (!navigator.getGamepads) return;
+      const pads = navigator.getGamepads();
       let pad = ps4Index !== null ? pads[ps4Index] : null;
 
       if (!pad) {
-        for (const candidate of pads) {
+        for (let i = 0; i < pads.length; i++) {
+          const candidate = pads[i];
           if (candidate && candidate.connected && candidate.buttons.some(b => b.pressed)) {
             pad = candidate;
             ps4Index = candidate.index;
@@ -2078,22 +1901,20 @@
       }
 
       if (pad && pad.connected) {
-        pad.buttons.forEach((btn, idx) => {
+        for (let idx = 0; idx < pad.buttons.length; idx++) {
+          const pressed = !!pad.buttons[idx].pressed;
           const wasPressed = !!ps4PrevButtons[idx];
-          if (btn.pressed && !wasPressed) {
+          if (pressed && !wasPressed) {
             handlePs4Button(idx);
           }
-          ps4PrevButtons[idx] = btn.pressed;
-        });
+          ps4PrevButtons[idx] = pressed;
+        }
       }
-
-      requestAnimationFrame(pollGamepad);
-    }
+    }, 65);
 
     // Initialize UI
     updateBankrollUI();
     updateRouletteUI();
-    requestAnimationFrame(pollGamepad);
   </script>
 </body>
 </html>
